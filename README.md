@@ -1,3 +1,35 @@
+
+<div align="right">
+  <details>
+    <summary >🌐 Language</summary>
+    <div>
+      <div align="center">
+        <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=en">English</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=zh-CN">简体中文</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=zh-TW">繁體中文</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=ja">日本語</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=ko">한국어</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=hi">हिन्दी</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=th">ไทย</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=fr">Français</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=de">Deutsch</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=es">Español</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=it">Italiano</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=ru">Русский</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=pt">Português</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=nl">Nederlands</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=pl">Polski</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=ar">العربية</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=fa">فارسی</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=tr">Türkçe</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=vi">Tiếng Việt</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=id">Bahasa Indonesia</a>
+        | <a href="https://openaitx.github.io/view.html?user=rezakj&project=iCellR&lang=as">অসমীয়া</
+      </div>
+    </div>
+  </details>
+</div>
+
 [![CRAN Version](https://www.r-pkg.org/badges/version/iCellR)](https://cran.r-project.org/package=iCellR)
 [![CRAN Downloads](https://cranlogs.r-pkg.org/badges/iCellR)](https://cran.r-project.org/package=iCellR)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
