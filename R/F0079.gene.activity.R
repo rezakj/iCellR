@@ -7,7 +7,7 @@
 #' Pass a GTF (\code{gene} rows, \code{gene_name}) or a BED/table with
 #' chromosome, start, end, and gene.
 #'
-#' @param x An iCellR2 object with an ATAC count assay.
+#' @param x An iCellR object with an ATAC count assay.
 #' @param genes GTF path, BED path, or a data.frame with columns
 #'   \code{gene}, \code{chromosome}, \code{start}, \code{end}. Optional
 #'   \code{strand} (\code{+} or \code{-}).
@@ -18,7 +18,7 @@
 #' @param chunk.size Cells per read.
 #' @param overwrite Replace an existing gene-activity file.
 #' @param verbose Progress style.
-#' @return The iCellR2 object.
+#' @return The iCellR object.
 #'
 #' @examples
 #' \dontrun{
@@ -37,7 +37,7 @@ gene.activity <- function(
     overwrite = TRUE,
     verbose = TRUE
 ) {
-  if (!inherits(x, "iCellR2")) stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
   if (is.null(genes)) stop("Provide genes (a GTF, BED, or data.frame).")
   if (is.null(x@modalities$atac$assays[[assay.name]])) {
     stop("No ATAC assay '", assay.name, "'. Run add.atac() first.")

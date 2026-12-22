@@ -12,7 +12,7 @@
 #' it empty and differing peak sets are merged from their names, then
 #' streamed onto that shared set.
 #'
-#' @param x An iCellR2 object, or \code{NULL} to create one from \code{rna.input}.
+#' @param x An iCellR object, or \code{NULL} to create one from \code{rna.input}.
 #' @param rna.input RNA directories or count files. Same formats as \code{\link{load10x}}.
 #' @param atac.input ATAC directories or peak matrices, one per RNA input.
 #' @param input Optional. Used as both \code{rna.input} and \code{atac.input}
@@ -23,7 +23,7 @@
 #' @param out.dir SODA stem used only when \code{x} is \code{NULL}.
 #' @param overwrite Replace an existing SODA archive when creating \code{x}.
 #' @param verbose Progress style.
-#' @return The iCellR2 object.
+#' @return The iCellR object.
 #'
 #' @examples
 #' \dontrun{
@@ -87,8 +87,8 @@ add.multiome <- function(
   if (length(sample.ids) != length(rna.input)) {
     stop("'sample.ids' must have one id per RNA/ATAC pair.")
   }
-  if (!is.null(x) && !inherits(x, "iCellR2")) {
-    stop("x should be an iCellR2 object or NULL.")
+  if (!is.null(x) && !inherits(x, "iCellR")) {
+    stop("x should be an iCellR object or NULL.")
   }
 
   if (is.null(x)) {

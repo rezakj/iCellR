@@ -3,7 +3,7 @@
 #' Violin + box plots of QC columns in \code{cell_data} by \code{cluster_id}.
 #' No assay I/O  -  safe at tens of millions of cells with downsampling.
 #'
-#' @param x An \code{iCellR2} object with \code{cluster_id} (and QC cols from
+#' @param x An \code{iCellR} object with \code{cluster_id} (and QC cols from
 #'   \code{\link{qc.stats}} for box plots).
 #' @param plot.type One of \code{"box.mito"} (default), \code{"box.umi"},
 #'   \code{"box.gene"}, \code{"three.in.one"}, \code{"bar.cc"}, \code{"pie.cc"}.

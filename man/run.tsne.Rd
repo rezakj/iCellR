@@ -25,7 +25,7 @@ run.tsne(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object after \code{\link{run.pca}}.}
+\item{x}{An iCellR object after \code{\link{run.pca}}.}
 
 \item{use}{\code{"auto"}, \code{"pca"}, or \code{"aligned_pca"}.}
 

@@ -9,7 +9,7 @@
 #' \code{group.1}, \code{group.2}, and \code{within} all accept **multiple**
 #' ids, e.g. \code{c(1, 3, 2)} or \code{c("KO", "base")}.
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param assay.name Assay to use; default active / \code{"data"}.
 #' @param transform \code{"auto"} (default): \code{log2p1} unless assay is

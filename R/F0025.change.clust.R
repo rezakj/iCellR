@@ -4,7 +4,7 @@
 #' tens of millions of cells. Optionally reset to the snapshot taken
 #' before the first rename in this session (\code{misc$cluster_id_original}).
 #'
-#' @param x An \code{iCellR2} object with \code{cluster_id}.
+#' @param x An \code{iCellR} object with \code{cluster_id}.
 #' @param change.clust Cluster label(s) to replace.
 #' @param to.clust New label (length 1, or same length as
 #'   \code{change.clust} for parallel remap).
@@ -13,7 +13,7 @@
 #' @param modality Used only for SODA clustering sidecar path.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} object.
+#' @return Updated \code{iCellR} object.
 #'
 #' @examples
 #' \dontrun{

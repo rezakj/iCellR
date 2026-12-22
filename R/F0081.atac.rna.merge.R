@@ -9,11 +9,11 @@
 #' \code{run.pca(x, modality = "atac", assay.name = "tfidf")} first.
 #' The ATAC embedding is read from \code{modalities/atac/reductions/pca}.
 #'
-#' @param x An iCellR2 object.
+#' @param x An iCellR object.
 #' @param rna.dims RNA components to keep. Default \code{1:30}.
 #' @param atac.dims ATAC components to keep. Default \code{2:30}.
 #' @param rna.modality RNA modality. Default \code{"rna"}.
-#' @return The iCellR2 object, with \code{@@multimodal$rna_atac} set.
+#' @return The iCellR object, with \code{@@multimodal$rna_atac} set.
 #'
 #' @examples
 #' \dontrun{
@@ -27,7 +27,7 @@ atac.rna.merge <- function(
     atac.dims = 2:30,
     rna.modality = "rna"
 ) {
-  if (!inherits(x, "iCellR2")) stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
   rna_path <- x@modalities[[rna.modality]]$reductions$pca$cell_embeddings
   if (is.null(rna_path) || !file.exists(rna_path)) {
     alt <- file.path(x@storage$root_dir, "reductions", "pca", "cell_embeddings.h5")

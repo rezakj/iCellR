@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0000_storage.R
 \name{.ic2_detect_h5_kind}
 \alias{.ic2_detect_h5_kind}
-\title{Detect whether an HDF5 file is 10x Genomics or iCellR2 CSC}
+\title{Detect whether an HDF5 file is 10x Genomics or iCellR CSC}
 \usage{
 .ic2_detect_h5_kind(filepath)
 }
@@ -10,6 +10,6 @@
 One of \code{"tenx_h5"}, \code{"icellr2_csc"}, \code{"unknown"}
 }
 \description{
-Detect whether an HDF5 file is 10x Genomics or iCellR2 CSC
+Detect whether an HDF5 file is 10x Genomics or iCellR CSC
 }
 \keyword{internal}

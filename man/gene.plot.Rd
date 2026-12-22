@@ -35,7 +35,7 @@ gene.plot(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{gene}{Gene id(s) and/or metadata column(s). Use \code{"meta:COL"}
 to force a \code{cell_data} column. Multiple values  ->  faceted

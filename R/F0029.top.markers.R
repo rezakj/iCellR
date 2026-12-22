@@ -4,7 +4,7 @@
 #' DE data frame from \code{\link{findMarkers}} (columns include
 #' \code{gene}, \code{clusters}, \code{baseMean}).
 #'
-#' @param x A markers / DE \code{data.frame} (not an iCellR2 object).
+#' @param x A markers / DE \code{data.frame} (not an iCellR object).
 #' @param topde Number of top genes per cluster. Default \code{10}.
 #' @param min.base.mean Minimum \code{baseMean}. Default \code{0.2}.
 #' @param filt.ambig If \code{TRUE}, drop genes listed for more than one

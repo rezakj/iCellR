@@ -32,7 +32,7 @@ heatmap.gg.plot(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{gene}{Character vector of gene ids to plot.}
 

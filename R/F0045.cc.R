@@ -5,7 +5,7 @@
 #' score. The gene matrix is not loaded. Results are \code{cell_data$score_S},
 #' \code{score_G2M}, and \code{Phase}.
 #'
-#' @param object An iCellR2 object. Alias \code{x}.
+#' @param object An iCellR object. Alias \code{x}.
 #' @param x Alias for \code{object}.
 #' @param s.genes,g2m.genes Gene ids. Default: the Tirosh human sets.
 #' @param assay.name Assay to score. Default \code{"data"}.
@@ -26,7 +26,7 @@ cc <- function(
     modality = "rna"
 ) {
   if (is.null(object)) object <- x
-  if (!inherits(object, "iCellR2")) stop("object should be an object of class iCellR2")
+  if (!inherits(object, "iCellR")) stop("object should be an object of class iCellR")
   if (is.null(s.genes)) s.genes <- .ic2_s_genes()
   if (is.null(g2m.genes)) g2m.genes <- .ic2_g2m_genes()
   object <- i.score(

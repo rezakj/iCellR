@@ -11,7 +11,7 @@
 #' (\code{pca.method = "cov"} / \code{"auto"}). For wider feature sets,
 #' falls back to sketch + truncated SVD (\pkg{irlba}).
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param assay.name Source assay. Default: \code{"scale.data"} if present
 #'   (already gene.model-sized), else \code{"data"} (with on-the-fly
@@ -45,7 +45,7 @@
 #' @param seed RNG seed for auto-sketch.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} with PCA embeddings / loadings on disk.
+#' @return Updated \code{iCellR} with PCA embeddings / loadings on disk.
 #'
 #' @examples
 #' \dontrun{

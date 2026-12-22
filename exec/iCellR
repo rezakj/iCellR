@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# iCellR2 — bash front-end (SODA path in, R in the background)
-# Usage: iCellR2 <command> [options]
+# iCellR — bash front-end (SODA path in, R in the background)
+# Usage: iCellR <command> [options]
 #
 # Help style mirrors classic bioinformatics CLIs (bwa / samtools).
 
 set -euo pipefail
 
 if ! command -v Rscript >/dev/null 2>&1; then
-  echo "iCellR2: Rscript not found on PATH. Install R and try again." >&2
+  echo "iCellR: Rscript not found on PATH. Install R and try again." >&2
   exit 127
 fi
 
@@ -19,14 +19,14 @@ export ICELLR2_CLI_HOME="$HERE"
 exec Rscript --vanilla -e '
 op <- options(warn = -1)
 on.exit(options(op), add = TRUE)
-invisible(loadNamespace("iCellR2"))
+invisible(loadNamespace("iCellR"))
 home <- Sys.getenv("ICELLR2_CLI_HOME", "")
 src <- if (nzchar(home)) {
   normalizePath(file.path(home, "..", "R", "cli.R"), winslash = "/", mustWork = FALSE)
 } else {
   ""
 }
-ns <- asNamespace("iCellR2")
+ns <- asNamespace("iCellR")
 run <- NULL
 if (exists(".ic2_cli", envir = ns, inherits = FALSE)) {
   run <- get(".ic2_cli", envir = ns, inherits = FALSE)
@@ -40,7 +40,7 @@ if (exists(".ic2_cli", envir = ns, inherits = FALSE)) {
 }
 if (!is.function(run)) {
   stop(
-    "iCellR2 CLI not found. Reinstall the package (exec/ + R/cli.R), or run from the source tree.",
+    "iCellR CLI not found. Reinstall the package (exec/ + R/cli.R), or run from the source tree.",
     call. = FALSE
   )
 }

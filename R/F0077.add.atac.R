@@ -11,7 +11,7 @@
 #' set from \code{\link{merge.peaks}}. Pass \code{peaks} to use a BED merge
 #' you already built. \code{fragments.tsv.gz} is recorded and not loaded.
 #'
-#' @param x An iCellR2 object, or \code{NULL} to start from ATAC alone (no RNA).
+#' @param x An iCellR object, or \code{NULL} to start from ATAC alone (no RNA).
 #' @param input One or more ATAC output directories, 10x HDF5 files, or MTX directories.
 #'   The same formats as \code{\link{load10x}}. The matrix stays on disk.
 #' @param out.dir SODA stem used only when \code{x} is \code{NULL}. The archive
@@ -26,7 +26,7 @@
 #'   \code{"Peaks"}. Peak-only files that have no feature-type column are read whole.
 #' @param assay.name Assay to write. Default \code{"counts"}.
 #' @param verbose Progress style.
-#' @return The iCellR2 object.
+#' @return The iCellR object.
 #'
 #' @examples
 #' \dontrun{
@@ -57,8 +57,8 @@ add.atac <- function(
     overwrite = FALSE,
     verbose = TRUE
 ) {
-  if (!is.null(x) && !inherits(x, "iCellR2")) {
-    stop("x should be an iCellR2 object, or NULL to start from ATAC alone.")
+  if (!is.null(x) && !inherits(x, "iCellR")) {
+    stop("x should be an iCellR object, or NULL to start from ATAC alone.")
   }
   if (is.null(input) || !length(input)) stop("Provide input (an ATAC directory, H5, or MTX folder).")
   input <- as.character(input)

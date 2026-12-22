@@ -11,7 +11,7 @@
 #' Use \code{method = "log2"} / \code{"log1p"} for log-only (z-score in PCA).
 #' Pass \code{clip = 10} for Seurat-like clipping after z-score.
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param assay.name Source assay; default active (usually normalized
 #'   \code{"data"}).
@@ -30,7 +30,7 @@
 #' @param overwrite Overwrite existing scaled assay files.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} object.
+#' @return Updated \code{iCellR} object.
 #'
 #' @examples
 #' \dontrun{

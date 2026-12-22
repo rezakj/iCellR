@@ -7,7 +7,7 @@
 #' mito%/cell). Doublet diagnostics are not part of this entrypoint; filter
 #' doublets with \code{\link{cell.filter}} after \code{\link{run.doublets}}.
 #'
-#' @param x An \code{iCellR2} object (run \code{\link{qc.stats}} first).
+#' @param x An \code{iCellR} object (run \code{\link{qc.stats}} first).
 #' @param out.name Output path prefix (no extension), or a directory + stem.
 #'   Default \code{"qc_dashboard"}.
 #' @param format Character vector of formats to write. Default \code{"html"}.

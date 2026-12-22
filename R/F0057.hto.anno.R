@@ -1,6 +1,6 @@
 #' Annotate hashtag oligos (HTOs)
 #'
-#' Classic iCellR assignment rule, SODA-aware for \code{iCellR2}:
+#' Classic iCellR assignment rule, SODA-aware for \code{iCellR}:
 #' for each cell, take the dominant HTO count as a percent of total HTO
 #' coverage; mark \code{good.assignment} when that percent is at least
 #' \code{assignment.thr}, and \code{low.cov} when total coverage is below
@@ -14,7 +14,7 @@
 #'   \item \strong{Classic matrix:} \code{hto.anno(hto.data = MyHTOs)} with
 #'     HTOs  x  cells, or a \code{load10x} virtual sample
 #'     (\code{feature.type = "Antibody Capture"}). Returns a data frame.
-#'   \item \strong{iCellR2 object:} \code{hto.anno(x = obj)} streams only the
+#'   \item \strong{iCellR object:} \code{hto.anno(x = obj)} streams only the
 #'     HTO features from the on-disk assay, writes assignment columns into
 #'     \code{cell_data}, and saves a TSV under SODA \code{metadata/}.
 #' }
@@ -23,7 +23,7 @@
 #' 10x \code{feature.type} (default Antibody / Multiplexing Capture), else
 #' \code{hto.pattern} (CMO / TotalSeq / Hashtag / HTO).
 #'
-#' @param x Optional \code{iCellR2} object.
+#' @param x Optional \code{iCellR} object.
 #' @param hto.data Optional HTO counts (features  x  cells), or a
 #'   \code{load10x(..., output = "virtual")} sample. Required when \code{x}
 #'   is missing.
@@ -48,7 +48,7 @@
 #' @param verbose Progress style.
 #'
 #' @return If \code{x} is missing: a data.frame (cells  x  HTO counts +
-#'   annotation columns). If \code{x} is an \code{iCellR2} object: the
+#'   annotation columns). If \code{x} is an \code{iCellR} object: the
 #'   updated object with HTO columns in \code{cell_data}.
 #'
 #' @seealso \code{\link{hto.demux}} for filter + per-HTO RNA export.
@@ -96,7 +96,7 @@ hto.anno <- function(
   ## ---- Classic matrix path (annotate only) ----
   if (is.null(x)) {
     if (is.null(hto.data)) {
-      stop("Provide either an iCellR2 object 'x' or classic 'hto.data' (HTOs  x  cells).")
+      stop("Provide either an iCellR object 'x' or classic 'hto.data' (HTOs  x  cells).")
     }
     hto.data <- .ic2_hto_as_matrix(
       hto.data,

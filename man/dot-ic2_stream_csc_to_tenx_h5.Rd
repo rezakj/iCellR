@@ -2,11 +2,11 @@
 % Please edit documentation in R/F0000_storage.R
 \name{.ic2_stream_csc_to_tenx_h5}
 \alias{.ic2_stream_csc_to_tenx_h5}
-\title{Copy an iCellR2 CSC file into a 10x HDF5 without building a dgCMatrix.}
+\title{Copy an iCellR CSC file into a 10x HDF5 without building a dgCMatrix.}
 \usage{
 .ic2_stream_csc_to_tenx_h5(csc_path, dest_path, feature_type, group = "counts")
 }
 \description{
-Copy an iCellR2 CSC file into a 10x HDF5 without building a dgCMatrix.
+Copy an iCellR CSC file into a 10x HDF5 without building a dgCMatrix.
 }
 \keyword{internal}

@@ -14,7 +14,7 @@ change.clust(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object with \code{cluster_id}.}
+\item{x}{An \code{iCellR} object with \code{cluster_id}.}
 
 \item{change.clust}{Cluster label(s) to replace.}
 
@@ -29,7 +29,7 @@ when available.}
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} object.
+Updated \code{iCellR} object.
 }
 \description{
 Edits \code{x@cell_data$cluster_id} only (no assay I/O)  -  safe at

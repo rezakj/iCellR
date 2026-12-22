@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0004.qc.stats.R
 \name{qc.stats}
 \alias{qc.stats}
-\title{Compute QC statistics for an iCellR2 object}
+\title{Compute QC statistics for an iCellR object}
 \usage{
 qc.stats(
   x,
@@ -18,7 +18,7 @@ qc.stats(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{modality}{Modality name. Default \code{"rna"}.}
 
@@ -41,11 +41,11 @@ workstations with tens of GB RAM).}
 or \code{FALSE}/\code{"silent"}.}
 }
 \value{
-Updated \code{iCellR2} or a QC data frame.
+Updated \code{iCellR} or a QC data frame.
 }
 \description{
 Computes per-cell QC from on-disk assays by streaming column chunks.
-Works with iCellR2 CSC HDF5, RDS handles, and native \code{tenx_h5}
+Works with iCellR CSC HDF5, RDS handles, and native \code{tenx_h5}
 (from \code{load10x(..., output = "virtual")}). Virtual multi-sample
 aggregations are streamed sample-by-sample  -  no merged matrix.
 }

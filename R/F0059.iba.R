@@ -16,7 +16,7 @@
 #' Conditions come from \code{cell_data[[condition.by]]} (default
 #' \code{condition_id}), not from splitting cell barcodes on \code{"_"}.
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param dims PCA columns used for neighbor search. Default \code{1:30}.
 #' @param k Neighbors taken inside each condition. Default \code{10}.
 #' @param ba.method \code{"CPCA"} (default) or \code{"CCCA"}.
@@ -24,7 +24,7 @@
 #'   \code{refit = TRUE} (and again after CCCA).
 #' @param scale.data If \code{TRUE} (default), the PCA fit centers and scales.
 #'   Mapped onto \code{run.pca(center, scale.)}; \code{plus.log.value} is
-#'   ignored (iCellR2 uses \code{log2p1}).
+#'   ignored (iCellR uses \code{log2p1}).
 #' @param gene.list Deprecated. Use \code{features}.
 #' @param plus.log.value Ignored. Kept so classic calls do not error.
 #' @param refit Recompute PCA before alignment. Default \code{FALSE} when a
@@ -35,7 +35,7 @@
 #' @param chunk.cells CCCA gather size. Default \code{30000}. Ignored by CPCA.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} object with aligned PCA embeddings.
+#' @return Updated \code{iCellR} object with aligned PCA embeddings.
 #'
 #' @examples
 #' \dontrun{

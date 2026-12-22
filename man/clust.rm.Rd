@@ -7,7 +7,7 @@
 clust.rm(x, clust.to.rm = NULL, modality = "rna", verbose = TRUE)
 }
 \arguments{
-\item{x}{An \code{iCellR2} object with \code{cluster_id}.}
+\item{x}{An \code{iCellR} object with \code{cluster_id}.}
 
 \item{clust.to.rm}{Cluster label(s) to remove.}
 
@@ -16,7 +16,7 @@ clust.rm(x, clust.to.rm = NULL, modality = "rna", verbose = TRUE)
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} with fewer rows in \code{cell_data}.
+Updated \code{iCellR} with fewer rows in \code{cell_data}.
 }
 \description{
 Drops cells whose \code{cluster_id} is in \code{clust.to.rm} from

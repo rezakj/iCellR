@@ -16,9 +16,9 @@ test_that("UMI box uses UMIs column and classic ylab (2x2 QC)", {
 
   ink <- "#1F1F1F"
   mute <- "#6E6E6E"
-  theme_qc <- iCellR2:::`.ic2_qc_dash_theme`(ink, mute, n_cond = 2L)
+  theme_qc <- iCellR:::`.ic2_qc_dash_theme`(ink, mute, n_cond = 2L)
 
-  box_u <- iCellR2:::`.ic2_qc_dash_box`(
+  box_u <- iCellR:::`.ic2_qc_dash_box`(
     df, yvar = "UMIs", ylab = "number of UMIs per cell",
     title = "UMIs / cell", cut = NULL, theme_qc = theme_qc, ink = ink, n_cond = 2L
   )
@@ -53,7 +53,7 @@ test_that("qc.dashboard static write is classic 2x2 even if doublet cols present
   )
   tmp <- tempfile(fileext = ".png")
   on.exit(unlink(tmp), add = TRUE)
-  iCellR2:::`.ic2_qc_dash_write_static`(
+  iCellR:::`.ic2_qc_dash_write_static`(
     df, filters, file = tmp, format = "png",
     width = 10, height = 8, dpi = 72
   )

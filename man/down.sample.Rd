@@ -20,7 +20,7 @@ down.sample(
 )
 }
 \arguments{
-\item{x}{An object of class \code{iCellR2}.}
+\item{x}{An object of class \code{iCellR}.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -51,7 +51,7 @@ the retained barcodes. Set \code{TRUE} only for a physical assay rewrite.}
 or \code{FALSE}/\code{"silent"}.}
 }
 \value{
-An updated \code{iCellR2} object.
+An updated \code{iCellR} object.
 }
 \description{
 Randomly down-samples cells so each level of a metadata column

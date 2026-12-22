@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0000_storage.R
 \name{.ic2_convert_mtx_dir_to_csc_hdf5}
 \alias{.ic2_convert_mtx_dir_to_csc_hdf5}
-\title{Stream a 10x MTX directory to iCellR2 CSC HDF5 (no full dgCMatrix)}
+\title{Stream a 10x MTX directory to iCellR CSC HDF5 (no full dgCMatrix)}
 \usage{
 .ic2_convert_mtx_dir_to_csc_hdf5(
   dir_path,

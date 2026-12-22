@@ -20,7 +20,7 @@
 #' \code{expected.doublet.rate} in \code{\link{run.doublets}}). When
 #' \code{x@params$qc$doublets$threshold} is present it is preferred.
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param out.name Output path prefix (no extension). Default
 #'   \code{"doublets_plot"}.
 #' @param format Character vector: \code{"png"}, \code{"pdf"}, \code{"svg"},

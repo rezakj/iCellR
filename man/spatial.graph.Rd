@@ -12,7 +12,7 @@ spatial.graph(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object after \code{\link{add.visium}} or \code{\link{add.xenium}}.}
+\item{x}{An iCellR object after \code{\link{add.visium}} or \code{\link{add.xenium}}.}
 
 \item{method}{\code{"auto"}, \code{"hex"}, \code{"square"}, \code{"knn"}, or \code{"radius"}.}
 

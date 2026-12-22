@@ -24,10 +24,10 @@
 #'
 #' @examples
 #' \dontrun{
-#' iCellR2.obj <- qc.stats(iCellR2.obj)
-#' stats.plot(iCellR2.obj, out.name = "plot1_QC")                 # HTML
-#' stats.plot(iCellR2.obj, out.name = "plot1_QC", format = "pdf")
-#' stats.plot(iCellR2.obj, out.name = "plot1_QC", format = c("html", "png"))
+#' iCellR.obj <- qc.stats(iCellR.obj)
+#' stats.plot(iCellR.obj, out.name = "plot1_QC")                 # HTML
+#' stats.plot(iCellR.obj, out.name = "plot1_QC", format = "pdf")
+#' stats.plot(iCellR.obj, out.name = "plot1_QC", format = c("html", "png"))
 #' }
 #'
 #' @export

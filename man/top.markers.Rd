@@ -7,7 +7,7 @@
 top.markers(x, topde = 10, min.base.mean = 0.2, filt.ambig = TRUE, cluster = 0)
 }
 \arguments{
-\item{x}{A markers / DE \code{data.frame} (not an iCellR2 object).}
+\item{x}{A markers / DE \code{data.frame} (not an iCellR object).}
 
 \item{topde}{Number of top genes per cluster. Default \code{10}.}
 

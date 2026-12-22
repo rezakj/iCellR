@@ -1,6 +1,6 @@
-#' iCellR2 command-line interface (bwa / samtools style)
+#' iCellR command-line interface (bwa / samtools style)
 #'
-#' Invoked by \code{exec/iCellR2}. Operates on SODA paths  -  each command is a
+#' Invoked by \code{exec/iCellR}. Operates on SODA paths  -  each command is a
 #' short R process that reads/writes the archive on disk.
 #'
 #' @param args Character vector of CLI args (default: \code{commandArgs(TRUE)}).
@@ -24,7 +24,7 @@
   rest <- if (length(args) > 1L) args[-1L] else character(0)
   handlers <- .ic2_cli_handlers()
   if (!cmd %in% names(handlers)) {
-    cat("iCellR2: unknown command '", cmd, "'\n\n", sep = "")
+    cat("iCellR: unknown command '", cmd, "'\n\n", sep = "")
     .ic2_cli_top_help()
     return(invisible(.ic2_cli_exit(1L)))
   }
@@ -34,7 +34,7 @@
       invisible(.ic2_cli_exit(0L))
     },
     error = function(e) {
-      cat("iCellR2 ", cmd, ": ", conditionMessage(e), "\n", sep = "")
+      cat("iCellR ", cmd, ": ", conditionMessage(e), "\n", sep = "")
       invisible(.ic2_cli_exit(1L))
     }
   )
@@ -50,17 +50,17 @@
 
 .ic2_cli_version_line <- function() {
   ver <- tryCatch(.ic2_package_version(), error = function(e) "?.?.?")
-  paste0("iCellR2 ", ver)
+  paste0("iCellR ", ver)
 }
 
 .ic2_cli_top_help <- function() {
   ver <- .ic2_cli_version_line()
   cat(
     "\n",
-    "Program: iCellR2 (large-scale single-cell analysis  |  SODA archive)\n",
-    "Version: ", sub("^iCellR2 ", "", ver), "\n",
+    "Program: iCellR (large-scale single-cell analysis  |  SODA archive)\n",
+    "Version: ", sub("^iCellR ", "", ver), "\n",
     "\n",
-    "Usage:   iCellR2 <command> [options]\n",
+    "Usage:   iCellR <command> [options]\n",
     "\n",
     "Command:\n",
     "  Import / project\n",
@@ -135,11 +135,11 @@
     "\n",
     "Note: The project is a SODA folder on disk, not a language-private object.\n",
     "      Typical start:\n",
-    "        iCellR2 make.obj -input raw/PBMC -sample.id pbmc -out.dir iCellR2\n",
-    "        iCellR2 qc.stats -soda iCellR2.soda\n",
-    "        iCellR2 stats.plot -soda iCellR2.soda -out.name plot1_QC -format png\n",
+    "        iCellR make.obj -input raw/PBMC -sample.id pbmc -out.dir iCellR2\n",
+    "        iCellR qc.stats -soda iCellR2.soda\n",
+    "        iCellR stats.plot -soda iCellR2.soda -out.name plot1_QC -format png\n",
     "\n",
-    "      Run `iCellR2 <command> -h` for command-specific options.\n",
+    "      Run `iCellR <command> -h` for command-specific options.\n",
     "\n",
     sep = ""
   )
@@ -343,7 +343,7 @@
   path <- .ic2_cli_resolve_soda(opts)
   obj <- open.soda(path, verbose = FALSE)
   obj <- fun(obj)
-  cat("[iCellR2] ", label, " OK\n", sep = "")
+  cat("[iCellR] ", label, " OK\n", sep = "")
   cat("  SODA: ", normalizePath(path, winslash = "/", mustWork = FALSE), "\n", sep = "")
   invisible(obj)
 }
@@ -393,7 +393,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 load10x [options]\n\n",
+      "Usage:   iCellR load10x [options]\n\n",
       "Options: -input PATH          10x directory or .h5 (required)\n",
       "         -sample.id ID        sample id (required)\n",
       "         -input.format FMT    auto|10x_dir|10x_h5|icellr2_h5\n",
@@ -428,7 +428,7 @@
     verbose = .ic2_cli_as_logical(opts$verbose, TRUE)
   )
   saveRDS(obj, out)
-  cat("[iCellR2] load10x OK\n  staged: ", normalizePath(out, winslash = "/", mustWork = FALSE), "\n", sep = "")
+  cat("[iCellR] load10x OK\n  staged: ", normalizePath(out, winslash = "/", mustWork = FALSE), "\n", sep = "")
   invisible(NULL)
 }
 
@@ -438,7 +438,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 data.aggregation [options]\n\n",
+      "Usage:   iCellR data.aggregation [options]\n\n",
       "Options: -sample PATH_OR_NAME=PATH   repeatable staged RDS or NAME=10x_path\n",
       "         -modality NAME              [rna]\n",
       "         -output MODE                virtual|sparse|matrix|data.frame|hdf5\n",
@@ -446,9 +446,9 @@
       "         -out FILE                   stage RDS [.icellr2_stage/agg.rds]\n",
       "         -overwrite -verbose BOOL\n\n",
       "Example:\n",
-      "  iCellR2 load10x -input raw/WT -sample.id WT -out .icellr2_stage/WT.rds\n",
-      "  iCellR2 load10x -input raw/KO -sample.id KO -out .icellr2_stage/KO.rds\n",
-      "  iCellR2 data.aggregation -sample .icellr2_stage/WT.rds -sample .icellr2_stage/KO.rds\n"
+      "  iCellR load10x -input raw/WT -sample.id WT -out .icellr2_stage/WT.rds\n",
+      "  iCellR load10x -input raw/KO -sample.id KO -out .icellr2_stage/KO.rds\n",
+      "  iCellR data.aggregation -sample .icellr2_stage/WT.rds -sample .icellr2_stage/KO.rds\n"
     ))
   }
   samp <- .ic2_cli_flag(opts, "sample", NULL)
@@ -488,7 +488,7 @@
   )
   out <- .ic2_cli_flag1(opts, "out", .ic2_cli_stage_file("agg.rds"))
   saveRDS(agg, out)
-  cat("[iCellR2] data.aggregation OK\n  staged: ", normalizePath(out, winslash = "/", mustWork = FALSE), "\n", sep = "")
+  cat("[iCellR] data.aggregation OK\n  staged: ", normalizePath(out, winslash = "/", mustWork = FALSE), "\n", sep = "")
   invisible(NULL)
 }
 
@@ -500,7 +500,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 make.obj [options]\n\n",
+      "Usage:   iCellR make.obj [options]\n\n",
       "Options: -out.dir STEM          ->  STEM.soda (required)\n",
       "         -project_name NAME\n",
       "         -modality NAME        [rna]\n",
@@ -563,7 +563,7 @@
     verbose = .ic2_cli_as_logical(opts$verbose, TRUE)
   )
   root <- obj@storage$root_dir %||% paste0(out.dir, ".soda")
-  cat("[iCellR2] make.obj OK\n  SODA: ", normalizePath(root, winslash = "/", mustWork = FALSE), "\n", sep = "")
+  cat("[iCellR] make.obj OK\n  SODA: ", normalizePath(root, winslash = "/", mustWork = FALSE), "\n", sep = "")
   invisible(NULL)
 }
 
@@ -575,7 +575,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 qc.stats [options]\n\n",
+      "Usage:   iCellR qc.stats [options]\n\n",
       "Options: -soda PATH -modality NAME -assay.name NAME\n",
       "         -chunk.size N -use.rcpp BOOL -update.object BOOL -verbose BOOL\n"
     ))
@@ -605,7 +605,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 run.doublets [options]\n\n",
+      "Usage:   iCellR run.doublets [options]\n\n",
       "Options: -soda PATH -modality NAME -assay.name counts\n",
       "         -expected.doublet.rate N -sim.doublet.ratio N\n",
       "         -n.neighbors N -npcs N -n.features N\n",
@@ -661,7 +661,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 stats.plot [options]\n\n",
+      "Usage:   iCellR stats.plot [options]\n\n",
       "Options: -soda PATH -out.name PREFIX -format png|html|png,html\n",
       "         -min.genes N -min.umis N -max.mito N -group.by COL\n",
       "         -width N -height N -dpi N -verbose BOOL\n"
@@ -681,7 +681,7 @@
     dpi = .ic2_cli_as_int(opts$dpi, 300L),
     verbose = .ic2_cli_as_logical(opts$verbose, TRUE)
   )
-  cat("[iCellR2] stats.plot OK\n")
+  cat("[iCellR] stats.plot OK\n")
   invisible(NULL)
 }
 
@@ -692,7 +692,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 doublets.plot [options]\n\n",
+      "Usage:   iCellR doublets.plot [options]\n\n",
       "Options: -soda PATH -out.name PREFIX -format png|html|png,html\n",
       "         -group.by COL -width N -height N -dpi N -verbose BOOL\n"
     ))
@@ -708,7 +708,7 @@
     dpi = .ic2_cli_as_int(opts$dpi, 300L),
     verbose = .ic2_cli_as_logical(opts$verbose, TRUE)
   )
-  cat("[iCellR2] doublets.plot OK\n")
+  cat("[iCellR] doublets.plot OK\n")
   invisible(NULL)
 }
 
@@ -721,7 +721,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 cell.filter [options]\n\n",
+      "Usage:   iCellR cell.filter [options]\n\n",
       "Options: -soda PATH -modality NAME -assay.name NAME\n",
       "         -min.mito N -max.mito N -min.genes N -max.genes N\n",
       "         -min.umis N -max.umis N\n",
@@ -767,7 +767,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 down.sample [options]\n\n",
+      "Usage:   iCellR down.sample [options]\n\n",
       "Options: -soda PATH -group.by COL -n.cells N -modality NAME -verbose BOOL\n"
     ))
   }
@@ -797,12 +797,12 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 hto.anno [options]\n\n",
+      "Usage:   iCellR hto.anno [options]\n\n",
       "Options: -soda PATH -cov.thr N -assignment.thr N -hto.pattern REGEX\n",
       "         -hto.features F1,F2 -feature.type NAME -plot BOOL\n",
       "         -plot.format png|pdf -max.plot.points N -out.name STEM\n",
       "         -write.tsv BOOL -verbose BOOL\n",
-      "Notes:   Annotate only. Filter + split with: iCellR2 hto.demux\n",
+      "Notes:   Annotate only. Filter + split with: iCellR hto.demux\n",
       "         CellPlex: -hto.pattern ^CMO -feature.type NULL\n"
     ))
   }
@@ -853,7 +853,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 hto.demux [options]\n\n",
+      "Usage:   iCellR hto.demux [options]\n\n",
       "Options: -soda PATH -min.percent N -min.coverage N\n",
       "         -keep.good.only BOOL -drop.low.cov BOOL -subset.cells BOOL\n",
       "         -write BOOL -out.dir DIR -out.format 10x_dir|10x_hdf5|h5\n",
@@ -899,7 +899,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 norm.data [options]\n\n",
+      "Usage:   iCellR norm.data [options]\n\n",
       "Options: -soda PATH -norm.method NAME -top.rank N -assay.name NAME\n",
       "         -new.assay.name NAME -materialize BOOL -modality NAME -verbose BOOL\n",
       "Methods: global.glsf|rpm|LogNormalize|ranked.glsf|deseq|spike.in|no.norm\n"
@@ -927,7 +927,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 gene.stats [options]\n\n",
+      "Usage:   iCellR gene.stats [options]\n\n",
       "Options: -soda PATH -modality NAME -assay.name NAME -verbose BOOL\n"
     ))
   }
@@ -949,7 +949,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 make.gene.model [options]\n\n",
+      "Usage:   iCellR make.gene.model [options]\n\n",
       "Options: -soda PATH -dispersion.limit N -base.mean.rank N -gene.num.max N\n",
       "         -gate.mode classic|mean -out.name PREFIX -format html|png|NULL\n",
       "         -my.out.put data|plot|both -modality NAME -verbose BOOL\n"
@@ -982,7 +982,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 run.pca [options]\n\n",
+      "Usage:   iCellR run.pca [options]\n\n",
       "Options: -soda PATH -method gene.model|base.mean.rank|features\n",
       "         -npcs N -transform auto|none|log2p1|log1p -top.rank N\n",
       "         -use.sketch BOOL -modality NAME -assay.name NAME -verbose BOOL\n",
@@ -1011,7 +1011,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 run.umap [options]\n\n",
+      "Usage:   iCellR run.umap [options]\n\n",
       "Options: -soda PATH -dims SPEC -use auto|pca|aligned_pca\n",
       "         -use.sketch BOOL -modality NAME -verbose BOOL\n",
       "Notes:   use=auto reads aligned_pca when it exists, otherwise pca.\n",
@@ -1038,7 +1038,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 run.knetl [options]\n\n",
+      "Usage:   iCellR run.knetl [options]\n\n",
       "Options: -soda PATH -zoom N -dims SPEC -use auto|pca|aligned_pca\n",
       "         -data.type pca|umap -joint BOOL -add.3d BOOL -modality NAME\n",
       "Notes:   kNN neighborhood (no n x n distance) embedded with UMAP.\n",
@@ -1069,7 +1069,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 run.cgumap [options]\n\n",
+      "Usage:   iCellR run.cgumap [options]\n\n",
       "Options: -soda PATH -use auto|pca|aligned_pca -dims SPEC\n",
       "         -cluster.col COL -cluster.weight N -scale BOOL -center BOOL\n",
       "         -modality NAME -verbose BOOL\n",
@@ -1097,7 +1097,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 iclust [options]\n\n",
+      "Usage:   iCellR iclust [options]\n\n",
       "Options: -soda PATH\n",
       "         -use auto|pca|aligned_pca|umap|aligned_umap|\n",
       "             tsne|aligned_tsne|knetl|aligned_knetl\n",
@@ -1127,7 +1127,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 run.impute [options]\n\n",
+      "Usage:   iCellR run.impute [options]\n\n",
       "Options: -soda PATH -nn N -dims SPEC -reduction pca|umap -use auto|pca|aligned_pca\n",
       "         -assay.name NAME -new.assay.name NAME -chunk.cells N\n",
       "         -modality NAME -overwrite BOOL -set.active BOOL -verbose BOOL\n",
@@ -1163,7 +1163,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 iba [options]\n\n",
+      "Usage:   iCellR iba [options]\n\n",
       "Options: -soda PATH -k N -dims SPEC\n",
       "         -ba.method CPCA|CCCA  (default CPCA)\n",
       "         -condition.by condition_id -refit BOOL\n",
@@ -1195,7 +1195,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 run.pseudotime [options]\n\n",
+      "Usage:   iCellR run.pseudotime [options]\n\n",
       "Options: -soda PATH -root.cluster ID (default: largest cluster)\n",
       "         -soft.branches BOOL -n.tips N -verbose BOOL\n"
     ))
@@ -1222,7 +1222,7 @@
   opts <- .ic2_cli_parse(args, defaults = list(input = NULL, assay.name = "counts"))
   if (isTRUE(opts[["__help__"]]) || is.null(opts$input) || !nzchar(as.character(opts$input)[1L])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 add.adt -soda PATH -input adt.tsv [options]\n\n",
+      "Usage:   iCellR add.adt -soda PATH -input adt.tsv [options]\n\n",
       "Options: -assay.name counts\n",
       "Notes:   TSV is antibodies x cells (rownames = antibodies).\n",
       "         Writes modalities/adt/assays/counts. RNA is unchanged.\n"
@@ -1241,7 +1241,7 @@
   opts <- .ic2_cli_parse(args, defaults = list(assay.name = "counts", new.assay.name = "data"))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 norm.adt -soda PATH [options]\n\n",
+      "Usage:   iCellR norm.adt -soda PATH [options]\n\n",
       "Options: -assay.name counts -new.assay.name data\n",
       "Notes:   Per-cell CLR. Writes modalities/adt/assays/data.\n"
     ))
@@ -1261,7 +1261,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 adt.rna.merge -soda PATH [options]\n\n",
+      "Usage:   iCellR adt.rna.merge -soda PATH [options]\n\n",
       "Options: -rna.dims 30 -adt.dims 10 -adt.assay data\n",
       "Notes:   Needs run.pca and norm.adt. Writes multimodal/rna_adt.\n",
       "         Does not replace reductions/pca or the RNA assay.\n"
@@ -1281,7 +1281,7 @@
   opts <- .ic2_cli_parse(args, defaults = list(input = NULL, cond.name = NULL, productive.only = TRUE))
   if (isTRUE(opts[["__help__"]]) || is.null(opts$input) || !nzchar(as.character(opts$input)[1L])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 add.vdj -soda PATH -input filtered_contig_annotations.csv\n\n",
+      "Usage:   iCellR add.vdj -soda PATH -input filtered_contig_annotations.csv\n\n",
       "Options: -cond.name SAMPLE -productive.only TRUE|FALSE\n",
       "Notes:   10x CSV/TSV or AIRR. Writes modalities/vdj and cell_data clonotype columns.\n",
       "         Barcodes are matched, not rewritten. Frequency is cells, not rows/2.\n"
@@ -1301,7 +1301,7 @@
   opts <- .ic2_cli_parse(args, defaults = list(plot = FALSE, out.name = NULL))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 vdj.stats -soda PATH [options]\n\n",
+      "Usage:   iCellR vdj.stats -soda PATH [options]\n\n",
       "Options: -plot TRUE|FALSE -out.name stats.png\n",
       "Notes:   Writes modalities/vdj/stats.tsv. TCR and BCR bins.\n"
     ))
@@ -1321,7 +1321,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 clono.plot -soda PATH [-clono ID] [options]\n\n",
+      "Usage:   iCellR clono.plot -soda PATH [-clono ID] [options]\n\n",
       "Options: -plot.type umap|pca|knetl -max.cells 200000 -out.name plot.png\n",
       "         -interactive TRUE  writes HTML of the sampled plot\n",
       "Notes:   Omit -clono to color by expansion bin. Highlighted cells are all kept.\n"
@@ -1344,7 +1344,7 @@
   opts <- .ic2_cli_parse(args, defaults = list(assay.name = "data"))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 cc -soda PATH [options]\n\n",
+      "Usage:   iCellR cc -soda PATH [options]\n\n",
       "Options: -assay.name data\n",
       "Notes:   Streams S and G2M genes. Writes cell_data$Phase.\n"
     ))
@@ -1360,7 +1360,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 run.tsne -soda PATH [options]\n\n",
+      "Usage:   iCellR run.tsne -soda PATH [options]\n\n",
       "Options: -use auto|pca|aligned_pca -dims 30 -perplexity 30 -theta 0.5 -max_iter 750\n",
       "Notes:   tSNE of the stored PCA. Does not read the gene matrix.\n"
     ))
@@ -1382,7 +1382,7 @@
   opts <- .ic2_cli_parse(args, defaults = list(input = NULL, cond.name = NULL, bin.size = "8"))
   if (isTRUE(opts[["__help__"]]) || is.null(opts$input) || !nzchar(as.character(opts$input)[1L])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 add.visium -soda PATH -input spatial_dir [options]\n\n",
+      "Usage:   iCellR add.visium -soda PATH -input spatial_dir [options]\n\n",
       "Options: -cond.name SAMPLE -bin.size 8\n",
       "Notes:   CSV or parquet positions. HD outs uses binned_outputs/square_*um.\n",
       "         Coordinates are also stored in microns (spatial_x_um).\n"
@@ -1401,7 +1401,7 @@
   opts <- .ic2_cli_parse(args, defaults = list(input = NULL, cond.name = NULL))
   if (isTRUE(opts[["__help__"]]) || is.null(opts$input) || !nzchar(as.character(opts$input)[1L])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 add.xenium -soda PATH -input xenium_outs [options]\n\n",
+      "Usage:   iCellR add.xenium -soda PATH -input xenium_outs [options]\n\n",
       "Options: -cond.name SAMPLE\n",
       "Notes:   cells.parquet centroids in microns. transcripts.parquet is not loaded.\n"
     ))
@@ -1418,7 +1418,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 spatial.plot -soda PATH [options]\n\n",
+      "Usage:   iCellR spatial.plot -soda PATH [options]\n\n",
       "Options: -col.by clusters|gene|cc|nGenes|UMIs|mt -gene GENE -out.name plot.png\n",
       "         -mark auto|point|raster -max.spots 200000\n",
       "         -xlim MIN,MAX -ylim MIN,MAX   crop; uses the hires image\n"
@@ -1447,7 +1447,7 @@
   opts <- .ic2_cli_parse(args, defaults = list(k = "6", method = "auto", radius.um = "30"))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 spatial.graph -soda PATH [options]\n\n",
+      "Usage:   iCellR spatial.graph -soda PATH [options]\n\n",
       "Options: -method auto|hex|square|knn|radius -k 6 -radius.um 30\n",
       "Notes:   auto: hex Visium, square Visium HD, radius Xenium.\n",
       "         Skips in_tissue == 0. Writes graphs/spatial_knn/edges.tsv.\n"
@@ -1469,7 +1469,7 @@
   ))
   if (isTRUE(opts[["__help__"]]) || is.null(opts$gene) || !nzchar(as.character(opts$gene)[1L])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 spatial.transcripts -soda PATH -gene CD3E [options]\n\n",
+      "Usage:   iCellR spatial.transcripts -soda PATH -gene CD3E [options]\n\n",
       "Options: -max.points 200000 -out.name tx.png -xlim MIN,MAX -ylim MIN,MAX\n",
       "Notes:   Streams one gene from transcripts.parquet. Needs the arrow package.\n"
     ))
@@ -1498,7 +1498,7 @@
   inputs <- .ic2_cli_flag(opts, "input", NULL)
   if (isTRUE(opts[["__help__"]]) || is.null(inputs)) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 merge.peaks -input peaks_a.bed -input peaks_b.bed [options]\n\n",
+      "Usage:   iCellR merge.peaks -input peaks_a.bed -input peaks_b.bed [options]\n\n",
       "Options: -gap 0 -min.width 1 -out consensus_peaks.tsv\n",
       "Notes:   Overlapping or book-ended peaks on one chromosome become one id\n",
       "         (chr_start_end). -gap -1 merges overlaps only. A second file,\n",
@@ -1530,8 +1530,8 @@
   inputs <- .ic2_cli_flag(opts, "input", NULL)
   if (isTRUE(opts[["__help__"]]) || is.null(inputs)) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 add.atac -input ATAC_OUTS -sample.id ID -out.dir NAME\n",
-      "         iCellR2 add.atac -soda PATH -input ATAC_OUTS\n\n",
+      "Usage:   iCellR add.atac -input ATAC_OUTS -sample.id ID -out.dir NAME\n",
+      "         iCellR add.atac -soda PATH -input ATAC_OUTS\n\n",
       "Options: -input DIR  (repeat for each sample) -sample.ids a,b\n",
       "         -peaks consensus_peaks.tsv -out.dir NAME -overwrite\n",
       "Notes:   No -soda: ATAC only, same on-disk load as load10x.\n",
@@ -1575,10 +1575,10 @@
   opts <- .ic2_cli_parse(args, defaults = list(assay.name = "counts", new.assay.name = "tfidf"))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 norm.atac -soda PATH [options]\n\n",
+      "Usage:   iCellR norm.atac -soda PATH [options]\n\n",
       "Options: -assay.name counts -new.assay.name tfidf\n",
       "Notes:   Signac TF-IDF method 1. Then:\n",
-      "         iCellR2 run.pca -soda PATH -modality atac -assay.name tfidf\n"
+      "         iCellR run.pca -soda PATH -modality atac -assay.name tfidf\n"
     ))
   }
   .ic2_cli_mutate_soda(opts, function(obj) {
@@ -1596,7 +1596,7 @@
   ))
   if (isTRUE(opts[["__help__"]]) || is.null(opts$genes)) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 gene.activity -soda PATH -genes genes.gtf [options]\n\n",
+      "Usage:   iCellR gene.activity -soda PATH -genes genes.gtf [options]\n\n",
       "Options: -upstream 2000 -downstream 0 -assay.name counts\n",
       "Notes:   Sums peaks over each gene body plus upstream. Writes\n",
       "         modalities/atac/assays/gene.activity.\n"
@@ -1630,8 +1630,8 @@
   both <- split_in(.ic2_cli_flag(opts, "input", NULL))
   if (isTRUE(opts[["__help__"]]) || (is.null(rna) && is.null(atac) && is.null(both))) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 add.multiome -rna.input RNA -atac.input ATAC -sample.id ID -out.dir NAME\n",
-      "         iCellR2 add.multiome -input ARC_OUTS -sample.id ID -out.dir NAME\n\n",
+      "Usage:   iCellR add.multiome -rna.input RNA -atac.input ATAC -sample.id ID -out.dir NAME\n",
+      "         iCellR add.multiome -input ARC_OUTS -sample.id ID -out.dir NAME\n\n",
       "Options: -sample.ids a,b -peaks consensus_peaks.tsv -soda PATH -overwrite\n",
       "Notes:   RNA + ATAC only. Inputs are load10x formats and stay on disk.\n",
       "         -input is both sides when one folder contains both matrices.\n"
@@ -1669,7 +1669,7 @@
   opts <- .ic2_cli_parse(args, defaults = list(rna.dims = "1:30", atac.dims = "2:30"))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 atac.rna.merge -soda PATH [options]\n\n",
+      "Usage:   iCellR atac.rna.merge -soda PATH [options]\n\n",
       "Options: -rna.dims 1:30 -atac.dims 2:30\n",
       "Notes:   Scaled concat of the two PCAs. Writes multimodal/rna_atac.\n",
       "         Does not replace reductions/pca. ATAC PC1 is dropped by default.\n"
@@ -1696,7 +1696,7 @@
   opts <- .ic2_cli_parse(args, defaults = list(genes = NULL, assay.name = "data"))
   if (isTRUE(opts[["__help__"]]) || is.null(opts$genes) || !nzchar(as.character(opts$genes)[1L])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 spatial.genes -soda PATH -genes CD3E,MS4A1 [options]\n\n",
+      "Usage:   iCellR spatial.genes -soda PATH -genes CD3E,MS4A1 [options]\n\n",
       "Options: -assay.name data\n",
       "Notes:   -genes is a comma-separated list or a file with one gene per line.\n",
       "         Needs spatial.graph. Writes metadata/spatial/svg.tsv.\n"
@@ -1716,7 +1716,7 @@
   ))
   if (isTRUE(opts[["__help__"]]) || is.null(opts$genes) || !nzchar(as.character(opts$genes)[1L])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 i.score -soda PATH -genes sets.tsv [options]\n\n",
+      "Usage:   iCellR i.score -soda PATH -genes sets.tsv [options]\n\n",
       "Options: -assay.name data|counts|imputed -method tirosh|mean|sum|zscore\n",
       "         -assignment.thr N -cov.thr N -modality NAME\n",
       "Notes:   sets.tsv has columns set and gene (one gene per row).\n",
@@ -1751,7 +1751,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 findMarkers [options]\n\n",
+      "Usage:   iCellR findMarkers [options]\n\n",
       "Options: -soda PATH -out FILE [markers.tsv]\n",
       "         -modality NAME -assay.name NAME -transform MODE\n",
       "         -fold.change N -pval.test t.test|wilcox.test -positive BOOL -verbose BOOL\n"
@@ -1770,7 +1770,7 @@
   )
   out <- .ic2_cli_flag1(opts, "out", "markers.tsv")
   utils::write.table(markers, file = out, sep = "\t", quote = FALSE, row.names = FALSE)
-  cat("[iCellR2] findMarkers OK\n  wrote: ", normalizePath(out, winslash = "/", mustWork = FALSE), "\n", sep = "")
+  cat("[iCellR] findMarkers OK\n  wrote: ", normalizePath(out, winslash = "/", mustWork = FALSE), "\n", sep = "")
   invisible(NULL)
 }
 
@@ -1781,7 +1781,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 top.markers [options]\n\n",
+      "Usage:   iCellR top.markers [options]\n\n",
       "Options: -markers FILE -topde N -min.base.mean N -filt.ambig BOOL -out FILE\n"
     ))
   }
@@ -1803,7 +1803,7 @@
   } else {
     writeLines(as.character(unlist(top)), out)
   }
-  cat("[iCellR2] top.markers OK\n  wrote: ", normalizePath(out, winslash = "/", mustWork = FALSE), "\n", sep = "")
+  cat("[iCellR] top.markers OK\n  wrote: ", normalizePath(out, winslash = "/", mustWork = FALSE), "\n", sep = "")
   invisible(NULL)
 }
 
@@ -1813,7 +1813,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 run.diff.exp [options]\n\n",
+      "Usage:   iCellR run.diff.exp [options]\n\n",
       "Options: -soda PATH -compare clusters|conditions\n",
       "         -group.1 ID -group.2 ID  (required)\n",
       "         -out FILE.tsv -modality NAME -verbose BOOL\n"
@@ -1845,7 +1845,7 @@
       utils::write.table(tab, file = out, sep = "\t", quote = FALSE, row.names = FALSE)
     }
   }
-  cat("[iCellR2] run.diff.exp OK\n  wrote: ", normalizePath(out, winslash = "/", mustWork = FALSE), "\n", sep = "")
+  cat("[iCellR] run.diff.exp OK\n  wrote: ", normalizePath(out, winslash = "/", mustWork = FALSE), "\n", sep = "")
   invisible(NULL)
 }
 
@@ -1856,7 +1856,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 volcano.ma.plot [options]\n\n",
+      "Usage:   iCellR volcano.ma.plot [options]\n\n",
       "Options: -de FILE.tsv | -soda PATH (uses latest DE in SODA)\n",
       "         -plot.type volcano|ma -out FILE.png -interactive BOOL\n"
     ))
@@ -1882,7 +1882,7 @@
       dpi = .ic2_cli_as_int(opts$dpi, 150L)
     )
   }
-  cat("[iCellR2] volcano.ma.plot OK\n")
+  cat("[iCellR] volcano.ma.plot OK\n")
   invisible(NULL)
 }
 
@@ -1890,7 +1890,7 @@
   opts <- .ic2_cli_parse(args, defaults = list(modality = "rna", verbose = TRUE))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 clust.avg.exp [options]\n\n",
+      "Usage:   iCellR clust.avg.exp [options]\n\n",
       "Options: -soda PATH -conds.to.avg ID|NULL -modality NAME -verbose BOOL\n"
     ))
   }
@@ -1903,7 +1903,7 @@
     conds.to.avg = conds,
     verbose = .ic2_cli_as_logical(opts$verbose, TRUE)
   )
-  cat("[iCellR2] clust.avg.exp OK\n")
+  cat("[iCellR] clust.avg.exp OK\n")
   invisible(NULL)
 }
 
@@ -1914,7 +1914,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 clust.stats.plot [options]\n\n",
+      "Usage:   iCellR clust.stats.plot [options]\n\n",
       "Options: -soda PATH -plot.type box.mito|box.gene|box.umi|...\n",
       "         -out FILE.png -interactive BOOL\n"
     ))
@@ -1935,7 +1935,7 @@
       dpi = .ic2_cli_as_int(opts$dpi, 300L)
     )
   }
-  cat("[iCellR2] clust.stats.plot OK\n")
+  cat("[iCellR] clust.stats.plot OK\n")
   invisible(NULL)
 }
 
@@ -1947,7 +1947,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 clust.cond.info [options]\n\n",
+      "Usage:   iCellR clust.cond.info [options]\n\n",
       "Options: -soda PATH -plot.type pie|bar|table\n",
       "         -my.out.put plot|data -normalize.ncell BOOL\n",
       "         -normalize.by percentage|counts -out FILE.png\n"
@@ -1970,7 +1970,7 @@
       dpi = .ic2_cli_as_int(opts$dpi, 300L)
     )
   }
-  cat("[iCellR2] clust.cond.info OK\n")
+  cat("[iCellR] clust.cond.info OK\n")
   invisible(NULL)
 }
 
@@ -1982,7 +1982,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 cluster.plot [options]\n\n",
+      "Usage:   iCellR cluster.plot [options]\n\n",
       "Options: -soda PATH\n",
       "         -plot.type umap|aligned_umap|pca|aligned_pca|\n",
       "                   tsne|aligned_tsne|knetl|aligned_knetl|\n",
@@ -2012,7 +2012,7 @@
       dpi = .ic2_cli_as_int(opts$dpi, 300L)
     )
   }
-  cat("[iCellR2] cluster.plot OK\n")
+  cat("[iCellR] cluster.plot OK\n")
   invisible(NULL)
 }
 
@@ -2023,7 +2023,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 pseudotime.arrows [options]\n\n",
+      "Usage:   iCellR pseudotime.arrows [options]\n\n",
       "Options: -soda PATH -plot.type umap|pca|cgumap -col.by COL\n",
       "         -style stream|arrows|both -out FILE.png -width N -height N -dpi N\n"
     ))
@@ -2050,7 +2050,7 @@
     height = .ic2_cli_as_num(opts$height, 6),
     dpi = .ic2_cli_as_int(opts$dpi, 300L)
   )
-  cat("[iCellR2] pseudotime.arrows OK\n")
+  cat("[iCellR] pseudotime.arrows OK\n")
   invisible(NULL)
 }
 
@@ -2061,7 +2061,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 heatmap.gg.plot [options]\n\n",
+      "Usage:   iCellR heatmap.gg.plot [options]\n\n",
       "Options: -soda PATH -gene A,B,C | -gene.file FILE\n",
       "         -group.by cells|clusters|conditions -out FILE.png\n",
       "         -width N -height N -dpi N -interactive BOOL -out.name PREFIX\n"
@@ -2087,7 +2087,7 @@
       dpi = .ic2_cli_as_int(opts$dpi, 300L)
     )
   }
-  cat("[iCellR2] heatmap.gg.plot OK\n")
+  cat("[iCellR] heatmap.gg.plot OK\n")
   invisible(NULL)
 }
 
@@ -2098,7 +2098,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 bubble.gg.plot [options]\n\n",
+      "Usage:   iCellR bubble.gg.plot [options]\n\n",
       "Options: -soda PATH -gene A,B,C | -gene.file FILE\n",
       "         -group.by clusters|conditions -out FILE.png -interactive BOOL\n"
     ))
@@ -2123,7 +2123,7 @@
       dpi = .ic2_cli_as_int(opts$dpi, 300L)
     )
   }
-  cat("[iCellR2] bubble.gg.plot OK\n")
+  cat("[iCellR] bubble.gg.plot OK\n")
   invisible(NULL)
 }
 
@@ -2134,7 +2134,7 @@
   ))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 gene.plot [options]\n\n",
+      "Usage:   iCellR gene.plot [options]\n\n",
       "Options: -soda PATH -gene A,B,C | -gene.file FILE\n",
       "         -plot.type auto|umap|aligned_umap|pca|aligned_pca|\n",
       "                    tsne|aligned_tsne|knetl|aligned_knetl|\n",
@@ -2168,7 +2168,7 @@
       dpi = .ic2_cli_as_int(opts$dpi, 300L)
     )
   }
-  cat("[iCellR2] gene.plot OK\n")
+  cat("[iCellR] gene.plot OK\n")
   invisible(NULL)
 }
 
@@ -2177,32 +2177,32 @@
 .ic2_cli_cmd_open <- function(args) {
   opts <- .ic2_cli_parse(args, defaults = list(verbose = TRUE))
   if (isTRUE(opts[["__help__"]])) {
-    return(.ic2_cli_help("Usage:   iCellR2 open -soda PATH [-verbose BOOL]\n"))
+    return(.ic2_cli_help("Usage:   iCellR open -soda PATH [-verbose BOOL]\n"))
   }
   path <- .ic2_cli_resolve_soda(opts)
   open.soda(path, verbose = .ic2_cli_as_logical(opts$verbose, TRUE))
-  cat("[iCellR2] open OK  |  ", basename(normalizePath(path)), "\n", sep = "")
+  cat("[iCellR] open OK  |  ", basename(normalizePath(path)), "\n", sep = "")
   invisible(NULL)
 }
 
 .ic2_cli_cmd_validate <- function(args) {
   opts <- .ic2_cli_parse(args, defaults = list(verbose = TRUE))
   if (isTRUE(opts[["__help__"]])) {
-    return(.ic2_cli_help("Usage:   iCellR2 validate -soda PATH [-verbose BOOL]\n"))
+    return(.ic2_cli_help("Usage:   iCellR validate -soda PATH [-verbose BOOL]\n"))
   }
   validate.soda(.ic2_cli_resolve_soda(opts), verbose = .ic2_cli_as_logical(opts$verbose, TRUE))
-  cat("[iCellR2] validate OK\n")
+  cat("[iCellR] validate OK\n")
   invisible(NULL)
 }
 
 .ic2_cli_cmd_refresh <- function(args) {
   opts <- .ic2_cli_parse(args)
   if (isTRUE(opts[["__help__"]])) {
-    return(.ic2_cli_help("Usage:   iCellR2 refresh -soda PATH\n"))
+    return(.ic2_cli_help("Usage:   iCellR refresh -soda PATH\n"))
   }
   path <- .ic2_cli_resolve_soda(opts)
   refresh.soda(path)
-  cat("[iCellR2] refresh OK\n  index: ", file.path(normalizePath(path), "index.html"), "\n", sep = "")
+  cat("[iCellR] refresh OK\n  index: ", file.path(normalizePath(path), "index.html"), "\n", sep = "")
   invisible(NULL)
 }
 
@@ -2210,33 +2210,33 @@
   opts <- .ic2_cli_parse(args, defaults = list(dir = path.expand("~/bin")))
   if (isTRUE(opts[["__help__"]])) {
     return(.ic2_cli_help(
-      "Usage:   iCellR2 install-cli [-dir PATH]\n\n",
-      "Symlinks exec/iCellR2 into ~/bin (add that dir to PATH).\n"
+      "Usage:   iCellR install-cli [-dir PATH]\n\n",
+      "Symlinks exec/iCellR into ~/bin (add that dir to PATH).\n"
     ))
   }
-  src <- system.file("exec", "iCellR2", package = "iCellR2")
+  src <- system.file("exec", "iCellR", package = "iCellR")
   if (!nzchar(src) || !file.exists(src)) {
     cand <- Sys.getenv("ICELLR2_CLI_HOME", unset = "")
-    if (nzchar(cand) && file.exists(file.path(cand, "iCellR2"))) {
-      src <- file.path(cand, "iCellR2")
+    if (nzchar(cand) && file.exists(file.path(cand, "iCellR"))) {
+      src <- file.path(cand, "iCellR")
     } else {
-      stop("Could not find exec/iCellR2. Reinstall iCellR2 with the exec/ folder.", call. = FALSE)
+      stop("Could not find exec/iCellR. Reinstall iCellR with the exec/ folder.", call. = FALSE)
     }
   }
   dest_dir <- path.expand(.ic2_cli_flag1(opts, "dir", "~/bin"))
   dir.create(dest_dir, showWarnings = FALSE, recursive = TRUE)
-  dest <- file.path(dest_dir, "iCellR2")
+  dest <- file.path(dest_dir, "iCellR")
   if (file.exists(dest)) unlink(dest)
   file.symlink(normalizePath(src, winslash = "/", mustWork = TRUE), dest)
   Sys.chmod(src, mode = "0755")
-  cat("[iCellR2] install-cli OK\n  linked: ", dest, " -> ", normalizePath(src), "\n", sep = "")
+  cat("[iCellR] install-cli OK\n  linked: ", dest, " -> ", normalizePath(src), "\n", sep = "")
   cat("  ensure PATH contains: ", dest_dir, "\n", sep = "")
   invisible(NULL)
 }
 
-#' Install the iCellR2 bash launcher onto PATH
+#' Install the iCellR bash launcher onto PATH
 #'
-#' Symlinks \code{exec/iCellR2} into \code{~/bin} (or \code{dir}).
+#' Symlinks \code{exec/iCellR} into \code{~/bin} (or \code{dir}).
 #'
 #' @param dir Install directory. Default \code{~/bin}.
 #' @return Path to the symlink (invisible).
@@ -2246,5 +2246,5 @@ install.cli <- function(dir = path.expand("~/bin")) {
   options(iCellR2.cli.noquit = TRUE)
   on.exit(options(iCellR2.cli.noquit = old), add = TRUE)
   .ic2_cli_cmd_install(c("-dir", dir))
-  invisible(file.path(path.expand(dir), "iCellR2"))
+  invisible(file.path(path.expand(dir), "iCellR"))
 }

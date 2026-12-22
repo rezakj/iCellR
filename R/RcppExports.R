@@ -2,14 +2,14 @@
 # Generator token: 10BE3573-1514-4C36-9D1C-5A225CD40393
 
 jaccard_coeff <- function(idx) {
-    .Call(`_iCellR2_jaccard_coeff`, idx)
+    .Call(`_iCellR_jaccard_coeff`, idx)
 }
 
 #' Read Matrix Market header only
 #' @keywords internal
 #' @noRd
 cpp_mtx_info <- function(path) {
-    .Call(`_iCellR2_cpp_mtx_info`, path)
+    .Call(`_iCellR_cpp_mtx_info`, path)
 }
 
 #' Parse MTX/MTX.GZ into full CSC vectors (high-RAM fast path)
@@ -20,7 +20,7 @@ cpp_mtx_info <- function(path) {
 #' @keywords internal
 #' @noRd
 cpp_mtx_to_csc <- function(path, progress = NULL, progress_every = 2000000.0) {
-    .Call(`_iCellR2_cpp_mtx_to_csc`, path, progress, progress_every)
+    .Call(`_iCellR_cpp_mtx_to_csc`, path, progress, progress_every)
 }
 
 #' Stream column-sorted MTX into R via chunk flushes (low-RAM path)
@@ -33,14 +33,14 @@ cpp_mtx_to_csc <- function(path, progress = NULL, progress_every = 2000000.0) {
 #' @keywords internal
 #' @noRd
 cpp_mtx_stream_sorted <- function(path, flush_chunk, progress = NULL, chunk_nnz = 5000000.0, progress_every = 2000000.0) {
-    .Call(`_iCellR2_cpp_mtx_stream_sorted`, path, flush_chunk, progress, chunk_nnz, progress_every)
+    .Call(`_iCellR_cpp_mtx_stream_sorted`, path, flush_chunk, progress, chunk_nnz, progress_every)
 }
 
 cpp_sparse_col_stats <- function(mat) {
-    .Call(`_iCellR2_cpp_sparse_col_stats`, mat)
+    .Call(`_iCellR_cpp_sparse_col_stats`, mat)
 }
 
 cpp_sparse_row_accum <- function(mat, sum, sumsq, nnz) {
-    invisible(.Call(`_iCellR2_cpp_sparse_row_accum`, mat, sum, sumsq, nnz))
+    invisible(.Call(`_iCellR_cpp_sparse_row_accum`, mat, sum, sumsq, nnz))
 }
 

@@ -7,7 +7,7 @@
 add.adt(x = NULL, adt.data = NULL, assay.name = "counts", overwrite = TRUE)
 }
 \arguments{
-\item{x}{An iCellR2 object.}
+\item{x}{An iCellR object.}
 
 \item{adt.data}{Features-by-cells data.frame or matrix, or a TSV path
 (rownames = antibodies, colnames = cell ids).}
@@ -17,7 +17,7 @@ add.adt(x = NULL, adt.data = NULL, assay.name = "counts", overwrite = TRUE)
 \item{overwrite}{Replace an existing ADT assay file.}
 }
 \value{
-The iCellR2 object.
+The iCellR object.
 }
 \description{
 Writes \code{modalities/adt/assays/counts} aligned to \code{cell_data}.

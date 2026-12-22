@@ -24,7 +24,7 @@ iba(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{dims}{PCA columns used for neighbor search. Default \code{1:30}.}
 
@@ -39,7 +39,7 @@ iba(
 
 \item{scale.data}{If \code{TRUE} (default), the PCA fit centers and scales.
 Mapped onto \code{run.pca(center, scale.)}; \code{plus.log.value} is
-ignored (iCellR2 uses \code{log2p1}).}
+ignored (iCellR uses \code{log2p1}).}
 
 \item{gene.list}{Deprecated. Use \code{features}.}
 
@@ -57,7 +57,7 @@ PCA reduction is already on disk.}
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} object with aligned PCA embeddings.
+Updated \code{iCellR} object with aligned PCA embeddings.
 }
 \description{
 Same idea as classic \code{iba}: each cell is replaced by the mean of its

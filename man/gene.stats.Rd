@@ -19,7 +19,7 @@ gene.stats(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -49,7 +49,7 @@ Default \code{1e9}. Raise on big-RAM / local-SSD servers; lower if RAM-bound.}
 or \code{FALSE}/\code{"silent"}.}
 }
 \value{
-Updated \code{iCellR2} object (or a data frame if
+Updated \code{iCellR} object (or a data frame if
 \code{update.object = FALSE}).
 }
 \description{

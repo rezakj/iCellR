@@ -18,7 +18,7 @@ clust.avg.exp(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object with \code{cluster_id} in
+\item{x}{An \code{iCellR} object with \code{cluster_id} in
 \code{cell_data} (from \code{\link{run.clustering}}).}
 
 \item{modality}{Modality. Default \code{"rna"}.}
@@ -44,7 +44,7 @@ Default \code{5}.}
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} with cluster averages in
+Updated \code{iCellR} with cluster averages in
 \code{x@misc$clust.avg} and SODA metadata.
 }
 \description{

@@ -2,11 +2,11 @@
 % Please edit documentation in R/F0000_storage.R
 \name{.ic2_hdf5_format}
 \alias{.ic2_hdf5_format}
-\title{Read format string from an iCellR2 HDF5 assay group}
+\title{Read format string from an iCellR HDF5 assay group}
 \usage{
 .ic2_hdf5_format(filepath, group = "counts")
 }
 \description{
-Read format string from an iCellR2 HDF5 assay group
+Read format string from an iCellR HDF5 assay group
 }
 \keyword{internal}

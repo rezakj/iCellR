@@ -1,3 +1,3 @@
 library(testthat)
-library(iCellR2)
-test_check("iCellR2")
+library(iCellR)
+test_check("iCellR")

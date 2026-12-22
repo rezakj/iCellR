@@ -37,7 +37,7 @@ make.gene.model(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object with gene stats available
+\item{x}{An \code{iCellR} object with gene stats available
 (run \code{\link{gene.stats}} first).}
 
 \item{modality}{Modality. Default \code{"rna"}.}
@@ -90,7 +90,7 @@ Dual export uses \code{width * 2}  x  \code{height}. Default \code{6}.}
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} (and/or a ggplot), depending on
+Updated \code{iCellR} (and/or a ggplot), depending on
 \code{my.out.put}. Written file paths are attached as attribute
 \code{files} when \code{format} is set.
 }

@@ -15,7 +15,7 @@ benchmark.plot(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object, a SODA directory path, a
+\item{x}{An \code{iCellR} object, a SODA directory path, a
 \code{benchmark.txt} path, or a \code{session_stats.json} path.}
 
 \item{out.file}{Output path. Default \code{"benchmark.pdf"} under

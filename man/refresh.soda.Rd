@@ -7,7 +7,7 @@
 refresh.soda(x)
 }
 \arguments{
-\item{x}{An \code{iCellR2} object with \code{x@storage$root_dir} set,
+\item{x}{An \code{iCellR} object with \code{x@storage$root_dir} set,
 or a SODA directory path (character).}
 }
 \value{

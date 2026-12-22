@@ -25,7 +25,7 @@
 #' colour / value scale; character / factor columns use discrete colours
 #' (embedding scatter only).
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param gene Gene id(s) and/or metadata column(s). Use \code{"meta:COL"}
 #'   to force a \code{cell_data} column. Multiple values  ->  faceted
 #'   scatter / faceted violin.

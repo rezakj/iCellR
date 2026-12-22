@@ -5,7 +5,7 @@
 #' Bins with \code{in_tissue == 0} are left out. Edges are one undirected list
 #' at \code{graphs/spatial_knn/edges.tsv}. No spot-by-spot distance matrix.
 #'
-#' @param x An iCellR2 object after \code{\link{add.visium}} or \code{\link{add.xenium}}.
+#' @param x An iCellR object after \code{\link{add.visium}} or \code{\link{add.xenium}}.
 #' @param method \code{"auto"}, \code{"hex"}, \code{"square"}, \code{"knn"}, or \code{"radius"}.
 #' @param k Neighbors for \code{knn}. For \code{square}, 4 is orthogonal and 8
 #'   includes diagonals. For \code{radius}, this is the maximum neighbors kept
@@ -21,7 +21,7 @@
 #' @export
 spatial.graph <- function(x = NULL, method = c("auto", "hex", "square", "knn", "radius"), k = 6L, radius.um = 30) {
   method <- match.arg(method)
-  if (!inherits(x, "iCellR2")) stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
   cd <- x@cell_data
   if (!all(c("spatial_x", "spatial_y") %in% colnames(cd))) {
     stop("No spatial coordinates. Run add.visium() or add.xenium() first.")

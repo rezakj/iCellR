@@ -2,13 +2,13 @@
 #'
 #' Counts cells (not contig rows) in singleton, doubleton, and quartile bins,
 #' separately for each chain and for paired TRA+TRB or IGH+light. Writes
-#' \code{modalities/vdj/stats.tsv} when given an iCellR2 object.
+#' \code{modalities/vdj/stats.tsv} when given an iCellR object.
 #'
-#' @param x An iCellR2 object after \code{\link{add.vdj}}, or a contig data.frame.
+#' @param x An iCellR object after \code{\link{add.vdj}}, or a contig data.frame.
 #' @param my.vdj Alias of a contig data.frame when \code{x} is missing.
 #' @param plot If \code{TRUE}, draw a bar of expansion bins (not one point per CDR3).
 #' @param out.name PNG path when \code{plot = TRUE}.
-#' @return The iCellR2 object when \code{x} is one (stats path on
+#' @return The iCellR object when \code{x} is one (stats path on
 #'   \code{modalities$vdj$repertoire}). A data.frame when \code{x} is a table.
 #' @examples
 #' \dontrun{
@@ -18,7 +18,7 @@
 vdj.stats <- function(x = NULL, my.vdj = NULL, plot = FALSE, out.name = NULL) {
   src <- NULL
   root <- NULL
-  if (inherits(x, "iCellR2")) {
+  if (inherits(x, "iCellR")) {
     root <- x@storage$root_dir
     path <- x@modalities$vdj$cells %||% file.path(root, "modalities", "vdj", "cells.tsv")
     if (!is.character(path) || !file.exists(path)) {
@@ -40,7 +40,7 @@ vdj.stats <- function(x = NULL, my.vdj = NULL, plot = FALSE, out.name = NULL) {
   stats <- .ic2_vdj_chain_stats(cells, contigs)
   if (!is.null(root)) {
     stats_path <- .ic2_vdj_write_tsv(stats, file.path(root, "modalities", "vdj", "stats.tsv"))
-    if (inherits(x, "iCellR2")) {
+    if (inherits(x, "iCellR")) {
       x@modalities$vdj$repertoire <- stats_path
       try(.ic2_log_command(x, "vdj.stats", list(n_chains = nrow(stats)), list(stats = stats_path)), silent = TRUE)
       try(.ic2_soda_write_manifest(x), silent = TRUE)
@@ -58,7 +58,7 @@ vdj.stats <- function(x = NULL, my.vdj = NULL, plot = FALSE, out.name = NULL) {
       ggplot2::theme_bw()
     if (!is.null(out.name)) ggplot2::ggsave(out.name, p, width = 8, height = 4, dpi = 150)
   }
-  if (inherits(x, "iCellR2")) return(x)
+  if (inherits(x, "iCellR")) return(x)
   stats
 }
 

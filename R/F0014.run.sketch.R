@@ -6,7 +6,7 @@
 #'
 #' The default path is base-R sampling over on-disk cell ids.
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param assay.name Assay name; default active assay.
 #' @param n.sketch Number of cells to sketch. Default \code{5000}.
@@ -17,7 +17,7 @@
 #' @param verbose Progress style: \code{TRUE}/\code{"full"}, \code{"compact"},
 #'   or \code{FALSE}/\code{"silent"}.
 #'
-#' @return Updated \code{iCellR2} with sketch metadata (no full embedding yet).
+#' @return Updated \code{iCellR} with sketch metadata (no full embedding yet).
 #'
 #' @export
 run.sketch <- function(
@@ -140,7 +140,7 @@ run.sketch <- function(
 #' will load sketch models and project remaining cells without running
 #' naive full UMAP on all cells.
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param sketch.name Sketch name created by \code{run.sketch()}.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param verbose Progress style.

@@ -23,7 +23,7 @@
 #' @param bin.size Visium HD bin in microns: 8 (default), 16, or 2.
 #'   Classic Visium directories are unchanged.
 #' @param input.format One of \code{"auto"}, \code{"10x_dir"}, \code{"10x_h5"},
-#'   or \code{"icellr2_h5"} (legacy iCellR2 CSC reload). Default \code{"auto"}.
+#'   or \code{"icellr2_h5"} (legacy iCellR CSC reload). Default \code{"auto"}.
 #' @param feature.column Integer column in the feature file for directory input.
 #'   Default \code{2}.
 #' @param feature.field Field for HDF5 feature names: \code{"name"}, \code{"id"},
@@ -127,7 +127,7 @@ load10x <- function(
       } else {
         stop(
           "Could not determine HDF5 type for '", input, "'. ",
-          "Expected 10x Genomics HDF5 or legacy iCellR2 CSC HDF5."
+          "Expected 10x Genomics HDF5 or legacy iCellR CSC HDF5."
         )
       }
     } else {
@@ -250,11 +250,11 @@ load10x <- function(
     sample_desc
   }
 
-  ## ---- Legacy iCellR2 CSC reload ----
+  ## ---- Legacy iCellR CSC reload ----
   if (identical(input.format, "icellr2_h5")) {
     if (identical(output, "10x_hdf5")) {
       stop(
-        "output = \"10x_hdf5\" is not supported for legacy iCellR2 CSC input. ",
+        "output = \"10x_hdf5\" is not supported for legacy iCellR CSC input. ",
         "Use output = \"virtual\" to attach the CSC, or re-import from 10x sources."
       )
     }
@@ -266,7 +266,7 @@ load10x <- function(
     group <- dataset.name
     kind_check <- .ic2_detect_h5_kind(input)
     if (!identical(kind_check, "icellr2_csc")) {
-      stop("'", input, "' is not an iCellR2 CSC HDF5 file. Detected: ", kind_check, ".")
+      stop("'", input, "' is not an iCellR CSC HDF5 file. Detected: ", kind_check, ".")
     }
     h5tmp <- hdf5r::H5File$new(input, mode = "r")
     on.exit(try(h5tmp$close_all(), silent = TRUE), add = TRUE)
@@ -279,7 +279,7 @@ load10x <- function(
     on.exit(NULL)
 
     if (identical(output, "virtual")) {
-      .ic2_step(rep, "[1/1] Attaching legacy iCellR2 CSC HDF5")
+      .ic2_step(rep, "[1/1] Attaching legacy iCellR CSC HDF5")
       handle <- .ic2_assay_handle(
         path = input,
         backend = "hdf5_sparse",

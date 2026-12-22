@@ -5,7 +5,7 @@
 #' \code{S} and \code{G2M}, \code{Phase} is set from those two scores.
 #' Only the genes in the sets are read.
 #'
-#' @param object An iCellR2 object. Alias \code{x}.
+#' @param object An iCellR object. Alias \code{x}.
 #' @param x Alias for \code{object}.
 #' @param scoring.List Named list of gene sets. \code{NULL} runs S and G2M.
 #' @param return.stats If \code{TRUE}, return the score columns. Default
@@ -25,7 +25,7 @@ cell.cycle <- function(
     modality = "rna"
 ) {
   if (is.null(object)) object <- x
-  if (!inherits(object, "iCellR2")) stop("object should be an object of class iCellR2")
+  if (!inherits(object, "iCellR")) stop("object should be an object of class iCellR")
   if (is.null(scoring.List)) {
     object <- cc(object, assay.name = assay.name, modality = modality)
   } else {

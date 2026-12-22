@@ -15,7 +15,7 @@ norm.atac(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object.}
+\item{x}{An iCellR object.}
 
 \item{assay.name}{Source assay. Default \code{"counts"}.}
 
@@ -30,7 +30,7 @@ norm.atac(
 \item{verbose}{Progress style.}
 }
 \value{
-The iCellR2 object.
+The iCellR object.
 }
 \description{
 Signac method 1, streamed by cell chunk. For each peak

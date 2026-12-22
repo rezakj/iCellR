@@ -5,7 +5,7 @@
 #' matrix is not read. Exact tSNE (\code{theta = 0}) is refused above
 #' 20,000 cells. A second 3D map is written only when \code{add.3d = TRUE}.
 #'
-#' @param x An iCellR2 object after \code{\link{run.pca}}.
+#' @param x An iCellR object after \code{\link{run.pca}}.
 #' @param use \code{"auto"}, \code{"pca"}, or \code{"aligned_pca"}.
 #' @param dims PCA columns. Default \code{1:30}.
 #' @param perplexity Rtsne perplexity. Default \code{30}.
@@ -43,7 +43,7 @@ run.tsne <- function(
     top.rank = NULL,
     gene.list = NULL
 ) {
-  if (!inherits(x, "iCellR2")) stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
   if (!requireNamespace("Rtsne", quietly = TRUE)) {
     stop("Package 'Rtsne' is required for run.tsne().")
   }

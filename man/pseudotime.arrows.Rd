@@ -41,7 +41,7 @@ pseudotime.arrows(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object after \code{\link{run.pseudotime}}.}
+\item{x}{An \code{iCellR} object after \code{\link{run.pseudotime}}.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 

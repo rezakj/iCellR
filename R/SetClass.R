@@ -1,6 +1,6 @@
-## S4 class definition for iCellR2
+## S4 class definition for iCellR
 setClass(
-  "iCellR2",
+  "iCellR",
   slots = c(
     project_info = "list",
     samples = "list",
@@ -82,10 +82,10 @@ setClass(
   message(trimws(line, which = "right"))
 }
 
-## Custom show() method for iCellR2
+## Custom show() method for iCellR
 setMethod(
   "show",
-  "iCellR2",
+  "iCellR",
   function(object) {
     hl <- .ic2_show_hline("heavy")
     sl <- .ic2_show_hline("light")

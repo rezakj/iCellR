@@ -1,14 +1,14 @@
 #' Cluster and condition frequencies
 #'
 #' Counts cells in each \code{cluster_id} by \code{condition_id}. This is the
-#' iCellR2 form of classic \code{clust.cond.info}.
+#' iCellR form of classic \code{clust.cond.info}.
 #'
 #' \code{normalize.by = "percentage"} is the share of each condition that falls
 #' in a cluster (columns sum to 100 within a condition). \code{"sf"} divides
 #' raw counts by the size factor of that condition (condition size / smallest
 #' condition). \code{normalize.ncell = FALSE} plots the raw counts.
 #'
-#' @param x An iCellR2 object with \code{cluster_id} and \code{condition_id}.
+#' @param x An iCellR object with \code{cluster_id} and \code{condition_id}.
 #' @param plot.type \code{"pie"} (conditions inside each cluster),
 #'   \code{"bar"} (same, as bars), \code{"pie.cond"} (clusters inside each
 #'   condition), or \code{"bar.cond"}.

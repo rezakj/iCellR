@@ -13,7 +13,7 @@ norm.adt(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object.}
+\item{x}{An iCellR object.}
 
 \item{assay.name}{Source ADT assay. Default \code{"counts"}.}
 
@@ -24,7 +24,7 @@ norm.adt(
 \item{overwrite}{Replace an existing normalized assay.}
 }
 \value{
-The iCellR2 object.
+The iCellR object.
 }
 \description{
 For each cell, divide each antibody by the geometric mean of \code{log1p}

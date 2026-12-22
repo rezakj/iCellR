@@ -15,7 +15,7 @@ adt.rna.merge(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object.}
+\item{x}{An iCellR object.}
 
 \item{adt.data}{Ignored. Kept so classic calls do not error. The join
 always uses the normalized ADT assay (\code{data}).}
@@ -31,7 +31,7 @@ always uses the normalized ADT assay (\code{data}).}
 \item{chunk.cells}{Cells per ADT read.}
 }
 \value{
-The iCellR2 object, with \code{@multimodal$rna_adt} set.
+The iCellR object, with \code{@multimodal$rna_adt} set.
 }
 \description{
 Does not paste antibodies into the RNA assay and does not replace

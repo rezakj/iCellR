@@ -15,7 +15,7 @@ spatial.transcripts(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object after \code{\link{add.xenium}}, or a path to
+\item{x}{An iCellR object after \code{\link{add.xenium}}, or a path to
 \code{transcripts.parquet}.}
 
 \item{gene}{Gene name (\code{feature_name}).}

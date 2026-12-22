@@ -7,7 +7,7 @@
 add.xenium(x = NULL, input = NULL, condition.names = NULL)
 }
 \arguments{
-\item{x}{An iCellR2 object whose cells are the Xenium cell-feature matrix.}
+\item{x}{An iCellR object whose cells are the Xenium cell-feature matrix.}
 
 \item{input}{Xenium output directory.}
 

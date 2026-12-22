@@ -29,7 +29,7 @@ hto.demux(
 )
 }
 \arguments{
-\item{x}{Optional \code{iCellR2} object already annotated by
+\item{x}{Optional \code{iCellR} object already annotated by
 \code{hto.anno} (needs \code{hto_assignment} / \code{assignment.annotation}
 in \code{cell_data}).}
 

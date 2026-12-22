@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0008.norm.data.R
 \name{norm.data}
 \alias{norm.data}
-\title{Normalize an iCellR2 assay (chunked, on-disk)}
+\title{Normalize an iCellR assay (chunked, on-disk)}
 \usage{
 norm.data(
   x,
@@ -29,7 +29,7 @@ norm.data(
 )
 }
 \arguments{
-\item{x}{An object of class \code{iCellR2}.}
+\item{x}{An object of class \code{iCellR}.}
 
 \item{modality}{Modality to normalize. Default \code{"rna"}.}
 
@@ -85,7 +85,7 @@ HDF5. Set \code{FALSE} to write size factors only and register a lazy
 or \code{FALSE}/\code{"silent"}.}
 }
 \value{
-An updated \code{iCellR2} object with a new on-disk assay handle.
+An updated \code{iCellR} object with a new on-disk assay handle.
 }
 \description{
 Normalizes a counts assay using streaming column chunks. By default

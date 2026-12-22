@@ -15,7 +15,7 @@ cell.cycle(
 )
 }
 \arguments{
-\item{object}{An iCellR2 object. Alias \code{x}.}
+\item{object}{An iCellR object. Alias \code{x}.}
 
 \item{x}{Alias for \code{object}.}
 

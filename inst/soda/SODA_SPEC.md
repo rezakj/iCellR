@@ -1,13 +1,13 @@
 # SODA — Single Omics Data Archive
 
-**Status:** schema `1.0.0` (iCellR2 2.x)  
+**Status:** schema `1.0.0` (iCellR 2.x)  
 **Working form:** a **directory** (folder). Zip only for transfer.  
 **Goal:** a portable, language-friendly on-disk layout for single-cell projects.
 
 ## Quick open
 
 ```r
-library(iCellR2)
+library(iCellR)
 obj <- open.soda("MyProject.soda")
 validate.soda("MyProject.soda")
 ```
@@ -79,7 +79,7 @@ Readers should honor `soda.json` + on-disk discovery under `modalities/<mod>/ass
 
 ## Inventory
 
-On `refresh.soda()` / manifest write, iCellR2 writes:
+On `refresh.soda()` / manifest write, iCellR writes:
 
 | File | Purpose |
 |------|---------|
@@ -119,4 +119,4 @@ A minimal opener only needs to:
 
 ---
 
-*SODA = Single Omics Data Archive. Spec owned with iCellR2; layout is intentionally tool-agnostic.*
+*SODA = Single Omics Data Archive. Spec owned with iCellR; layout is intentionally tool-agnostic.*

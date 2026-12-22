@@ -4,7 +4,7 @@
 #' Uses \pkg{FNN} for nearest neighbors when available, the package
 #' \code{jaccard_coeff} C++ kernel, and \pkg{igraph} Louvain.
 #'
-#' Prefer \code{\link{run.clustering}} for iCellR2 objects (progress, SODA,
+#' Prefer \code{\link{run.clustering}} for iCellR objects (progress, SODA,
 #' sketch -> assign). This function is the low-level engine.
 #'
 #' @param data Numeric matrix; rows = cells, columns = dimensions.

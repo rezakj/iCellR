@@ -1,4 +1,4 @@
-Package: iCellR2
+Package: iCellR
 Type: Package
 Title: Tools for Analyzing High-Throughput Single-Cell Sequencing Data
 Version: 2.0.33
@@ -15,7 +15,7 @@ Description: Tools for large-scale single-cell and spatial omics analysis
     import, quality control, filtering, normalization, dimensionality
     reduction, graph construction, clustering, marker detection,
     differential expression, batch correction, cell type annotation,
-    pseudotime analysis, and multimodal integration. iCellR2 is designed
+    pseudotime analysis, and multimodal integration. iCellR is designed
     around an R frontend, a C++ core, on-disk sparse storage,
     HDF5-backed data handling, chunked operations, multithreading,
     optional Python/GPU backends, and sketch/projection workflows for

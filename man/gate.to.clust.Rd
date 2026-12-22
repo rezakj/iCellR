@@ -13,7 +13,7 @@ gate.to.clust(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object with \code{cluster_id}.}
+\item{x}{An \code{iCellR} object with \code{cluster_id}.}
 
 \item{my.gate}{Character vector of cell ids, or a path to a text file
 with one cell id per line.}
@@ -25,7 +25,7 @@ with one cell id per line.}
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} object.
+Updated \code{iCellR} object.
 }
 \description{
 Sets \code{cluster_id} for selected cell barcodes. Metadata-only  -

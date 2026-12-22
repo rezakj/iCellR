@@ -52,7 +52,7 @@ run.umap(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object after \code{\link{run.pca}}.}
+\item{x}{An \code{iCellR} object after \code{\link{run.pca}}.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -83,7 +83,7 @@ Default \code{200000}.}
 
 \item{n_neighbors, n_components, metric, n_epochs, learning_rate, scale, init, init_sdev, spread, min_dist, set_op_mix_ratio, local_connectivity, bandwidth, repulsion_strength, negative_sample_rate, a, b, nn_method, n_trees, search_k, approx_pow, y, target_n_neighbors, target_metric, target_weight, pca, pca_center, pcg_rand, fast_sgd, n_threads, n_sgd_threads, grain_size, tmpdir}{Passed to \code{uwot::umap} / \code{uwot::umap_transform}.}
 
-\item{verbose}{Progress style for the \strong{iCellR2} reporter:
+\item{verbose}{Progress style for the \strong{iCellR} reporter:
 \code{TRUE}/\code{"full"}, \code{"compact"}, or \code{FALSE}.
 Underlying \pkg{uwot} console logging is off by default (set
 \code{options(iCellR2.uwot.verbose = TRUE)} only for package debugging).}
@@ -94,7 +94,7 @@ keeps embeddings (\code{cell_embeddings.h5}) + params in
 \code{reduction.json} only.}
 }
 \value{
-Updated \code{iCellR2} with UMAP embeddings on disk
+Updated \code{iCellR} with UMAP embeddings on disk
 (columns \code{V1}, \code{V2}, ...  -  classic iCellR naming).
 }
 \description{

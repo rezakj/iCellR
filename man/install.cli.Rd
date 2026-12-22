@@ -2,7 +2,7 @@
 % Please edit documentation in R/cli.R
 \name{install.cli}
 \alias{install.cli}
-\title{Install the iCellR2 bash launcher onto PATH}
+\title{Install the iCellR bash launcher onto PATH}
 \usage{
 install.cli(dir = path.expand("~/bin"))
 }
@@ -13,5 +13,5 @@ install.cli(dir = path.expand("~/bin"))
 Path to the symlink (invisible).
 }
 \description{
-Symlinks \code{exec/iCellR2} into \code{~/bin} (or \code{dir}).
+Symlinks \code{exec/iCellR} into \code{~/bin} (or \code{dir}).
 }

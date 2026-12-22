@@ -17,7 +17,7 @@
 #'
 #' Internal engine for \code{\link{run.cgpca}} and \code{\link{run.cgumap}}.
 #'
-#' @param x An \code{iCellR2} object after clustering.
+#' @param x An \code{iCellR} object after clustering.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param input Source embeddings: \code{"pca"} or \code{"umap"}.
 #' @param dims Dimensions from \code{input}. Default \code{NULL}  -> 
@@ -46,7 +46,7 @@
 #'   \code{\link{.ic2_resolve_use}}.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} with a \code{cgmap} (or named) reduction.
+#' @return Updated \code{iCellR} with a \code{cgmap} (or named) reduction.
 #'   Plot with \code{cluster.plot(x, plot.type = "cgmap")}.
 #'
 #' @examples

@@ -19,7 +19,7 @@ run.ptumap(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object after \code{\link{run.pseudotime}}.}
+\item{x}{An \code{iCellR} object after \code{\link{run.pseudotime}}.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -44,7 +44,7 @@ Default \code{"Pseudotime"}.}
 \item{...}{Passed to \code{\link{.ic2_run_ptmap}} (uwot knobs, sketch, etc.).}
 }
 \value{
-Updated \code{iCellR2} with a \code{ptumap} reduction.
+Updated \code{iCellR} with a \code{ptumap} reduction.
 }
 \description{
 PCA dims (default 10) + \code{Pseudotime} + \code{branch_id}  ->  write

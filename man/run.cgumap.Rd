@@ -18,7 +18,7 @@ run.cgumap(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object after clustering.}
+\item{x}{An \code{iCellR} object after clustering.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -45,7 +45,7 @@ scaling. Default \code{1}.}
 \item{...}{Passed to \code{\link{.ic2_run_cgmap}} (uwot knobs, sketch, etc.).}
 }
 \value{
-Updated \code{iCellR2} with a \code{cgumap} or
+Updated \code{iCellR} with a \code{cgumap} or
 \code{aligned_cgumap} reduction.
 }
 \description{

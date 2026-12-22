@@ -16,7 +16,7 @@
 #' \code{out.format = "10x_hdf5"} (aliases \code{"h5"}, \code{"tenx_h5"})
 #' writes one HDF5 file per hashtag by streaming cell chunks.
 #'
-#' @param x Optional \code{iCellR2} object already annotated by
+#' @param x Optional \code{iCellR} object already annotated by
 #'   \code{hto.anno} (needs \code{hto_assignment} / \code{assignment.annotation}
 #'   in \code{cell_data}).
 #' @param anno Classic annotation \code{data.frame} from \code{hto.anno}
@@ -114,7 +114,7 @@ hto.demux <- function(
   ## ---- Classic path ----
   if (is.null(x)) {
     if (is.null(anno)) {
-      stop("Provide annotation via 'anno=' (from hto.anno) or an iCellR2 object 'x'.")
+      stop("Provide annotation via 'anno=' (from hto.anno) or an iCellR object 'x'.")
     }
     anno <- .ic2_hto_normalize_anno(anno)
     n0 <- nrow(anno)

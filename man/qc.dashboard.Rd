@@ -21,7 +21,7 @@ qc.dashboard(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object (run \code{\link{qc.stats}} first).}
+\item{x}{An \code{iCellR} object (run \code{\link{qc.stats}} first).}
 
 \item{out.name}{Output path prefix (no extension), or a directory + stem.
 Default \code{"qc_dashboard"}.}

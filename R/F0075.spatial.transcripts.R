@@ -5,7 +5,7 @@
 #' loaded. \code{xlim} and \code{ylim} are microns. At most \code{max.points}
 #' transcripts are drawn.
 #'
-#' @param x An iCellR2 object after \code{\link{add.xenium}}, or a path to
+#' @param x An iCellR object after \code{\link{add.xenium}}, or a path to
 #'   \code{transcripts.parquet}.
 #' @param gene Gene name (\code{feature_name}).
 #' @param xlim,ylim Optional crop in microns.
@@ -86,7 +86,7 @@ spatial.transcripts <- function(
   if (is.character(x) && length(x) == 1L && file.exists(x)) {
     return(normalizePath(x, winslash = "/", mustWork = TRUE))
   }
-  if (!inherits(x, "iCellR2")) stop("x should be an iCellR2 object or a transcripts.parquet path.")
+  if (!inherits(x, "iCellR")) stop("x should be an iCellR object or a transcripts.parquet path.")
   tx <- x@misc$spatial$transcripts
   if (is.character(tx) && length(tx) == 1L && !is.na(tx) && file.exists(tx)) {
     return(normalizePath(tx, winslash = "/", mustWork = TRUE))

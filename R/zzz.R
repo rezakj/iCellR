@@ -20,10 +20,10 @@ utils::globalVariables(c(
   }
   packageStartupMessage(
     "\n",
-    .center(paste0("iCellR2 v", ver)), "\n\n",
+    .center(paste0("iCellR ", ver)), "\n\n",
     .center("large-scale single-cell analysis with a familiar R interface."), "\n\n",
     .center("Assays stay on disk in SODA  -  built for millions of cells."), "\n\n",
-    .center("Successor to iCellR (since 2018) for large-scale workflows."), "\n\n",
+    .center("Successor to classical CRAN iCellR 1.7.0."), "\n\n",
     .center(" | "),
     "\n"
   )

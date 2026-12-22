@@ -18,7 +18,7 @@ add.multiome(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object, or \code{NULL} to create one from \code{rna.input}.}
+\item{x}{An iCellR object, or \code{NULL} to create one from \code{rna.input}.}
 
 \item{rna.input}{RNA directories or count files. Same formats as \code{\link{load10x}}.}
 
@@ -40,7 +40,7 @@ when a folder contains both matrices.}
 \item{verbose}{Progress style.}
 }
 \value{
-The iCellR2 object.
+The iCellR object.
 }
 \description{
 This is RNA + ATAC only. Gene expression and peaks stay in separate

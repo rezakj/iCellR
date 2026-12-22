@@ -19,7 +19,7 @@ doublets.plot(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{out.name}{Output path prefix (no extension). Default
 \code{"doublets_plot"}.}

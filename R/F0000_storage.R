@@ -1,10 +1,10 @@
 #' Internal: CRAN-friendly sparse HDF5 storage and assay handles
 #'
-#' Default on-disk backend for iCellR2. Matrices are stored as CSC
+#' Default on-disk backend for iCellR. Matrices are stored as CSC
 #' (`i`, `p`, `x`) via \pkg{hdf5r}.
 #'
 #' @keywords internal
-#' @name iCellR2-storage
+#' @name iCellR-storage
 NULL
 
 .ic2_clean_names <- function(x) {
@@ -736,14 +736,14 @@ read_tenx_hdf5_cols <- function(filepath, meta, cols) {
   invisible(NULL)
 }
 
-#' Convert a 10x HDF5 matrix to iCellR2 CSC HDF5 without building a dgCMatrix
+#' Convert a 10x HDF5 matrix to iCellR CSC HDF5 without building a dgCMatrix
 #'
 #' Streams column chunks from a modern (\code{/matrix}) or legacy 10x H5 file
 #' into an on-disk CSC assay. Supports matrices whose nnz exceeds R's 32-bit
 #' sparse index limit by storing column pointers \code{p} as double.
 #'
 #' @param src_path Path to 10x \code{.h5}.
-#' @param dest_path Output iCellR2 CSC \code{.h5}.
+#' @param dest_path Output iCellR CSC \code{.h5}.
 #' @param group Destination group name.
 #' @param feature.field Feature name field for modern layout.
 #' @param feature.type Optional feature types to keep (modern layout).
@@ -1052,7 +1052,7 @@ read_tenx_hdf5_cols <- function(filepath, meta, cols) {
   )
 }
 
-#' Copy an iCellR2 CSC file into a 10x HDF5 without building a dgCMatrix.
+#' Copy an iCellR CSC file into a 10x HDF5 without building a dgCMatrix.
 #' @keywords internal
 .ic2_stream_csc_to_tenx_h5 <- function(csc_path, dest_path, feature_type, group = "counts") {
   if (!requireNamespace("hdf5r", quietly = TRUE)) {
@@ -1203,7 +1203,7 @@ read_tenx_hdf5_cols <- function(filepath, meta, cols) {
   (nnz * 12 + (ncol + 1) * 8) * 1.2
 }
 
-#' Write CSC arrays (i, p, x) to iCellR2 HDF5
+#' Write CSC arrays (i, p, x) to iCellR HDF5
 #' @keywords internal
 .ic2_write_csc_arrays_hdf5 <- function(
     filepath,
@@ -1283,7 +1283,7 @@ read_tenx_hdf5_cols <- function(filepath, meta, cols) {
   ))
 }
 
-#' Convert 10x MTX directory  ->  iCellR2 CSC HDF5 via Rcpp (auto memory/stream)
+#' Convert 10x MTX directory  ->  iCellR CSC HDF5 via Rcpp (auto memory/stream)
 #'
 #' @param on_phase Optional \code{function(phase)} called with
 #'   \code{"parse"}, \code{"write"}, or \code{"stream"} before that phase.
@@ -1480,7 +1480,7 @@ read_tenx_hdf5_cols <- function(filepath, meta, cols) {
   handle
 }
 
-#' Stream a 10x MTX directory to iCellR2 CSC HDF5 (no full dgCMatrix)
+#' Stream a 10x MTX directory to iCellR CSC HDF5 (no full dgCMatrix)
 #'
 #' Prefer column-sorted MTX (Cell Ranger default): streams triplets and writes
 #' CSC hyperslabs. If the file is not sorted by column, falls back to a
@@ -1952,7 +1952,7 @@ read_dense_hdf5_cols <- function(filepath, group = "counts", cols) {
   block
 }
 
-#' Detect whether an HDF5 file is 10x Genomics or iCellR2 CSC
+#' Detect whether an HDF5 file is 10x Genomics or iCellR CSC
 #' @return One of \code{"tenx_h5"}, \code{"icellr2_csc"}, \code{"unknown"}
 #' @keywords internal
 .ic2_detect_h5_kind <- function(filepath) {
@@ -1964,7 +1964,7 @@ read_dense_hdf5_cols <- function(filepath, group = "counts", cols) {
   if (is.null(h5)) return("unknown")
   on.exit(try(h5$close_all(), silent = TRUE), add = TRUE)
 
-  ## iCellR2 CSC: group "counts" (or any group) with format / i,p,x
+  ## iCellR CSC: group "counts" (or any group) with format / i,p,x
   for (nm in names(h5)) {
     g <- tryCatch(h5[[nm]], error = function(e) NULL)
     if (is.null(g) || !inherits(g, "H5Group")) next
@@ -1998,7 +1998,7 @@ read_dense_hdf5_cols <- function(filepath, group = "counts", cols) {
   "unknown"
 }
 
-#' Read format string from an iCellR2 HDF5 assay group
+#' Read format string from an iCellR HDF5 assay group
 #' @keywords internal
 .ic2_hdf5_format <- function(filepath, group = "counts") {
   h5 <- hdf5r::H5File$new(filepath, mode = "r")
@@ -2288,7 +2288,7 @@ read_sparse_hdf5_cols <- function(filepath, group = "counts", cols) {
 
 print.iCellR2_assay_handle <- function(x, ...) {
   cat(
-    "<iCellR2 assay handle>\n",
+    "<iCellR assay handle>\n",
     "  backend: ", x$backend, "\n",
     "  path: ", x$path, "\n",
     "  dims: ", x$n_features, " features x ", x$n_cells, " cells\n",
@@ -2302,12 +2302,12 @@ print.iCellR2_assay_handle <- function(x, ...) {
 #' @keywords internal
 .ic2_require_object <- function(x) {
   if (is.null(x)) {
-    stop("'x' must be an object of class 'iCellR2'.")
+    stop("'x' must be an object of class 'iCellR'.")
   }
-  ## Proper S4 required  -  a plain list/S3 with class "iCellR2" will fail on @
-  if (!isS4(x) || !methods::is(x, "iCellR2")) {
+  ## Proper S4 required  -  a plain list/S3 with class "iCellR" will fail on @
+  if (!isS4(x) || !methods::is(x, "iCellR")) {
     stop(
-      "'x' must be a valid S4 object of class 'iCellR2'.\n",
+      "'x' must be a valid S4 object of class 'iCellR'.\n",
       "  class(x) = ", paste(class(x), collapse = "/"), "\n",
       "  isS4(x)  = ", isS4(x), "\n",
       "If you reloaded the package with devtools::load_all() / reinstall, ",

@@ -5,7 +5,7 @@
 #' uses a knee/elbow detector on PC variance (typically near the visual
 #' bend, often ~10 for scRNA-seq).
 #'
-#' @param x An \code{iCellR2} object (after \code{run.pca}).
+#' @param x An \code{iCellR} object (after \code{run.pca}).
 #' @param modality Modality. Default \code{"rna"}.
 #' @param pcs.in.plot Number of PCs to show. Default \code{50}.
 #' @param method Heuristic passed to the internal suggester:
@@ -76,7 +76,7 @@ opt.pcs.plot <- function(
   p
 }
 
-#' Resolve PCA reduction reference from an iCellR2 object
+#' Resolve PCA reduction reference from an iCellR object
 #' @keywords internal
 .ic2_get_pca_ref <- function(x, modality = "rna") {
   modality <- tolower(modality)

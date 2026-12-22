@@ -3,7 +3,7 @@
 #' Moran's I for each requested gene. The gene is read in cell chunks; the
 #' edge list is applied once. Pass \code{genes}, or a TSV with one gene per line.
 #'
-#' @param x An iCellR2 object after \code{\link{spatial.graph}}.
+#' @param x An iCellR object after \code{\link{spatial.graph}}.
 #' @param genes Gene ids, or a file path.
 #' @param assay.name Assay. Default \code{"data"}.
 #' @return The object. The table is \code{metadata/spatial/svg.tsv}.
@@ -13,7 +13,7 @@
 #' }
 #' @export
 spatial.genes <- function(x = NULL, genes = NULL, assay.name = "data") {
-  if (!inherits(x, "iCellR2")) stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
   genes <- .ic2_spatial_gene_list(genes)
   root <- x@storage$root_dir
   epath <- x@graphs$spatial_knn %||% file.path(root, "graphs", "spatial_knn", "edges.tsv")

@@ -1,8 +1,8 @@
-library(iCellR2)
+library(iCellR)
 
 .ic2_test_filter_obj <- function(cd, root = tempfile("soda_filt_")) {
   dir.create(file.path(root, "metadata", "qc"), recursive = TRUE, showWarnings = FALSE)
-  obj <- methods::new("iCellR2")
+  obj <- methods::new("iCellR")
   obj@cell_data <- cd
   obj@misc <- list(n_cells = nrow(cd), initialized_modality = "rna", n_features = 0L)
   obj@storage <- list(
@@ -116,7 +116,7 @@ test_that("cell.filter loads metadata/qc/doublets.tsv when cell_data lacks cols"
 test_that(".ic2_soda_path_abs strips accidental soda-folder prefix", {
   root <- file.path(tempfile("proj_"), "Demo.soda")
   dir.create(root, recursive = TRUE, showWarnings = FALSE)
-  got <- iCellR2:::`.ic2_soda_path_abs`(root, "Demo.soda/metadata/cell_data.tsv")
+  got <- iCellR:::`.ic2_soda_path_abs`(root, "Demo.soda/metadata/cell_data.tsv")
   expect_identical(
     normalizePath(got, winslash = "/", mustWork = FALSE),
     normalizePath(file.path(root, "metadata", "cell_data.tsv"), winslash = "/", mustWork = FALSE)

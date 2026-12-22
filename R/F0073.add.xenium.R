@@ -5,7 +5,7 @@
 #' (\code{spatial_x}, \code{spatial_y}, and \code{spatial_x_um}). The morphology
 #' image and \code{transcripts.parquet} are recorded and not loaded.
 #'
-#' @param x An iCellR2 object whose cells are the Xenium cell-feature matrix.
+#' @param x An iCellR object whose cells are the Xenium cell-feature matrix.
 #' @param input Xenium output directory.
 #' @param condition.names Sample id. Default: folder name.
 #' @return The object.
@@ -15,7 +15,7 @@
 #' }
 #' @export
 add.xenium <- function(x = NULL, input = NULL, condition.names = NULL) {
-  if (!inherits(x, "iCellR2")) stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
   if (is.null(input) || !dir.exists(input)) stop("Provide a Xenium output directory.")
   input <- normalizePath(input, winslash = "/", mustWork = TRUE)
   cells_path <- .ic2_xenium_find(input, c("cells.parquet", "cells.csv.gz", "cells.csv"))

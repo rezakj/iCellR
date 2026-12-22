@@ -5,7 +5,7 @@
 #' plotting stays interactive and memory-light  -  embeddings themselves are
 #' never fully densified beyond the plot sample.
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param plot.type Reduction to plot. Default \code{"auto"} follows
 #'   \code{active_reduction} (e.g. \code{aligned_umap} after \code{iba()} +

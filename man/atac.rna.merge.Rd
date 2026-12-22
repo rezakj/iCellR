@@ -12,7 +12,7 @@ atac.rna.merge(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object.}
+\item{x}{An iCellR object.}
 
 \item{rna.dims}{RNA components to keep. Default \code{1:30}.}
 
@@ -21,7 +21,7 @@ atac.rna.merge(
 \item{rna.modality}{RNA modality. Default \code{"rna"}.}
 }
 \value{
-The iCellR2 object, with \code{@multimodal$rna_atac} set.
+The iCellR object, with \code{@multimodal$rna_atac} set.
 }
 \description{
 Does not paste peaks into the RNA assay and does not replace

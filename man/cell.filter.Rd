@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0006.cell.filter.R
 \name{cell.filter}
 \alias{cell.filter}
-\title{Filter cells in an iCellR2 project}
+\title{Filter cells in an iCellR project}
 \usage{
 cell.filter(
   x,
@@ -29,7 +29,7 @@ cell.filter(
 )
 }
 \arguments{
-\item{x}{An object of class \code{iCellR2}.}
+\item{x}{An object of class \code{iCellR}.}
 
 \item{modality}{Modality to filter. Default \code{"rna"}.}
 
@@ -81,7 +81,7 @@ write a filtered on-disk counts assay (slow at scale).}
 or \code{FALSE}/\code{"silent"}.}
 }
 \value{
-An updated \code{iCellR2} object.
+An updated \code{iCellR} object.
 }
 \description{
 Filters cells using QC columns in \code{x@cell_data} and optional

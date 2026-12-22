@@ -6,7 +6,7 @@
 #' \code{wilcox.test} is supported via a second pass on FC-passing genes
 #' with optional cell downsampling.
 #'
-#' @param x An \code{iCellR2} object with \code{cluster_id} in
+#' @param x An \code{iCellR} object with \code{cluster_id} in
 #'   \code{cell_data}.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param assay.name Assay to use; default active / \code{"data"}.

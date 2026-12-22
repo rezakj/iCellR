@@ -1,4 +1,4 @@
-// MTX (Matrix Market coordinate) -> CSC for iCellR2
+// MTX (Matrix Market coordinate) -> CSC for iCellR
 // Supports plain .mtx and gzipped .mtx.gz via zlib.
 
 #include <Rcpp.h>

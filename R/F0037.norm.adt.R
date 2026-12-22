@@ -5,12 +5,12 @@
 #' on-disk counts assay and writes \code{modalities/adt/assays/data}.
 #' RNA is not touched.
 #'
-#' @param x An iCellR2 object.
+#' @param x An iCellR object.
 #' @param assay.name Source ADT assay. Default \code{"counts"}.
 #' @param new.assay.name Destination assay. Default \code{"data"}.
 #' @param chunk.cells Cells per read.
 #' @param overwrite Replace an existing normalized assay.
-#' @return The iCellR2 object.
+#' @return The iCellR object.
 #' @export
 norm.adt <- function(
     x = NULL,
@@ -19,8 +19,8 @@ norm.adt <- function(
     chunk.cells = 20000L,
     overwrite = TRUE
 ) {
-  if (!inherits(x, "iCellR2")) {
-    stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) {
+    stop("x should be an object of class iCellR")
   }
   if (is.null(x@modalities$adt$assays[[assay.name]])) {
     stop("No ADT assay '", assay.name, "'. Run add.adt() first.")

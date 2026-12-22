@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0003.make.obj.R
 \name{make.obj}
 \alias{make.obj}
-\title{Create an iCellR2 S4 project object with a SODA backend}
+\title{Create an iCellR S4 project object with a SODA backend}
 \usage{
 make.obj(
   x = NULL,
@@ -49,10 +49,10 @@ for raw counts, or \code{"rds"}.}
 or \code{FALSE}/\code{"silent"}.}
 }
 \value{
-An S4 object of class \code{iCellR2} (metadata + paths only).
+An S4 object of class \code{iCellR} (metadata + paths only).
 }
 \description{
-Creates a \strong{handle-only} S4 \code{iCellR2} object plus a directory-based
+Creates a \strong{handle-only} S4 \code{iCellR} object plus a directory-based
 SODA (Single Omics Data Archive) on disk. Assay matrices are \strong{not} kept
 in the S4 object.
 }
@@ -63,7 +63,7 @@ Assay registration depends on the input backend:
 (\code{copy.raw = TRUE}) the \code{.h5} is \strong{copied into SODA}
 so the archive is self-contained. Set \code{copy.raw = FALSE} to store
 only a pointer to the original path (no multi-GB copy).
-\item \strong{Legacy iCellR2 CSC HDF5}: converted to \code{tenx_h5}
+\item \strong{Legacy iCellR CSC HDF5}: converted to \code{tenx_h5}
 when copied into SODA (raw assays are always Cell Ranger-style 10x H5).
 \item \strong{In-memory matrices}: written as \code{tenx_h5} under SODA
 (fine for modest size; not for atlas-scale counts).

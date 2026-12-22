@@ -1,4 +1,4 @@
-#' Filter cells in an iCellR2 project
+#' Filter cells in an iCellR project
 #'
 #' Filters cells using QC columns in \code{x@cell_data} and optional
 #' gene-expression / cell-id rules. By default this is **metadata-only**:
@@ -29,7 +29,7 @@
 #' \code{\link{run.doublets}} before doublet score / call filters (or keep
 #' \code{metadata/qc/doublets.tsv} from a prior run).
 #'
-#' @param x An object of class \code{iCellR2}.
+#' @param x An object of class \code{iCellR}.
 #' @param modality Modality to filter. Default \code{"rna"}.
 #' @param assay.name Source assay used only for optional gene-expression
 #'   gates (and for optional physical rewrite). Default: active assay.
@@ -63,7 +63,7 @@
 #' @param verbose Progress style: \code{TRUE}/\code{"full"}, \code{"compact"},
 #'   or \code{FALSE}/\code{"silent"}.
 #'
-#' @return An updated \code{iCellR2} object.
+#' @return An updated \code{iCellR} object.
 #'
 #' @examples
 #' \dontrun{

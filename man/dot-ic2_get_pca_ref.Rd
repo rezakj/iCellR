@@ -2,11 +2,11 @@
 % Please edit documentation in R/F0013.opt.pcs.plot.R
 \name{.ic2_get_pca_ref}
 \alias{.ic2_get_pca_ref}
-\title{Resolve PCA reduction reference from an iCellR2 object}
+\title{Resolve PCA reduction reference from an iCellR object}
 \usage{
 .ic2_get_pca_ref(x, modality = "rna")
 }
 \description{
-Resolve PCA reduction reference from an iCellR2 object
+Resolve PCA reduction reference from an iCellR object
 }
 \keyword{internal}

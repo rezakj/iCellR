@@ -1,7 +1,7 @@
 #' Impute an assay via kNN smoothing (streamed, on-disk)
 #'
 #' Classic iCellR \code{run.impute} (\code{iCellR.imp}) ported to SODA /
-#' \code{iCellR2}: neighbors are found in a reduction (PCA/UMAP), then each
+#' \code{iCellR}: neighbors are found in a reduction (PCA/UMAP), then each
 #' cell's expression is replaced by the mean of its \code{nn} neighbors
 #' (including self, matching classic behaviour). The full expression matrix
 #' is never densified  -  columns are gathered in chunks and written as a
@@ -12,7 +12,7 @@
 #' \strong{materialized} \code{norm.data} assay for speed; lazy norm works
 #' via the same handles but pays an extra size-factor path when applicable.
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param assay.name Source assay (default: active / \code{"data"}).
 #' @param new.assay.name Output assay. Default \code{"imputed"}
@@ -38,7 +38,7 @@
 #' @param verbose Progress style.
 #' @param ATAC.data Deprecated; use \code{modality = "atac"}.
 #'
-#' @return Updated \code{iCellR2} object with a new on-disk imputed assay.
+#' @return Updated \code{iCellR} object with a new on-disk imputed assay.
 #'
 #' @examples
 #' \dontrun{
@@ -77,7 +77,7 @@ run.impute <- function(
     if (!reduction %in% c("pca", "umap")) {
       stop(
         "reduction / data.type = '", reduction,
-        "' is not supported in iCellR2 yet; use 'pca' or 'umap'."
+        "' is not supported in iCellR yet; use 'pca' or 'umap'."
       )
     }
   } else {

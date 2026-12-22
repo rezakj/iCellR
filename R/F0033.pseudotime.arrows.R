@@ -4,7 +4,7 @@
 #' \strong{both} side by side on a 2D embedding. Follows the local increase
 #' in Pseudotime (UMAP or another reduction). No RNA velocity required.
 #'
-#' @param x An \code{iCellR2} object after \code{\link{run.pseudotime}}.
+#' @param x An \code{iCellR} object after \code{\link{run.pseudotime}}.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param plot.type Embedding for the canvas. Default \code{"umap"}.
 #' @param dims Two dimensions. Default \code{1:2}.
@@ -478,8 +478,8 @@ pseudotime.arrows <- function(
     stringsAsFactors = FALSE
   )
   ## Grid arrows default to solid arrow.color (black). Set
-  ## options(iCellR2.pt.arrows.cluster = TRUE) to colour by clusters.
-  color_by_cluster <- isTRUE(getOption("iCellR2.pt.arrows.cluster", FALSE)) &&
+  ## options(iCellR.pt.arrows.cluster = TRUE) to colour by clusters.
+  color_by_cluster <- isTRUE(getOption("iCellR.pt.arrows.cluster", FALSE)) &&
     isTRUE(color_info$discrete) && !identical(col.by, "monochrome")
 
   ## Map each stream / arrowhead to the nearest cell's cluster colour

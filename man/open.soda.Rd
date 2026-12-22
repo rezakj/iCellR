@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0000_soda.R
 \name{open.soda}
 \alias{open.soda}
-\title{Open a SODA archive as an iCellR2 object}
+\title{Open a SODA archive as an iCellR object}
 \usage{
 \method{open}{soda}(path, modality = NULL, verbose = TRUE)
 }
@@ -14,10 +14,10 @@
 \item{verbose}{Progress style.}
 }
 \value{
-An S4 \code{iCellR2} object (metadata + on-disk handles only).
+An S4 \code{iCellR} object (metadata + on-disk handles only).
 }
 \description{
-Rebuilds a handle-only \code{iCellR2} object from an on-disk SODA folder.
+Rebuilds a handle-only \code{iCellR} object from an on-disk SODA folder.
 Prefers schema 1.0.0 (JSON + TSV + HDF5) and falls back to legacy
 \code{.rds} metadata.
 }

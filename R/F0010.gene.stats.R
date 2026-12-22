@@ -16,7 +16,7 @@
 #' \emph{only} if that assay is still lazy (not materialized). A
 #' materialized \code{"data"} matrix is used as-is with no extra scaling.
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param assay.name Assay to summarize. Default \code{NULL}: uses
 #'   \code{"data"} when \code{use.raw = FALSE}, or \code{"counts"} when
@@ -35,7 +35,7 @@
 #' @param verbose Progress style: \code{TRUE}/\code{"full"}, \code{"compact"},
 #'   or \code{FALSE}/\code{"silent"}.
 #'
-#' @return Updated \code{iCellR2} object (or a data frame if
+#' @return Updated \code{iCellR} object (or a data frame if
 #'   \code{update.object = FALSE}).
 #'
 #' @examples

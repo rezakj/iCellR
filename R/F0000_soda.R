@@ -506,7 +506,7 @@ NULL
 #' @keywords internal
 .ic2_package_version <- function() {
   ver <- tryCatch(
-    as.character(utils::packageVersion("iCellR2")),
+    as.character(utils::packageVersion("iCellR")),
     error = function(e) NA_character_
   )
   if (is.character(ver) && length(ver) == 1L && !is.na(ver) && nzchar(ver)) {
@@ -514,8 +514,8 @@ NULL
   }
   desc <- ""
   ns_path <- tryCatch({
-    if (isNamespaceLoaded("iCellR2")) {
-      as.character(getNamespaceInfo("iCellR2", "path"))[1L]
+    if (isNamespaceLoaded("iCellR")) {
+      as.character(getNamespaceInfo("iCellR", "path"))[1L]
     } else {
       NA_character_
     }
@@ -526,7 +526,7 @@ NULL
   }
   if (!nzchar(desc)) {
     desc <- tryCatch(
-      system.file("DESCRIPTION", package = "iCellR2"),
+      system.file("DESCRIPTION", package = "iCellR"),
       error = function(e) ""
     )
   }
@@ -608,7 +608,7 @@ NULL
   slots
 }
 
-#' Write soda.json (+ soda.info) from an iCellR2 object
+#' Write soda.json (+ soda.info) from an iCellR object
 #'
 #' Paths inside the manifest are stored \strong{relative to the SODA root}
 #' so the archive can be moved or shared. Also refreshes README.md and a
@@ -967,7 +967,7 @@ NULL
     }
   }
 
-  ## iCellR2 CSC / dense-with-dims groups
+  ## iCellR CSC / dense-with-dims groups
   for (nm in top) {
     g <- tryCatch(h5[[nm]], error = function(e) NULL)
     if (is.null(g) || !inherits(g, "H5Group")) next
@@ -1406,7 +1406,7 @@ NULL
   paste0("<div class=\"kv-grid\">", paste(rows, collapse = "\n"), "</div>")
 }
 
-#' Capture iCellR2 show() text for SODA index.html
+#' Capture iCellR show() text for SODA index.html
 #'
 #' HTML-escape console show() text; keep box-drawing / checks as entities.
 #' @keywords internal
@@ -1481,7 +1481,7 @@ NULL
       error = function(e) NULL
     )
   }
-  if (!is.null(obj) && inherits(obj, "iCellR2")) {
+  if (!is.null(obj) && inherits(obj, "iCellR")) {
     op <- options(iCellR2.show.utf8 = TRUE)
     on.exit(options(op), add = TRUE)
     txt <- tryCatch(
@@ -1496,7 +1496,7 @@ NULL
   s <- .ic2_soda_summary(root, man = man, x = x)
   lines <- c(
     paste(rep("=", 48L), collapse = ""),
-    "  iCellR2",
+    "  iCellR",
     "  Massive-scale single-cell analysis",
     "  with a familiar R interface",
     paste(rep("=", 48L), collapse = ""),
@@ -1833,7 +1833,7 @@ NULL
   mod_txt <- if (length(active_mods)) paste(active_mods, collapse = ", ") else "&mdash;"
 
   open_snip <- sprintf(
-    "library(iCellR2)\nobj <- open.soda(\"%s\")\nvalidate.soda(\"%s\")\nrefresh.soda(\"%s\")",
+    "library(iCellR)\nobj <- open.soda(\"%s\")\nvalidate.soda(\"%s\")\nrefresh.soda(\"%s\")",
     s$basename, s$basename, s$basename
   )
 
@@ -1920,7 +1920,7 @@ NULL
     "<div class=\"stat\">Cells <b>", esc(s$n_cells), "</b></div>\n",
     "<div class=\"stat\">Schema <b>", esc(s$schema_version), "</b></div>\n",
     "<div class=\"stat\">SODA <b>", esc(s$soda_version), "</b></div>\n",
-    "<div class=\"stat\">iCellR2 <b>", esc(s$package_version), "</b></div>\n",
+    "<div class=\"stat\">iCellR <b>", esc(s$package_version), "</b></div>\n",
     "<div class=\"stat\">Modalities <b>", esc(mod_txt), "</b></div>\n",
     "</div></div></header>\n",
     "<nav class=\"jump\" aria-label=\"Section navigation\"><div class=\"jump-inner\">\n",
@@ -1941,7 +1941,7 @@ NULL
     "</ul>\n",
     "<p class=\"get-title\">What you get</p>\n",
     "<ul>\n",
-    "<li>Start in iCellR2, continue in iCellPy (or reverse) on the same <code>*.soda/</code>.</li>\n",
+    "<li>Start in iCellR, continue in iCellPy (or reverse) on the same <code>*.soda/</code>.</li>\n",
     "<li>Browse UMAP / clusters in the Java SODA viewer without re-exporting.</li>\n",
     "<li><code>iCellR2.log</code>, <code>benchmark.txt</code>, and session summaries travel with the archive.</li>\n",
     "</ul>\n",
@@ -2093,7 +2093,7 @@ NULL
     "## Quick open (R)",
     "",
     "```r",
-    "library(iCellR2)",
+    "library(iCellR)",
     paste0("obj <- open.soda(\"", basename(root), "\")"),
     "validate.soda(\"", basename(root), "\")  # optional",
     "```",
@@ -2114,13 +2114,13 @@ NULL
     "",
     paste0("- SODA format: ", ver),
     paste0("- Schema: ", schema),
-    paste0("- Written by iCellR2: ", pkg),
+    paste0("- Written by iCellR: ", pkg),
     paste0("- Cells (approx): ", n_cells),
     paste0("- Modalities: ", if (length(mods)) paste(mods, collapse = ", ") else "(none yet)"),
     "",
     "## Spec",
     "",
-    "See the package file `SODA_SPEC.md` (or online iCellR2 docs) for the",
+    "See the package file `SODA_SPEC.md` (or online iCellR docs) for the",
     "stable layout contract. Working form is a **folder**; zip only for transfer.",
     "",
     paste0("_Generated ", as.character(Sys.time()), "_"),
@@ -2128,7 +2128,7 @@ NULL
   )
   writeLines(lines, file.path(root, "README.md"), useBytes = TRUE)
   ## Also drop a copy of the spec when available
-  spec_src <- system.file("soda", "SODA_SPEC.md", package = "iCellR2")
+  spec_src <- system.file("soda", "SODA_SPEC.md", package = "iCellR")
   if (!nzchar(spec_src) || !file.exists(spec_src)) {
     cand <- file.path(root, "..", "..", "iCellR2", "inst", "soda", "SODA_SPEC.md")
     if (file.exists(cand)) spec_src <- cand
@@ -2185,7 +2185,7 @@ NULL
   root <- as.character(root)[1L]
   dir.create(root, recursive = TRUE, showWarnings = FALSE)
   dest <- file.path(root, "architecture.txt")
-  src <- system.file("soda", "architecture.txt", package = "iCellR2")
+  src <- system.file("soda", "architecture.txt", package = "iCellR")
   if (!nzchar(src) || !file.exists(src)) {
     roots <- unique(c(
       getwd(),
@@ -2405,9 +2405,9 @@ NULL
   out
 }
 
-#' Open a SODA archive as an iCellR2 object
+#' Open a SODA archive as an iCellR object
 #'
-#' Rebuilds a handle-only \code{iCellR2} object from an on-disk SODA folder.
+#' Rebuilds a handle-only \code{iCellR} object from an on-disk SODA folder.
 #' Prefers schema 1.0.0 (JSON + TSV + HDF5) and falls back to legacy
 #' \code{.rds} metadata.
 #'
@@ -2415,7 +2415,7 @@ NULL
 #' @param modality Preferred modality to activate. Default first available / \code{"rna"}.
 #' @param verbose Progress style.
 #'
-#' @return An S4 \code{iCellR2} object (metadata + on-disk handles only).
+#' @return An S4 \code{iCellR} object (metadata + on-disk handles only).
 #'
 #' @examples
 #' \dontrun{
@@ -2653,7 +2653,7 @@ open.soda <- function(path, modality = NULL, verbose = TRUE) {
   }
 
   obj <- methods::new(
-    "iCellR2",
+    "iCellR",
     project_info = project_info,
     samples = list(sample_data = sample_data),
     cell_data = cell_data,
@@ -2781,7 +2781,7 @@ validate.soda <- function(path, error = FALSE, verbose = TRUE) {
       if (nzchar(rd) && grepl("^(~/|/|[A-Za-z]:)", rd) && !identical(rd, ".")) {
         warnings <- c(
           warnings,
-          "soda.json root_dir is absolute; prefer '.' (re-save with a recent iCellR2)"
+          "soda.json root_dir is absolute; prefer '.' (re-save with a recent iCellR)"
         )
       }
       ## Resolve metadata paths
@@ -2867,7 +2867,7 @@ validate.soda <- function(path, error = FALSE, verbose = TRUE) {
 
 #' Refresh SODA portable sidecars (manifest, README, MANIFEST.txt)
 #'
-#' @param x An \code{iCellR2} object with \code{x@storage$root_dir} set,
+#' @param x An \code{iCellR} object with \code{x@storage$root_dir} set,
 #'   or a SODA directory path (character).
 #' @return Invisible path to \code{soda.json} or the validation list for a path.
 #' @export

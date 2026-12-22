@@ -34,7 +34,7 @@ run.knetl(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object after \code{\link{run.pca}} (or \code{\link{iba}}).}
+\item{x}{An \code{iCellR} object after \code{\link{run.pca}} (or \code{\link{iba}}).}
 
 \item{dist.method}{Distance method. Default \code{"euclidean"}. Full
 \code{stats::dist} is only used when \code{n <= max.cells.full.dist}.}
@@ -102,7 +102,7 @@ Default \code{5000}. Above this, Euclidean uses chunked exact FNN.}
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} with a \code{knetl} (or \code{aligned_knetl})
+Updated \code{iCellR} with a \code{knetl} (or \code{aligned_knetl})
 reduction, or an igraph if \code{return.graph = TRUE}.
 }
 \description{

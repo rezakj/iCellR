@@ -5,7 +5,7 @@
 #' \code{x@cell_data} only for sampling decisions; optionally rewrites the
 #' active assay on disk for retained cells (handle-only / HDF5 path).
 #'
-#' @param x An object of class \code{iCellR2}.
+#' @param x An object of class \code{iCellR}.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param assay.name Source assay; default active assay.
 #' @param group.by Metadata column in \code{x@cell_data} used to balance
@@ -24,7 +24,7 @@
 #' @param verbose Progress style: \code{TRUE}/\code{"full"}, \code{"compact"},
 #'   or \code{FALSE}/\code{"silent"}.
 #'
-#' @return An updated \code{iCellR2} object.
+#' @return An updated \code{iCellR} object.
 #'
 #' @examples
 #' \dontrun{

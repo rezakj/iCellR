@@ -251,7 +251,7 @@ data.aggregation <- function(
     cell_names <- clean_names(resolved$cell_ids)
     prefixed_cells <- paste(condition.names[i], cell_names, sep = "_")
 
-    ## Update colnames for consistency (iCellR2 CSC only; tenx_h5 is read-only source)
+    ## Update colnames for consistency (iCellR CSC only; tenx_h5 is read-only source)
     if (identical(resolved$handle$backend, "hdf5_sparse")) {
       h5 <- hdf5r::H5File$new(resolved$handle$path, mode = "r+")
       g <- h5[[resolved$handle$group]]

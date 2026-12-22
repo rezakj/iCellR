@@ -3,7 +3,7 @@
 #' Streams the chosen assay from SODA and computes per-gene means for each
 #' \code{cluster_id} without loading the full matrix into memory.
 #'
-#' @param x An \code{iCellR2} object with \code{cluster_id} in
+#' @param x An \code{iCellR} object with \code{cluster_id} in
 #'   \code{cell_data} (from \code{\link{run.clustering}}).
 #' @param modality Modality. Default \code{"rna"}.
 #' @param assay.name Assay to average; default active assay.
@@ -19,7 +19,7 @@
 #' @param chunk.size Cells per HDF5 read. Default \code{200000}.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} with cluster averages in
+#' @return Updated \code{iCellR} with cluster averages in
 #'   \code{x@misc$clust.avg} and SODA metadata.
 #'
 #' @examples

@@ -16,7 +16,7 @@
 #' Scores and the assignment are written to \code{cell_data} and
 #' \code{metadata/scoring/}.
 #'
-#' @param object An \code{iCellR2} object. Alias: \code{x}.
+#' @param object An \code{iCellR} object. Alias: \code{x}.
 #' @param x Alias for \code{object}.
 #' @param data.type Classic assay alias: \code{"main.data"} (normalized
 #'   \code{data}), \code{"raw.data"} (\code{counts}), \code{"imputed.data"}.

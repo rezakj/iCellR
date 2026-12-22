@@ -1,4 +1,4 @@
-#' Progress, timing, and output messaging for iCellR2
+#' Progress, timing, and output messaging for iCellR
 #'
 #' Console messaging is unchanged. When a SODA root is attached, the same
 #' banners / steps / finish summaries (not progress-bar redraws) are also
@@ -9,7 +9,7 @@
 #' benchmark files.
 #'
 #' @keywords internal
-#' @name iCellR2-progress
+#' @name iCellR-progress
 NULL
 
 .ic2_verbose_match <- function(verbose = TRUE) {
@@ -170,13 +170,13 @@ NULL
   )
 
   out <- c(
-    "# iCellR2 benchmark.txt \u2014 timing for every function run in this SODA archive",
+    "# iCellR benchmark.txt \u2014 timing for every function run in this SODA archive",
     paste0("# SODA:    ", soda_norm),
     paste0("# Updated: ", format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")),
     "#",
     "# Wall = elapsed clock time. CPU = user+system process time.",
     "# RAM \u0394 = peak R memory growth during the call (MB). cells/s when available.",
-    "# This file is rewritten after each finished iCellR2 function.",
+    "# This file is rewritten after each finished iCellR function.",
     "#",
     sep,
     hdr,
@@ -705,14 +705,14 @@ NULL
   ## Always buffer for iCellR2.log; console only in full mode
   .ic2_buf_log(reporter, paste0("[", stamp, "]"))
   .ic2_buf_log(reporter, hl)
-  .ic2_buf_log(reporter, paste0("  iCellR2  ::  ", reporter$fn))
+  .ic2_buf_log(reporter, paste0("  iCellR  ::  ", reporter$fn))
   .ic2_buf_log(reporter, hl)
   for (ln in lines) .ic2_buf_log(reporter, paste0("  ", ln))
   if (length(lines) > 0L) .ic2_buf_log(reporter, "")
 
   if (identical(reporter$mode, "full")) {
     message(hl)
-    message(paste0("  iCellR2  ::  ", reporter$fn))
+    message(paste0("  iCellR  ::  ", reporter$fn))
     message(hl)
     for (ln in lines) message(paste0("  ", ln))
     if (length(lines) > 0L) message("")

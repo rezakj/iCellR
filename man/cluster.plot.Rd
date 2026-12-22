@@ -27,7 +27,7 @@ cluster.plot(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 

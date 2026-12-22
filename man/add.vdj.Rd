@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0040.add.vdj.R
 \name{add.vdj}
 \alias{add.vdj}
-\title{Add V(D)J contigs onto an iCellR2 RNA object}
+\title{Add V(D)J contigs onto an iCellR RNA object}
 \usage{
 add.vdj(
   x = NULL,
@@ -13,7 +13,7 @@ add.vdj(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object.}
+\item{x}{An iCellR object.}
 
 \item{input}{CSV/TSV path or data.frame. \code{vdj.data} is the same argument.}
 
@@ -24,7 +24,7 @@ add.vdj(
 \item{productive.only}{Drop non-productive contigs when that column exists.}
 }
 \value{
-The iCellR2 object.
+The iCellR object.
 }
 \description{
 Writes \code{modalities/vdj/contigs.tsv} and \code{cells.tsv}, and adds

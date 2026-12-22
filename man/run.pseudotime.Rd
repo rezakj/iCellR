@@ -27,7 +27,7 @@ run.pseudotime(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object after \code{\link{run.pca}}
+\item{x}{An \code{iCellR} object after \code{\link{run.pca}}
 (and ideally \code{\link{run.clustering}} if using cluster roots/tips).}
 
 \item{modality}{Modality. Default \code{"rna"}.}

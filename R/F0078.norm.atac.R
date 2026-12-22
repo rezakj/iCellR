@@ -7,14 +7,14 @@
 #' in \code{\link{run.pca}}: \code{run.pca(..., modality = "atac", assay.name = "tfidf")}
 #' already turns scaling off and skips the RNA log transform.
 #'
-#' @param x An iCellR2 object.
+#' @param x An iCellR object.
 #' @param assay.name Source assay. Default \code{"counts"}.
 #' @param new.assay.name Output assay. Default \code{"tfidf"}.
 #' @param scale.factor Multiplier after TF-IDF. Default \code{1}.
 #' @param chunk.size Cells per read.
 #' @param overwrite Replace an existing TF-IDF file.
 #' @param verbose Progress style.
-#' @return The iCellR2 object.
+#' @return The iCellR object.
 #'
 #' @examples
 #' \dontrun{
@@ -33,7 +33,7 @@ norm.atac <- function(
     overwrite = TRUE,
     verbose = TRUE
 ) {
-  if (!inherits(x, "iCellR2")) stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
   if (is.null(x@modalities$atac$assays[[assay.name]])) {
     stop("No ATAC assay '", assay.name, "'. Run add.atac() first.")
   }

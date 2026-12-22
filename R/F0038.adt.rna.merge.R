@@ -7,7 +7,7 @@
 #' The ADT PCA is a covariance eigen-decomposition on the antibody axis
 #' (two passes over ADT chunks), not a second RNA PCA.
 #'
-#' @param x An iCellR2 object.
+#' @param x An iCellR object.
 #' @param adt.data Ignored. Kept so classic calls do not error. The join
 #'   always uses the normalized ADT assay (\code{data}).
 #' @param rna.modality RNA modality. Default \code{"rna"}.
@@ -15,7 +15,7 @@
 #' @param adt.dims Number of ADT PCs to include.
 #' @param adt.assay Normalized ADT assay. Default \code{"data"}.
 #' @param chunk.cells Cells per ADT read.
-#' @return The iCellR2 object, with \code{@@multimodal$rna_adt} set.
+#' @return The iCellR object, with \code{@@multimodal$rna_adt} set.
 #' @export
 adt.rna.merge <- function(
     x = NULL,
@@ -26,8 +26,8 @@ adt.rna.merge <- function(
     adt.assay = "data",
     chunk.cells = 20000L
 ) {
-  if (!inherits(x, "iCellR2")) {
-    stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) {
+    stop("x should be an object of class iCellR")
   }
   if (is.null(x@modalities$adt$assays[[adt.assay]])) {
     stop("No ADT assay '", adt.assay, "'. Run norm.adt() first.")

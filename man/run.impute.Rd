@@ -26,7 +26,7 @@ run.impute(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -70,11 +70,11 @@ assay (post-impute). Default \code{TRUE} (classic behaviour).}
 \item{ATAC.data}{Deprecated; use \code{modality = "atac"}.}
 }
 \value{
-Updated \code{iCellR2} object with a new on-disk imputed assay.
+Updated \code{iCellR} object with a new on-disk imputed assay.
 }
 \description{
 Classic iCellR \code{run.impute} (\code{iCellR.imp}) ported to SODA /
-\code{iCellR2}: neighbors are found in a reduction (PCA/UMAP), then each
+\code{iCellR}: neighbors are found in a reduction (PCA/UMAP), then each
 cell's expression is replaced by the mean of its \code{nn} neighbors
 (including self, matching classic behaviour). The full expression matrix
 is never densified  -  columns are gathered in chunks and written as a

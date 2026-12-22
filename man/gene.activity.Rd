@@ -17,7 +17,7 @@ gene.activity(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object with an ATAC count assay.}
+\item{x}{An iCellR object with an ATAC count assay.}
 
 \item{genes}{GTF path, BED path, or a data.frame with columns
 \code{gene}, \code{chromosome}, \code{start}, \code{end}. Optional
@@ -38,7 +38,7 @@ gene.activity(
 \item{verbose}{Progress style.}
 }
 \value{
-The iCellR2 object.
+The iCellR object.
 }
 \description{
 Each gene is the sum of peaks that overlap its body, extended upstream

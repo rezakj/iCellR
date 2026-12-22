@@ -8,7 +8,7 @@
 #' sketch (or random subsample) and remaining cells inherit pseudotime /
 #' branch probs from nearest sketch neighbors.
 #'
-#' @param x An \code{iCellR2} object after \code{\link{run.pca}}
+#' @param x An \code{iCellR} object after \code{\link{run.pca}}
 #'   (and ideally \code{\link{run.clustering}} if using cluster roots/tips).
 #' @param modality Modality. Default \code{"rna"}.
 #' @param reduction Embedding to use: \code{"pca"} (default) or \code{"umap"}.

@@ -25,7 +25,7 @@
 #' so \code{\link{stats.plot}} / \code{\link{qc.dashboard}} and
 #' \code{cluster.plot(..., col.by = "doublet.score")} can show them.
 #'
-#' @param x An \code{iCellR2} object (run \code{\link{qc.stats}} first).
+#' @param x An \code{iCellR} object (run \code{\link{qc.stats}} first).
 #' @param modality Modality. Default \code{"rna"}.
 #' @param assay.name Count assay. Default \code{"counts"} (falls back to
 #'   active).
@@ -58,7 +58,7 @@
 #' @param update.object Update \code{x@cell_data}. Default \code{TRUE}.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} (or a data.frame of scores when
+#' @return Updated \code{iCellR} (or a data.frame of scores when
 #'   \code{update.object = FALSE}).
 #'
 #' @examples

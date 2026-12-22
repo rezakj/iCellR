@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0000_storage.R
 \name{.ic2_convert_10x_h5_to_csc_hdf5}
 \alias{.ic2_convert_10x_h5_to_csc_hdf5}
-\title{Convert a 10x HDF5 matrix to iCellR2 CSC HDF5 without building a dgCMatrix}
+\title{Convert a 10x HDF5 matrix to iCellR CSC HDF5 without building a dgCMatrix}
 \usage{
 .ic2_convert_10x_h5_to_csc_hdf5(
   src_path,
@@ -21,7 +21,7 @@
 \arguments{
 \item{src_path}{Path to 10x \code{.h5}.}
 
-\item{dest_path}{Output iCellR2 CSC \code{.h5}.}
+\item{dest_path}{Output iCellR CSC \code{.h5}.}
 
 \item{group}{Destination group name.}
 

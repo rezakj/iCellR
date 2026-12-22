@@ -1,4 +1,4 @@
-# iCellR2
+# iCellR
 
 Tools for large-scale single-cell and spatial omics analysis in R. Built around **SODA** archives (HDF5 assays/embeddings, TSV tables, JSON meta) with an R frontend and a C++ core for on-disk sparse storage, chunked HDF5 I/O, and multithreading.
 
@@ -11,7 +11,7 @@ Python companion **iCellPy** shares the same SODA layout (mix R and Python on on
 From CRAN:
 
 ```r
-install.packages("iCellR2")
+install.packages("iCellR")
 ```
 
 Or from GitHub:
@@ -24,7 +24,7 @@ remotes::install_github("rezakj/iCellR2")
 ## Quick start
 
 ```r
-library(iCellR2)
+library(iCellR)
 
 obj <- load10x("sample1")          # or open an existing .soda
 obj <- qc.stats(obj)
@@ -43,8 +43,8 @@ cluster.plot(obj)
 
 ```bash
 # after install, or from the source tree:
-./exec/iCellR2 --version
-./exec/iCellR2 help
+./exec/iCellR --version
+./exec/iCellR help
 ```
 
 ## License

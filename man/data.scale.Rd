@@ -21,7 +21,7 @@ data.scale(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -52,7 +52,7 @@ scales \strong{all} features in the assay. Pass a gene model
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} object.
+Updated \code{iCellR} object.
 }
 \description{
 Default matches \code{\link{run.pca}} feature prep:

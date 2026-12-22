@@ -77,7 +77,7 @@
     null = "null"
   )
 
-  tmpl_path <- system.file("templates", "gene_model_dashboard.html", package = "iCellR2")
+  tmpl_path <- system.file("templates", "gene_model_dashboard.html", package = "iCellR")
   if (!nzchar(tmpl_path) || !file.exists(tmpl_path)) {
     ## Dev fallbacks (devtools::load_all / running from package or demo dir)
     roots <- unique(c(

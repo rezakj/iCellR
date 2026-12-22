@@ -1,4 +1,4 @@
-\name{iCellR2-internal}
+\name{iCellR-internal}
 \alias{cpp_mtx_info}
 \alias{cpp_mtx_stream_sorted}
 \alias{cpp_mtx_to_csc}
@@ -6,7 +6,7 @@
 \alias{cpp_sparse_row_accum}
 \alias{jaccard_coeff}
 \alias{print.iCellR2_assay_handle}
-\title{Internal iCellR2 helpers}
+\title{Internal iCellR helpers}
 \description{
 C++ helpers and the assay-handle printer. Not part of the public API.
 }

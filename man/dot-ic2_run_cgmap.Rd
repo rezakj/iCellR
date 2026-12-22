@@ -38,7 +38,7 @@
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object after clustering.}
+\item{x}{An \code{iCellR} object after clustering.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -81,7 +81,7 @@ family name, or \code{aligned_*}), same rules as
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} with a \code{cgmap} (or named) reduction.
+Updated \code{iCellR} with a \code{cgmap} (or named) reduction.
 Plot with \code{cluster.plot(x, plot.type = "cgmap")}.
 }
 \description{

@@ -1,4 +1,4 @@
-library(iCellR2)
+library(iCellR)
 
 .ic2_test_dbl_plot_obj <- function(root = tempfile("soda_dblplot_")) {
   dir.create(file.path(root, "metadata", "qc"), recursive = TRUE, showWarnings = FALSE)
@@ -14,7 +14,7 @@ library(iCellR2)
     row.names = paste0("c", seq_len(n)),
     stringsAsFactors = FALSE
   )
-  obj <- methods::new("iCellR2")
+  obj <- methods::new("iCellR")
   obj@cell_data <- cd
   obj@misc <- list(n_cells = n, initialized_modality = "rna", n_features = 0L)
   obj@storage <- list(

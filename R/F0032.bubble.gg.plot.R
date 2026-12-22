@@ -3,7 +3,7 @@
 #' Scaled mean expression (color) and percent of cells expressing (size)
 #' for selected genes, streamed from the on-disk assay (no full matrix).
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param gene Character vector of gene ids to plot.
 #' @param group.by \code{"clusters"} (default; by \code{cluster_id}) or
 #'   \code{"conditions"} (by \code{condition_id}).

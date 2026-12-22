@@ -1,11 +1,11 @@
-#' Compute QC statistics for an iCellR2 object
+#' Compute QC statistics for an iCellR object
 #'
 #' Computes per-cell QC from on-disk assays by streaming column chunks.
-#' Works with iCellR2 CSC HDF5, RDS handles, and native \code{tenx_h5}
+#' Works with iCellR CSC HDF5, RDS handles, and native \code{tenx_h5}
 #' (from \code{load10x(..., output = "virtual")}). Virtual multi-sample
 #' aggregations are streamed sample-by-sample  -  no merged matrix.
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param modality Modality name. Default \code{"rna"}.
 #' @param assay.name Assay name; default active assay.
 #' @param mito.genes Optional mitochondrial feature names.
@@ -18,7 +18,7 @@
 #' @param verbose Progress style: \code{TRUE}/\code{"full"}, \code{"compact"},
 #'   or \code{FALSE}/\code{"silent"}.
 #'
-#' @return Updated \code{iCellR2} or a QC data frame.
+#' @return Updated \code{iCellR} or a QC data frame.
 #'
 #' @importFrom Matrix colSums
 #' @export
@@ -83,13 +83,13 @@ qc.stats <- function(
   ))
 
   if (is.null(s.phase.genes)) {
-    s.phase.file <- system.file("extdata", "s.phase.txt", package = "iCellR2")
+    s.phase.file <- system.file("extdata", "s.phase.txt", package = "iCellR")
     s.phase.genes <- if (nzchar(s.phase.file) && file.exists(s.phase.file)) {
       scan(s.phase.file, what = character(), quiet = TRUE)
     } else character(0)
   }
   if (is.null(g2m.phase.genes)) {
-    g2m.phase.file <- system.file("extdata", "g2m.phase.txt", package = "iCellR2")
+    g2m.phase.file <- system.file("extdata", "g2m.phase.txt", package = "iCellR")
     g2m.phase.genes <- if (nzchar(g2m.phase.file) && file.exists(g2m.phase.file)) {
       scan(g2m.phase.file, what = character(), quiet = TRUE)
     } else character(0)

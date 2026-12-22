@@ -28,7 +28,7 @@ load10x(
 A Visium HD \code{outs} folder is sent to \code{binned_outputs/square_*um}.}
 
 \item{input.format}{One of \code{"auto"}, \code{"10x_dir"}, \code{"10x_h5"},
-or \code{"icellr2_h5"} (legacy iCellR2 CSC reload). Default \code{"auto"}.}
+or \code{"icellr2_h5"} (legacy iCellR CSC reload). Default \code{"auto"}.}
 
 \item{feature.column}{Integer column in the feature file for directory input.
 Default \code{2}.}

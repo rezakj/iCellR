@@ -5,7 +5,7 @@
 #' For large objects, use \code{group.by = "clusters"} or
 #' \code{"conditions"} for streamed group means (one column per group).
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param gene Character vector of gene ids to plot.
 #' @param group.by \code{"cells"} (default; classic per-cell tiles),
 #'   \code{"clusters"} (means by \code{cluster_id}), or

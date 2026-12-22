@@ -6,7 +6,7 @@
 #' The whole slide uses the low-resolution image. \code{xlim}/\code{ylim} switch
 #' to the hires image and crop. A gene color reads that one gene in cell chunks.
 #'
-#' @param x An iCellR2 object after \code{\link{add.visium}} or \code{\link{add.xenium}}.
+#' @param x An iCellR object after \code{\link{add.visium}} or \code{\link{add.xenium}}.
 #' @param col.by \code{"clusters"}, \code{"gene"}, \code{"cc"}, \code{"nGenes"},
 #'   \code{"UMIs"}, or \code{"mt"}.
 #' @param gene Gene id when \code{col.by = "gene"}.
@@ -54,7 +54,7 @@ spatial.plot <- function(
     anno.col = "black",
     data.type = NULL
 ) {
-  if (!inherits(x, "iCellR2")) stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
   cd <- x@cell_data
   if (!all(c("spatial_x", "spatial_y") %in% colnames(cd))) {
     stop("No spatial coordinates. Run add.visium() or add.xenium() first.")

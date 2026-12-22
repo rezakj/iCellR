@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0000_storage.R
 \name{.ic2_convert_mtx_dir_rcpp}
 \alias{.ic2_convert_mtx_dir_rcpp}
-\title{Convert 10x MTX directory  ->  iCellR2 CSC HDF5 via Rcpp (auto memory/stream)}
+\title{Convert 10x MTX directory  ->  iCellR CSC HDF5 via Rcpp (auto memory/stream)}
 \usage{
 .ic2_convert_mtx_dir_rcpp(
   dir_path,
@@ -20,6 +20,6 @@
 \code{"parse"}, \code{"write"}, or \code{"stream"} before that phase.}
 }
 \description{
-Convert 10x MTX directory  ->  iCellR2 CSC HDF5 via Rcpp (auto memory/stream)
+Convert 10x MTX directory  ->  iCellR CSC HDF5 via Rcpp (auto memory/stream)
 }
 \keyword{internal}

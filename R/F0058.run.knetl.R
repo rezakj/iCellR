@@ -33,7 +33,7 @@
 #' Embeddings are written to \code{reductions/knetl}, or
 #' \code{reductions/aligned_knetl} when the source reduction is aligned.
 #'
-#' @param x An \code{iCellR2} object after \code{\link{run.pca}} (or \code{\link{iba}}).
+#' @param x An \code{iCellR} object after \code{\link{run.pca}} (or \code{\link{iba}}).
 #' @param dist.method Distance method. Default \code{"euclidean"}. Full
 #'   \code{stats::dist} is only used when \code{n <= max.cells.full.dist}.
 #' @param zoom Neighborhood size, classic default \code{300}
@@ -78,7 +78,7 @@
 #' @param layout.2d,layout.3d,dim.redux Classic layout / unpack choices.
 #'   \code{dim.redux = "umap"} (default) or \code{"pca"}.
 #'
-#' @return Updated \code{iCellR2} with a \code{knetl} (or \code{aligned_knetl})
+#' @return Updated \code{iCellR} with a \code{knetl} (or \code{aligned_knetl})
 #'   reduction, or an igraph if \code{return.graph = TRUE}.
 #'
 #' @examples

@@ -23,7 +23,7 @@ i.score(
 )
 }
 \arguments{
-\item{object}{An \code{iCellR2} object. Alias: \code{x}.}
+\item{object}{An \code{iCellR} object. Alias: \code{x}.}
 
 \item{data.type}{Classic assay alias: \code{"main.data"} (normalized
 \code{data}), \code{"raw.data"} (\code{counts}), \code{"imputed.data"}.}

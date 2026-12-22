@@ -11,7 +11,7 @@
 #' Labels are written to \code{x@cell_data$cluster_id} (and mirrored under
 #' SODA). Use \code{\link{cluster.plot}} to visualize.
 #'
-#' @param x An \code{iCellR2} object (after \code{run.pca} / \code{run.umap}).
+#' @param x An \code{iCellR} object (after \code{run.pca} / \code{run.umap}).
 #' @param modality Modality. Default \code{"rna"}.
 #' @param use Which stored embedding to cluster on.
 #'   \code{"auto"} (default) prefers \code{aligned_pca} when present,
@@ -47,7 +47,7 @@
 #' @param seed RNG seed.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} object with \code{cluster_id} in
+#' @return Updated \code{iCellR} object with \code{cluster_id} in
 #'   \code{cell_data}, or an igraph object if \code{return.graph = TRUE}.
 #'
 #' @examples

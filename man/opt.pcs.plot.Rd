@@ -13,7 +13,7 @@ opt.pcs.plot(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object (after \code{run.pca}).}
+\item{x}{An \code{iCellR} object (after \code{run.pca}).}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 

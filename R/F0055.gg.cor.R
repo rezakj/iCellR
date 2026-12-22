@@ -4,7 +4,7 @@
 #' plots expression vs expression, colored by \code{cluster_id}.
 #' Correlation is Pearson on the plotted (transformed) values.
 #'
-#' @param x An \code{iCellR2} object.
+#' @param x An \code{iCellR} object.
 #' @param gene1,gene2 Gene ids (length 1 each, must differ).
 #' @param modality Modality. Default \code{"rna"}.
 #' @param data.type Which matrix to plot. Default \code{"main.data"}

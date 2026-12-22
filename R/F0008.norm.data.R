@@ -1,4 +1,4 @@
-#' Normalize an iCellR2 assay (chunked, on-disk)
+#' Normalize an iCellR assay (chunked, on-disk)
 #'
 #' Normalizes a counts assay using streaming column chunks. By default
 #' (\code{merge = NULL} / auto) the normalized assay is always
@@ -54,7 +54,7 @@
 #' of the old \code{ATAC.data} flag. Optional \code{match.cells.to.modality}
 #' further intersects cell ids with another modality.
 #'
-#' @param x An object of class \code{iCellR2}.
+#' @param x An object of class \code{iCellR}.
 #' @param modality Modality to normalize. Default \code{"rna"}.
 #' @param assay.name Source assay; default active assay.
 #' @param new.assay.name Name of the normalized assay to create.
@@ -90,7 +90,7 @@
 #' @param verbose Progress style: \code{TRUE}/\code{"full"}, \code{"compact"},
 #'   or \code{FALSE}/\code{"silent"}.
 #'
-#' @return An updated \code{iCellR2} object with a new on-disk assay handle.
+#' @return An updated \code{iCellR} object with a new on-disk assay handle.
 #'
 #' @examples
 #' \dontrun{

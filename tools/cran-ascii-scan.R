@@ -15,8 +15,8 @@ lic <- read.dcf("DESCRIPTION")[, "License"]
 if (!grepl("file LICENSE", lic, fixed = TRUE)) {
   bad <- c(bad, sprintf("DESCRIPTION License missing '+ file LICENSE': %s", lic))
 }
-if (!any(grepl("my\\.freq", readLines("man/iCellR2-class.Rd", warn = FALSE)))) {
-  bad <- c(bad, "man/iCellR2-class.Rd: missing @my.freq / my.freq slot docs")
+if (!any(grepl("my\\.freq", readLines("man/iCellR-class.Rd", warn = FALSE)))) {
+  bad <- c(bad, "man/iCellR-class.Rd: missing @my.freq / my.freq slot docs")
 }
 if (length(bad)) {
   message("CRAN-clean scan FAILED:\n", paste(bad, collapse = "\n"))

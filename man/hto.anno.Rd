@@ -23,7 +23,7 @@ hto.anno(
 )
 }
 \arguments{
-\item{x}{Optional \code{iCellR2} object.}
+\item{x}{Optional \code{iCellR} object.}
 
 \item{hto.data}{Optional HTO counts (features  x  cells), or a
 \code{load10x(..., output = "virtual")} sample. Required when \code{x}
@@ -63,11 +63,11 @@ uses \code{data.table::fwrite} when available).}
 }
 \value{
 If \code{x} is missing: a data.frame (cells  x  HTO counts +
-annotation columns). If \code{x} is an \code{iCellR2} object: the
+annotation columns). If \code{x} is an \code{iCellR} object: the
 updated object with HTO columns in \code{cell_data}.
 }
 \description{
-Classic iCellR assignment rule, SODA-aware for \code{iCellR2}:
+Classic iCellR assignment rule, SODA-aware for \code{iCellR}:
 for each cell, take the dominant HTO count as a percent of total HTO
 coverage; mark \code{good.assignment} when that percent is at least
 \code{assignment.thr}, and \code{low.cov} when total coverage is below
@@ -82,7 +82,7 @@ Filtering and per-sample RNA export live in \code{\link{hto.demux}}.
 \item \strong{Classic matrix:} \code{hto.anno(hto.data = MyHTOs)} with
 HTOs  x  cells, or a \code{load10x} virtual sample
 (\code{feature.type = "Antibody Capture"}). Returns a data frame.
-\item \strong{iCellR2 object:} \code{hto.anno(x = obj)} streams only the
+\item \strong{iCellR object:} \code{hto.anno(x = obj)} streams only the
 HTO features from the on-disk assay, writes assignment columns into
 \code{cell_data}, and saves a TSV under SODA \code{metadata/}.
 }

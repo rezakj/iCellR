@@ -7,7 +7,7 @@
 #' @param dims PCA dimensions. Default \code{1:3}.
 #' @param ... Passed to \code{\link{.ic2_run_cgmap}}.
 #'
-#' @return Updated \code{iCellR2} with a \code{cgpca} reduction.
+#' @return Updated \code{iCellR} with a \code{cgpca} reduction.
 #'
 #' @examples
 #' \dontrun{

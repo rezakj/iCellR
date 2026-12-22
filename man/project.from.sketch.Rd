@@ -12,7 +12,7 @@ project.from.sketch(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{sketch.name}{Sketch name created by \code{run.sketch()}.}
 

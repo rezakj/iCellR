@@ -23,7 +23,7 @@ findMarkers(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object with \code{cluster_id} in
+\item{x}{An \code{iCellR} object with \code{cluster_id} in
 \code{cell_data}.}
 
 \item{modality}{Modality. Default \code{"rna"}.}

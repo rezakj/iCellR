@@ -6,7 +6,7 @@
 #' (\code{ret_model = TRUE}) and projects the rest with
 #' \code{umap_transform()} in chunks.
 #'
-#' @param x An \code{iCellR2} object after \code{\link{run.pca}}.
+#' @param x An \code{iCellR} object after \code{\link{run.pca}}.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param use Which PCA to embed. \code{"auto"} (default) uses
 #'   \code{reductions/aligned_pca} when that file exists, otherwise
@@ -28,7 +28,7 @@
 #'   Default \code{200000}.
 #' @param n_neighbors,n_components,metric,n_epochs,learning_rate,scale,init,init_sdev,spread,min_dist,set_op_mix_ratio,local_connectivity,bandwidth,repulsion_strength,negative_sample_rate,a,b,nn_method,n_trees,search_k,approx_pow,y,target_n_neighbors,target_metric,target_weight,pca,pca_center,pcg_rand,fast_sgd,n_threads,n_sgd_threads,grain_size,tmpdir
 #'   Passed to \code{uwot::umap} / \code{uwot::umap_transform}.
-#' @param verbose Progress style for the **iCellR2** reporter:
+#' @param verbose Progress style for the **iCellR** reporter:
 #'   \code{TRUE}/\code{"full"}, \code{"compact"}, or \code{FALSE}.
 #'   Underlying \pkg{uwot} console logging is off by default (set
 #'   \code{options(iCellR2.uwot.verbose = TRUE)} only for package debugging).
@@ -37,7 +37,7 @@
 #'   keeps embeddings (\code{cell_embeddings.h5}) + params in
 #'   \code{reduction.json} only.
 #'
-#' @return Updated \code{iCellR2} with UMAP embeddings on disk
+#' @return Updated \code{iCellR} with UMAP embeddings on disk
 #'   (columns \code{V1}, \code{V2}, ...  -  classic iCellR naming).
 #'
 #' @examples
@@ -108,7 +108,7 @@ run.umap <- function(
   if (is.null(search_k)) search_k <- 2L * n_neighbors * as.integer(n_trees)
 
   rep <- .ic2_new_reporter("run.umap", verbose, soda_root = x@storage$root_dir)
-  ## Keep uwot quiet  -  Seurat surfaces uwot's Annoy/epoch bars; we use iCellR2 progress only
+  ## Keep uwot quiet  -  Seurat surfaces uwot's Annoy/epoch bars; we use iCellR progress only
   uwot_verbose <- isTRUE(getOption("iCellR2.uwot.verbose", FALSE))
 
   src <- .ic2_resolve_use(x, modality, "pca", use)

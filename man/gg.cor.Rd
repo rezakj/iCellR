@@ -26,7 +26,7 @@ gg.cor(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{gene1, gene2}{Gene ids (length 1 each, must differ).}
 

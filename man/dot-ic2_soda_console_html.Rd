@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0000_soda.R
 \name{.ic2_soda_console_html}
 \alias{.ic2_soda_console_html}
-\title{Capture iCellR2 show() text for SODA index.html}
+\title{Capture iCellR show() text for SODA index.html}
 \usage{
 .ic2_soda_console_html(txt)
 }

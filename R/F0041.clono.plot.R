@@ -5,7 +5,7 @@
 #' requested clonotype is kept. The full embedding is not sent to an
 #' interactive widget.
 #'
-#' @param x An iCellR2 object after \code{\link{add.vdj}} and a reduction.
+#' @param x An iCellR object after \code{\link{add.vdj}} and a reduction.
 #' @param clono Clonotype id or ids. If \code{NULL}, color by expansion bin.
 #' @param plot.type \code{"umap"} (default), \code{"pca"}, \code{"knetl"},
 #'   or \code{"aligned_umap"}.
@@ -40,7 +40,7 @@ clono.plot <- function(
     conds.to.plot = NULL,
     box.cell.col = "black"
 ) {
-  if (!inherits(x, "iCellR2")) stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
   if (!"clonotype_id" %in% colnames(x@cell_data)) {
     stop("No clonotype_id on cell_data. Run add.vdj() first.")
   }

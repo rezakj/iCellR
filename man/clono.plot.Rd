@@ -23,7 +23,7 @@ clono.plot(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object after \code{\link{add.vdj}} and a reduction.}
+\item{x}{An iCellR object after \code{\link{add.vdj}} and a reduction.}
 
 \item{clono}{Clonotype id or ids. If \code{NULL}, color by expansion bin.}
 

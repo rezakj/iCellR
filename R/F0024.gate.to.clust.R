@@ -3,14 +3,14 @@
 #' Sets \code{cluster_id} for selected cell barcodes. Metadata-only  - 
 #' safe at tens of millions of cells.
 #'
-#' @param x An \code{iCellR2} object with \code{cluster_id}.
+#' @param x An \code{iCellR} object with \code{cluster_id}.
 #' @param my.gate Character vector of cell ids, or a path to a text file
 #'   with one cell id per line.
 #' @param to.clust Cluster label to assign.
 #' @param modality SODA clustering sidecar modality. Default \code{"rna"}.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} object.
+#' @return Updated \code{iCellR} object.
 #'
 #' @examples
 #' \dontrun{

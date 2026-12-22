@@ -3,16 +3,16 @@
 #' Writes \code{modalities/adt/assays/counts} aligned to \code{cell_data}.
 #' The RNA assay is not modified. Antibody names are prefixed with \code{ADT_}.
 #'
-#' @param x An iCellR2 object.
+#' @param x An iCellR object.
 #' @param adt.data Features-by-cells data.frame or matrix, or a TSV path
 #'   (rownames = antibodies, colnames = cell ids).
 #' @param assay.name Assay to write. Default \code{"counts"}.
 #' @param overwrite Replace an existing ADT assay file.
-#' @return The iCellR2 object.
+#' @return The iCellR object.
 #' @export
 add.adt <- function(x = NULL, adt.data = NULL, assay.name = "counts", overwrite = TRUE) {
-  if (!inherits(x, "iCellR2")) {
-    stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) {
+    stop("x should be an object of class iCellR")
   }
   if (is.null(adt.data)) stop("Provide adt.data (matrix or TSV path).")
   if (is.character(adt.data) && length(adt.data) == 1L) {

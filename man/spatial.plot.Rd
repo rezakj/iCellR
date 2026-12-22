@@ -30,7 +30,7 @@ spatial.plot(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object after \code{\link{add.visium}} or \code{\link{add.xenium}}.}
+\item{x}{An iCellR object after \code{\link{add.visium}} or \code{\link{add.xenium}}.}
 
 \item{col.by}{\code{"clusters"}, \code{"gene"}, \code{"cc"}, \code{"nGenes"},
 \code{"UMIs"}, or \code{"mt"}.}

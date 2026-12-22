@@ -27,7 +27,7 @@ run.doublets(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object (run \code{\link{qc.stats}} first).}
+\item{x}{An \code{iCellR} object (run \code{\link{qc.stats}} first).}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -79,7 +79,7 @@ Default \code{50000}. Ignored when \code{sketch = FALSE}. \code{NULL}
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} (or a data.frame of scores when
+Updated \code{iCellR} (or a data.frame of scores when
 \code{update.object = FALSE}).
 }
 \description{

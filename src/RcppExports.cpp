@@ -12,7 +12,7 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 
 // jaccard_coeff
 NumericMatrix jaccard_coeff(NumericMatrix idx);
-RcppExport SEXP _iCellR2_jaccard_coeff(SEXP idxSEXP) {
+RcppExport SEXP _iCellR_jaccard_coeff(SEXP idxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -23,7 +23,7 @@ END_RCPP
 }
 // cpp_mtx_info
 List cpp_mtx_info(std::string path);
-RcppExport SEXP _iCellR2_cpp_mtx_info(SEXP pathSEXP) {
+RcppExport SEXP _iCellR_cpp_mtx_info(SEXP pathSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -34,7 +34,7 @@ END_RCPP
 }
 // cpp_mtx_to_csc
 List cpp_mtx_to_csc(std::string path, Nullable<Function> progress, double progress_every);
-RcppExport SEXP _iCellR2_cpp_mtx_to_csc(SEXP pathSEXP, SEXP progressSEXP, SEXP progress_everySEXP) {
+RcppExport SEXP _iCellR_cpp_mtx_to_csc(SEXP pathSEXP, SEXP progressSEXP, SEXP progress_everySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -47,7 +47,7 @@ END_RCPP
 }
 // cpp_mtx_stream_sorted
 List cpp_mtx_stream_sorted(std::string path, Function flush_chunk, Nullable<Function> progress, double chunk_nnz, double progress_every);
-RcppExport SEXP _iCellR2_cpp_mtx_stream_sorted(SEXP pathSEXP, SEXP flush_chunkSEXP, SEXP progressSEXP, SEXP chunk_nnzSEXP, SEXP progress_everySEXP) {
+RcppExport SEXP _iCellR_cpp_mtx_stream_sorted(SEXP pathSEXP, SEXP flush_chunkSEXP, SEXP progressSEXP, SEXP chunk_nnzSEXP, SEXP progress_everySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -62,7 +62,7 @@ END_RCPP
 }
 // cpp_sparse_col_stats
 Rcpp::List cpp_sparse_col_stats(const S4& mat);
-RcppExport SEXP _iCellR2_cpp_sparse_col_stats(SEXP matSEXP) {
+RcppExport SEXP _iCellR_cpp_sparse_col_stats(SEXP matSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -73,7 +73,7 @@ END_RCPP
 }
 // cpp_sparse_row_accum
 void cpp_sparse_row_accum(const S4& mat, NumericVector sum, NumericVector sumsq, IntegerVector nnz);
-RcppExport SEXP _iCellR2_cpp_sparse_row_accum(SEXP matSEXP, SEXP sumSEXP, SEXP sumsqSEXP, SEXP nnzSEXP) {
+RcppExport SEXP _iCellR_cpp_sparse_row_accum(SEXP matSEXP, SEXP sumSEXP, SEXP sumsqSEXP, SEXP nnzSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const S4& >::type mat(matSEXP);
@@ -86,16 +86,16 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_iCellR2_jaccard_coeff", (DL_FUNC) &_iCellR2_jaccard_coeff, 1},
-    {"_iCellR2_cpp_mtx_info", (DL_FUNC) &_iCellR2_cpp_mtx_info, 1},
-    {"_iCellR2_cpp_mtx_to_csc", (DL_FUNC) &_iCellR2_cpp_mtx_to_csc, 3},
-    {"_iCellR2_cpp_mtx_stream_sorted", (DL_FUNC) &_iCellR2_cpp_mtx_stream_sorted, 5},
-    {"_iCellR2_cpp_sparse_col_stats", (DL_FUNC) &_iCellR2_cpp_sparse_col_stats, 1},
-    {"_iCellR2_cpp_sparse_row_accum", (DL_FUNC) &_iCellR2_cpp_sparse_row_accum, 4},
+    {"_iCellR_jaccard_coeff", (DL_FUNC) &_iCellR_jaccard_coeff, 1},
+    {"_iCellR_cpp_mtx_info", (DL_FUNC) &_iCellR_cpp_mtx_info, 1},
+    {"_iCellR_cpp_mtx_to_csc", (DL_FUNC) &_iCellR_cpp_mtx_to_csc, 3},
+    {"_iCellR_cpp_mtx_stream_sorted", (DL_FUNC) &_iCellR_cpp_mtx_stream_sorted, 5},
+    {"_iCellR_cpp_sparse_col_stats", (DL_FUNC) &_iCellR_cpp_sparse_col_stats, 1},
+    {"_iCellR_cpp_sparse_row_accum", (DL_FUNC) &_iCellR_cpp_sparse_row_accum, 4},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_iCellR2(DllInfo *dll) {
+RcppExport void R_init_iCellR(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }

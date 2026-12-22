@@ -1,16 +1,16 @@
-#' Add V(D)J contigs onto an iCellR2 RNA object
+#' Add V(D)J contigs onto an iCellR RNA object
 #'
 #' Writes \code{modalities/vdj/contigs.tsv} and \code{cells.tsv}, and adds
 #' one clonotype per cell to \code{cell_data}. RNA assays and reductions
 #' are not modified. Contig tables are columnar (not a genes-by-cells matrix),
 #' so a million cells stays a few million short rows.
 #'
-#' @param x An iCellR2 object.
+#' @param x An iCellR object.
 #' @param input CSV/TSV path or data.frame. \code{vdj.data} is the same argument.
 #' @param vdj.data Alias of \code{input}.
 #' @param cond.name Optional sample id for matching \code{sample_barcode} cell ids.
 #' @param productive.only Drop non-productive contigs when that column exists.
-#' @return The iCellR2 object.
+#' @return The iCellR object.
 #' @examples
 #' \dontrun{
 #' obj <- add.vdj(obj, input = "filtered_contig_annotations.csv", cond.name = "pbmc")
@@ -23,7 +23,7 @@ add.vdj <- function(
     cond.name = NULL,
     productive.only = TRUE
 ) {
-  if (!inherits(x, "iCellR2")) stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
   src <- if (!is.null(input)) input else vdj.data
   contigs <- prep.vdj(src, cond.name = cond.name, productive.only = productive.only)
   cells <- attr(contigs, "cells")

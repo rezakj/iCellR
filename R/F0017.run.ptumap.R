@@ -4,7 +4,7 @@
 #' \code{guided_input.tsv} (12 columns by default)  ->  UMAP. Stores as \code{ptumap}.
 #' Plot with \code{cluster.plot(x, plot.type = "ptumap")}.
 #'
-#' @param x An \code{iCellR2} object after \code{\link{run.pseudotime}}.
+#' @param x An \code{iCellR} object after \code{\link{run.pseudotime}}.
 #' @param modality Modality. Default \code{"rna"}.
 #' @param dims PCA dimensions. Default \code{1:10}.
 #' @param scale Scale the pseudotime and branch columns before UMAP.
@@ -18,7 +18,7 @@
 #' @param verbose Progress style.
 #' @param ... Passed to \code{\link{.ic2_run_ptmap}} (uwot knobs, sketch, etc.).
 #'
-#' @return Updated \code{iCellR2} with a \code{ptumap} reduction.
+#' @return Updated \code{iCellR} with a \code{ptumap} reduction.
 #'
 #' @examples
 #' \dontrun{

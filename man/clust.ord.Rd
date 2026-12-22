@@ -17,7 +17,7 @@ clust.ord(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object with \code{cluster_id}.}
+\item{x}{An \code{iCellR} object with \code{cluster_id}.}
 
 \item{gene.model}{Feature set for distance ordering. \code{TRUE}
 (default) uses \code{x@modalities[[modality]]$gene.model} /
@@ -40,7 +40,7 @@ vector of feature ids is also accepted.}
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} with remapped \code{cluster_id}.
+Updated \code{iCellR} with remapped \code{cluster_id}.
 }
 \description{
 Relabels \code{cluster_id} either randomly or by hierarchical clustering

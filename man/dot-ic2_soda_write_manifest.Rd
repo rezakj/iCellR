@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0000_soda.R
 \name{.ic2_soda_write_manifest}
 \alias{.ic2_soda_write_manifest}
-\title{Write soda.json (+ soda.info) from an iCellR2 object}
+\title{Write soda.json (+ soda.info) from an iCellR object}
 \usage{
 .ic2_soda_write_manifest(x)
 }

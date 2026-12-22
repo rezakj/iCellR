@@ -6,7 +6,7 @@
 #' \code{gene.model} / HVG features (from \code{\link{make.gene.model}}) so
 #' large SODAs stay fast.
 #'
-#' @param x An \code{iCellR2} object with \code{cluster_id}.
+#' @param x An \code{iCellR} object with \code{cluster_id}.
 #' @param gene.model Feature set for distance ordering. \code{TRUE}
 #'   (default) uses \code{x@modalities[[modality]]$gene.model} /
 #'   \code{x@misc$gene.model} (or the SODA gene-model table). A character
@@ -20,7 +20,7 @@
 #'   \code{200000}.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} with remapped \code{cluster_id}.
+#' @return Updated \code{iCellR} with remapped \code{cluster_id}.
 #'
 #' @examples
 #' \dontrun{

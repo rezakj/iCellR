@@ -1,11 +1,11 @@
-#' Attach Visium images and spot positions to an iCellR2 object
+#' Attach Visium images and spot positions to an iCellR object
 #'
 #' Copies each spatial folder under \code{images/<sample>/} and adds
 #' \code{spatial_x}, \code{spatial_y}, and \code{in_tissue} to \code{cell_data}.
 #' Barcodes are matched to RNA cells and are not rewritten. Pass one directory,
 #' several directories, or the list returned by \code{\link{capture.image.10x}}.
 #'
-#' @param x An iCellR2 object.
+#' @param x An iCellR object.
 #' @param input Directory, character vector of directories, or a capture list.
 #'   \code{image.data.list} is the same argument.
 #' @param image.data.list Alias of \code{input}.
@@ -30,7 +30,7 @@ add.visium <- function(
     condition.names = NULL,
     bin.size = 8
 ) {
-  if (!inherits(x, "iCellR2")) stop("x should be an object of class iCellR2")
+  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
   src <- if (!is.null(input)) input else image.data.list
   if (is.null(src)) stop("Provide input: a spatial directory or a list of them.")
   items <- .ic2_spatial_as_items(src, condition.names, bin.size)

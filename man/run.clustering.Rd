@@ -50,7 +50,7 @@ iclust(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object (after \code{run.pca} / \code{run.umap}).}
+\item{x}{An \code{iCellR} object (after \code{run.pca} / \code{run.umap}).}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -105,7 +105,7 @@ updating \code{x} (direct Louvain path only  -  not sketch -> assign).}
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} object with \code{cluster_id} in
+Updated \code{iCellR} object with \code{cluster_id} in
 \code{cell_data}, or an igraph object if \code{return.graph = TRUE}.
 }
 \description{

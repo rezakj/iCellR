@@ -7,7 +7,7 @@
 vdj.stats(x = NULL, my.vdj = NULL, plot = FALSE, out.name = NULL)
 }
 \arguments{
-\item{x}{An iCellR2 object after \code{\link{add.vdj}}, or a contig data.frame.}
+\item{x}{An iCellR object after \code{\link{add.vdj}}, or a contig data.frame.}
 
 \item{my.vdj}{Alias of a contig data.frame when \code{x} is missing.}
 
@@ -16,13 +16,13 @@ vdj.stats(x = NULL, my.vdj = NULL, plot = FALSE, out.name = NULL)
 \item{out.name}{PNG path when \code{plot = TRUE}.}
 }
 \value{
-The iCellR2 object when \code{x} is one (stats path on
+The iCellR object when \code{x} is one (stats path on
 \code{modalities$vdj$repertoire}). A data.frame when \code{x} is a table.
 }
 \description{
 Counts cells (not contig rows) in singleton, doubleton, and quartile bins,
 separately for each chain and for paired TRA+TRB or IGH+light. Writes
-\code{modalities/vdj/stats.tsv} when given an iCellR2 object.
+\code{modalities/vdj/stats.tsv} when given an iCellR object.
 }
 \examples{
 \dontrun{

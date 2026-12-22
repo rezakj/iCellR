@@ -16,7 +16,7 @@ run.sketch(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -35,7 +35,7 @@ when an optional backend provides it.}
 or \code{FALSE}/\code{"silent"}.}
 }
 \value{
-Updated \code{iCellR2} with sketch metadata (no full embedding yet).
+Updated \code{iCellR} with sketch metadata (no full embedding yet).
 }
 \description{
 Draws a cell sketch (uniform or density-biased placeholder) and stores

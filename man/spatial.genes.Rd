@@ -7,7 +7,7 @@
 spatial.genes(x = NULL, genes = NULL, assay.name = "data")
 }
 \arguments{
-\item{x}{An iCellR2 object after \code{\link{spatial.graph}}.}
+\item{x}{An iCellR object after \code{\link{spatial.graph}}.}
 
 \item{genes}{Gene ids, or a file path.}
 

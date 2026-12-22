@@ -27,7 +27,7 @@ i.doublets(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object (run \code{\link{qc.stats}} first).}
+\item{x}{An \code{iCellR} object (run \code{\link{qc.stats}} first).}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 

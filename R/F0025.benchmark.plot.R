@@ -4,7 +4,7 @@
 #' \code{benchmark.txt} and builds a stacked report:
 #' KPI strip, Gantt timeline, wall-time bars, time-share, RAM delta, throughput.
 #'
-#' @param x An \code{iCellR2} object, a SODA directory path, a
+#' @param x An \code{iCellR} object, a SODA directory path, a
 #'   \code{benchmark.txt} path, or a \code{session_stats.json} path.
 #' @param out.file Output path. Default \code{"benchmark.pdf"} under
 #'   \code{<soda>/plots/} when a SODA root is known; otherwise the working
@@ -118,10 +118,10 @@ benchmark.plot <- function(
   soda_root <- NULL
   stats <- NULL
 
-  if (inherits(x, "iCellR2")) {
+  if (inherits(x, "iCellR")) {
     soda_root <- x@storage$root_dir
     if (is.null(soda_root) || !nzchar(as.character(soda_root)[1L])) {
-      stop("iCellR2 object has no SODA root_dir.")
+      stop("iCellR object has no SODA root_dir.")
     }
     soda_root <- normalizePath(soda_root, winslash = "/", mustWork = FALSE)
     stats <- .ic2_load_session_stats(soda_root)
@@ -129,7 +129,7 @@ benchmark.plot <- function(
   }
 
   if (!is.character(x) || length(x) != 1L || !nzchar(x)) {
-    stop("'x' must be an iCellR2 object or a path to a SODA / benchmark file.")
+    stop("'x' must be an iCellR object or a path to a SODA / benchmark file.")
   }
   path <- normalizePath(x, winslash = "/", mustWork = FALSE)
 
@@ -323,7 +323,7 @@ benchmark.plot <- function(
   kpi <- data.frame(
     x = 0.5, y = 0.5,
     lab = paste0(
-      "iCellR2 benchmark\n",
+      "iCellR benchmark\n",
       "Tools: ", nrow(df),
       "    |    Total wall: ", .ic2_fmt_time(tot_wall),
       "    |    Total CPU: ", sprintf("%.1fs", tot_cpu),

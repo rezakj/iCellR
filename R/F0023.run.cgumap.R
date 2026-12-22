@@ -14,7 +14,7 @@
 #' @param dims PCA dimensions. Default \code{1:3}.
 #' @param ... Passed to \code{\link{.ic2_run_cgmap}} (uwot knobs, sketch, etc.).
 #'
-#' @return Updated \code{iCellR2} with a \code{cgumap} or
+#' @return Updated \code{iCellR} with a \code{cgumap} or
 #'   \code{aligned_cgumap} reduction.
 #'
 #' @examples

@@ -33,7 +33,7 @@ stats.plot(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object (run \code{\link{qc.stats}} first).}
+\item{x}{An \code{iCellR} object (run \code{\link{qc.stats}} first).}
 
 \item{out.name}{Output path prefix (no extension), or a directory + stem.
 Default \code{"qc_dashboard"}.}
@@ -86,10 +86,10 @@ not plotted here; use \code{\link{cell.filter}} (or
 }
 \examples{
 \dontrun{
-iCellR2.obj <- qc.stats(iCellR2.obj)
-stats.plot(iCellR2.obj, out.name = "plot1_QC")                 # HTML
-stats.plot(iCellR2.obj, out.name = "plot1_QC", format = "pdf")
-stats.plot(iCellR2.obj, out.name = "plot1_QC", format = c("html", "png"))
+iCellR.obj <- qc.stats(iCellR.obj)
+stats.plot(iCellR.obj, out.name = "plot1_QC")                 # HTML
+stats.plot(iCellR.obj, out.name = "plot1_QC", format = "pdf")
+stats.plot(iCellR.obj, out.name = "plot1_QC", format = c("html", "png"))
 }
 
 }

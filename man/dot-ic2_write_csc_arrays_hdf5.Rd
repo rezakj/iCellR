@@ -2,7 +2,7 @@
 % Please edit documentation in R/F0000_storage.R
 \name{.ic2_write_csc_arrays_hdf5}
 \alias{.ic2_write_csc_arrays_hdf5}
-\title{Write CSC arrays (i, p, x) to iCellR2 HDF5}
+\title{Write CSC arrays (i, p, x) to iCellR HDF5}
 \usage{
 .ic2_write_csc_arrays_hdf5(
   filepath,
@@ -17,6 +17,6 @@
 )
 }
 \description{
-Write CSC arrays (i, p, x) to iCellR2 HDF5
+Write CSC arrays (i, p, x) to iCellR HDF5
 }
 \keyword{internal}

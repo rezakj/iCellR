@@ -17,7 +17,7 @@ add.atac(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object, or \code{NULL} to start from ATAC alone (no RNA).}
+\item{x}{An iCellR object, or \code{NULL} to start from ATAC alone (no RNA).}
 
 \item{input}{One or more ATAC output directories, 10x HDF5 files, or MTX directories.
 The same formats as \code{\link{load10x}}. The matrix stays on disk.}
@@ -42,7 +42,7 @@ is \code{paste0(out.dir, ".soda")}.}
 \item{verbose}{Progress style.}
 }
 \value{
-The iCellR2 object.
+The iCellR object.
 }
 \description{
 Reads a Cell Ranger ATAC or ARC peak matrix (\code{filtered_peak_bc_matrix.h5},

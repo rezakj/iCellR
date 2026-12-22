@@ -24,7 +24,7 @@ clust.stats.plot(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object with \code{cluster_id} (and QC cols from
+\item{x}{An \code{iCellR} object with \code{cluster_id} (and QC cols from
 \code{\link{qc.stats}} for box plots).}
 
 \item{plot.type}{One of \code{"box.mito"} (default), \code{"box.umi"},

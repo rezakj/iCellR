@@ -26,7 +26,7 @@ run.pca(
 )
 }
 \arguments{
-\item{x}{An \code{iCellR2} object.}
+\item{x}{An \code{iCellR} object.}
 
 \item{modality}{Modality. Default \code{"rna"}.}
 
@@ -77,7 +77,7 @@ auto-flip to \code{FALSE} unless you pass them explicitly.}
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR2} with PCA embeddings / loadings on disk.
+Updated \code{iCellR} with PCA embeddings / loadings on disk.
 }
 \description{
 Computes principal components from an on-disk assay. Prefer normalized

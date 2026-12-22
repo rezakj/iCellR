@@ -6,7 +6,7 @@
 #' what PCA uses. An alternate \strong{mean  x  dispersion} view is always
 #' drawn alongside for exploration (HTML + static exports).
 #'
-#' @param x An \code{iCellR2} object with gene stats available
+#' @param x An \code{iCellR} object with gene stats available
 #'   (run \code{\link{gene.stats}} first).
 #' @param modality Modality. Default \code{"rna"}.
 #' @param gate.mode Gate used to build the PCA gene model:
@@ -38,7 +38,7 @@
 #' @param cell.size,cell.transparency Point aesthetics.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} (and/or a ggplot), depending on
+#' @return Updated \code{iCellR} (and/or a ggplot), depending on
 #'   \code{my.out.put}. Written file paths are attached as attribute
 #'   \code{files} when \code{format} is set.
 #'
@@ -151,13 +151,13 @@ make.gene.model <- function(
   ))
 
   .ic2_load_cc <- function() {
-    s.file <- system.file("extdata", "S.txt", package = "iCellR2")
-    g.file <- system.file("extdata", "G2M.txt", package = "iCellR2")
+    s.file <- system.file("extdata", "S.txt", package = "iCellR")
+    g.file <- system.file("extdata", "G2M.txt", package = "iCellR")
     if (!nzchar(s.file) || !file.exists(s.file)) {
-      s.file <- system.file("extdata", "s.phase.txt", package = "iCellR2")
+      s.file <- system.file("extdata", "s.phase.txt", package = "iCellR")
     }
     if (!nzchar(g.file) || !file.exists(g.file)) {
-      g.file <- system.file("extdata", "g2m.phase.txt", package = "iCellR2")
+      g.file <- system.file("extdata", "g2m.phase.txt", package = "iCellR")
     }
     s.genes <- if (nzchar(s.file) && file.exists(s.file)) {
       scan(s.file, what = character(), quiet = TRUE)

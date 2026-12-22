@@ -3,7 +3,7 @@
 \name{add.visium}
 \alias{add.visium}
 \alias{add.10x.image}
-\title{Attach Visium images and spot positions to an iCellR2 object}
+\title{Attach Visium images and spot positions to an iCellR object}
 \usage{
 add.visium(
   x = NULL,
@@ -22,7 +22,7 @@ add.10x.image(
 )
 }
 \arguments{
-\item{x}{An iCellR2 object.}
+\item{x}{An iCellR object.}
 
 \item{input}{Directory, character vector of directories, or a capture list.
 \code{image.data.list} is the same argument.}

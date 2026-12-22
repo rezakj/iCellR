@@ -6,12 +6,12 @@
 #' Plotters already intersect embeddings with \code{cell_data}, so this
 #' stays memory-light even at tens of millions of cells.
 #'
-#' @param x An \code{iCellR2} object with \code{cluster_id}.
+#' @param x An \code{iCellR} object with \code{cluster_id}.
 #' @param clust.to.rm Cluster label(s) to remove.
 #' @param modality Modality for clustering sidecar. Default \code{"rna"}.
 #' @param verbose Progress style.
 #'
-#' @return Updated \code{iCellR2} with fewer rows in \code{cell_data}.
+#' @return Updated \code{iCellR} with fewer rows in \code{cell_data}.
 #'
 #' @examples
 #' \dontrun{

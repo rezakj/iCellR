@@ -2,7 +2,7 @@
 % Please edit documentation in R/cli.R
 \name{.ic2_cli}
 \alias{.ic2_cli}
-\title{iCellR2 command-line interface (bwa / samtools style)}
+\title{iCellR command-line interface (bwa / samtools style)}
 \usage{
 .ic2_cli(args = commandArgs(trailingOnly = TRUE))
 }
@@ -14,7 +14,7 @@ Invisibly \code{NULL}; exits with status via \code{quit()} when run
 as a script (not while interactive).
 }
 \description{
-Invoked by \code{exec/iCellR2}. Operates on SODA paths  -  each command is a
+Invoked by \code{exec/iCellR}. Operates on SODA paths  -  each command is a
 short R process that reads/writes the archive on disk.
 }
 \keyword{internal}

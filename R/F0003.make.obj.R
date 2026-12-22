@@ -1,6 +1,6 @@
-#' Create an iCellR2 S4 project object with a SODA backend
+#' Create an iCellR S4 project object with a SODA backend
 #'
-#' Creates a **handle-only** S4 \code{iCellR2} object plus a directory-based
+#' Creates a **handle-only** S4 \code{iCellR} object plus a directory-based
 #' SODA (Single Omics Data Archive) on disk. Assay matrices are **not** kept
 #' in the S4 object.
 #'
@@ -10,7 +10,7 @@
 #'   (\code{copy.raw = TRUE}) the \code{.h5} is \strong{copied into SODA}
 #'   so the archive is self-contained. Set \code{copy.raw = FALSE} to store
 #'   only a pointer to the original path (no multi-GB copy).
-#'   \item \strong{Legacy iCellR2 CSC HDF5}: converted to \code{tenx_h5}
+#'   \item \strong{Legacy iCellR CSC HDF5}: converted to \code{tenx_h5}
 #'   when copied into SODA (raw assays are always Cell Ranger-style 10x H5).
 #'   \item \strong{In-memory matrices}: written as \code{tenx_h5} under SODA
 #'   (fine for modest size; not for atlas-scale counts).
@@ -35,7 +35,7 @@
 #' @param verbose Progress style: \code{TRUE}/\code{"full"}, \code{"compact"},
 #'   or \code{FALSE}/\code{"silent"}.
 #'
-#' @return An S4 object of class \code{iCellR2} (metadata + paths only).
+#' @return An S4 object of class \code{iCellR} (metadata + paths only).
 #'
 #' @importFrom methods as new
 #' @export
@@ -378,7 +378,7 @@ make.obj <- function(
     modalities[[modality]]$feature_data <- feature_data
 
     methods::new(
-      "iCellR2",
+      "iCellR",
       project_info = project_info,
       samples = list(sample_data = sample_data),
       cell_data = cell_data,
@@ -673,7 +673,7 @@ make.obj <- function(
       commands = commands,
       params = params,
       version = version,
-      schema_notes = "Handle-only multimodal iCellR2 + SODA with virtual aggregation."
+      schema_notes = "Handle-only multimodal iCellR + SODA with virtual aggregation."
     )
     .ic2_soda_write_manifest(obj)
     return(obj)
@@ -912,7 +912,7 @@ make.obj <- function(
     commands = commands,
     params = params,
     version = version,
-    schema_notes = "Handle-only multimodal iCellR2 project with SODA + HDF5 sparse backend."
+    schema_notes = "Handle-only multimodal iCellR project with SODA + HDF5 sparse backend."
   )
   .ic2_soda_write_manifest(obj)
   obj

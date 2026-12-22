@@ -1,11 +1,11 @@
-# SODA architecture — Single Omics Data Archive (iCellR2)
+# SODA architecture — Single Omics Data Archive (iCellR)
 #
 # This file documents the on-disk layout of a `*.soda` directory and how it
-# maps to iCellR2 S4 slots. Matrices stay on disk (HDF5 CSC); the S4 object
+# maps to iCellR S4 slots. Matrices stay on disk (HDF5 CSC); the S4 object
 # is handle-only.
 #
 # Legend
-#   [impl]     written by current iCellR2 tools
+#   [impl]     written by current iCellR tools
 #   [planned]  reserved / schema-ready, not yet populated by default tools
 #   .json      nested metadata (language-neutral)
 #   .tsv       portable tables (Python / R / Excel) — text tables
@@ -137,7 +137,7 @@ and a virtual handle in the S4 object (no mega-merge by default).
 S4 OBJECT  (handle-only)  ↔  SODA
 ================================================================================
 
-iCellR2
+iCellR
 ├── project_info          ←  metadata/project_info.json
 ├── samples               ←  metadata/sample_data.tsv
 ├── cell_data             ←  metadata/cell_data.tsv
