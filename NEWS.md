@@ -1,3 +1,10 @@
+# iCellR 2.0.36
+
+* Package version is `2.0.36`. `library(iCellR)` and `iCellR --version`
+  report `iCellR 2.0.36`.
+* DESCRIPTION URL is https://rezakj.github.io/iCellR/.
+  BugReports remains https://github.com/rezakj/iCellR/issues.
+
 # iCellR 2.0.35
 
 * Package version is `2.0.35`. `library(iCellR)` and `iCellR --version`

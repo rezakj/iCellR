@@ -1,7 +1,7 @@
 Package: iCellR
 Type: Package
 Title: Tools for Analyzing High-Throughput Single-Cell Sequencing Data
-Version: 2.0.35
+Version: 2.0.36
 Authors@R: c(
   person(given = 'Alireza', family = 'Khodadadi-Jamayran',role = c('aut','cre'), email = 'alireza.khodadadi.j@gmail.com', comment = c(ORCID = '0000-0003-2495-7504')),
   person(given = "Aristotelis", family = "Tsirigos",role = c('aut','ctb'), comment = c(ORCID = '0000-0002-7512-8477'))
@@ -59,4 +59,4 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 BugReports: https://github.com/rezakj/iCellR/issues
-URL: https://github.com/rezakj/iCellR https://rezakj.github.io/iCellR/ https://pypi.org/project/icellpy/ https://github.com/rezakj/iCellPy
+URL: https://rezakj.github.io/iCellR/
