@@ -27,7 +27,6 @@ utils::globalVariables(c(
     .center(paste0("iCellR ", ver)), "\n\n",
     .center("large-scale single-cell analysis with a familiar R interface."), "\n\n",
     .center("Assays stay on disk in SODA  -  built for millions of cells."), "\n\n",
-    .center("Successor to classical CRAN iCellR 1.7.0."), "\n\n",
     .center(" | "),
     "\n"
   )
