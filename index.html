@@ -2278,7 +2278,7 @@ obj = ic.run_pca(obj, npcs=50)
     <div class="tut-pane active" data-lang-pane="r">
       <div class="tut-block">
         <h3>Install iCellR (R package)</h3>
-        <p class="caption" style="margin-bottom:10px">After this, you can run tutorials in R with <code>library(iCellR)</code>. Source: <a href="https://github.com/rezakj/iCellR" target="_blank" rel="noopener">github.com/rezakj/iCellR</a>. Issues: <a href="https://github.com/rezakj/iCellR/issues" target="_blank" rel="noopener">github.com/rezakj/iCellR/issues</a>. Dashboard: <a href="https://rezakj.github.io/iCellR/" target="_blank" rel="noopener">rezakj.github.io/iCellR</a>.</p>
+        <p class="caption" style="margin-bottom:10px">After this, you can run tutorials in R with <code>library(iCellR)</code>. Dashboard: <a href="https://rezakj.github.io/iCellR/" target="_blank" rel="noopener">rezakj.github.io/iCellR</a>.</p>
 <pre class="code">install.packages("iCellR")
 # or from GitHub:
 # remotes::install_github("rezakj/iCellR")
@@ -4790,7 +4790,7 @@ iCellR open -soda project.soda</pre>
       title: 'Install iCellR / iCellPy / bash CLI',
       lead: 'CRAN / PyPI plus the bwa-style shell launcher before any tutorial track.',
       img: '',
-      what: '<h4>What it is</h4><p>Install once, then open any How-to-run track. R: <code>install.packages("iCellR")</code> or <code>remotes::install_github("rezakj/iCellR")</code>. Source and issues: <a href="https://github.com/rezakj/iCellR">github.com/rezakj/iCellR</a>. Python: <code>pip install icellpy</code>. Bash CLI — three ways: (A) shell <code>…/exec/iCellR install-cli</code>, (B) R <code>install.cli()</code>, or (C) put <code>exec/</code> on <code>PATH</code> with no symlink.</p>',
+      what: '<h4>What it is</h4><p>Install once, then open any How-to-run track. R: <code>install.packages("iCellR")</code> or <code>remotes::install_github("rezakj/iCellR")</code>. Python: <code>pip install icellpy</code>. Bash CLI — three ways: (A) shell <code>…/exec/iCellR install-cli</code>, (B) R <code>install.cli()</code>, or (C) put <code>exec/</code> on <code>PATH</code> with no symlink.</p>',
       why: '<h4>Why it matters</h4><ul><li>Tutorials assume the packages import cleanly.</li><li>The CLI lets HPC / shell scripts drive the same SODA folder without an interactive R session.</li></ul>',
       results: '<h4>What you get</h4><ul><li>Ready <code>library(iCellR)</code> / <code>import icellpy as ic</code> / <code>iCellR</code> on PATH.</li><li>Same SODA tutorials from R, Python, or bash.</li></ul>'
     }
