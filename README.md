@@ -18,7 +18,7 @@ Or from GitHub:
 
 ```r
 # install.packages("remotes")  # if needed
-remotes::install_github("rezakj/iCellR2")
+remotes::install_github("rezakj/iCellR")
 ```
 
 ## Quick start
@@ -53,8 +53,8 @@ GPL-3 — see https://www.gnu.org/licenses/gpl-3.0.txt.
 
 ## Links
 
-- Homepage / dashboard: https://rezakj.github.io/iCellR2/
-- Issues: https://github.com/rezakj/iCellR2/issues
-- Source: https://github.com/rezakj/iCellR2
+- Homepage / dashboard: https://rezakj.github.io/iCellR/
+- Issues: https://github.com/rezakj/iCellR/issues
+- Source: https://github.com/rezakj/iCellR
 - iCellPy (PyPI): https://pypi.org/project/icellpy/
 - iCellPy (source): https://github.com/rezakj/iCellPy

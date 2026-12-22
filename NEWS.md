@@ -2,6 +2,9 @@
 
 * Package version is `2.0.35`. `library(iCellR)` and `iCellR --version`
   report `iCellR 2.0.35`.
+* Public home is https://github.com/rezakj/iCellR and
+  https://rezakj.github.io/iCellR/. Issues:
+  https://github.com/rezakj/iCellR/issues.
 
 # iCellR 2.0.33
 

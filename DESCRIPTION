@@ -58,5 +58,5 @@ SystemRequirements: zlib
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
-BugReports: https://github.com/rezakj/iCellR2/issues
-URL: https://rezakj.github.io/iCellR2/ https://pypi.org/project/icellpy/ https://github.com/rezakj/iCellPy
+BugReports: https://github.com/rezakj/iCellR/issues
+URL: https://github.com/rezakj/iCellR https://rezakj.github.io/iCellR/ https://pypi.org/project/icellpy/ https://github.com/rezakj/iCellPy
