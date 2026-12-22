@@ -1,7 +1,7 @@
 Package: iCellR
 Type: Package
 Title: Tools for Analyzing High-Throughput Single-Cell Sequencing Data
-Version: 2.0.33
+Version: 2.0.35
 Authors@R: c(
   person(given = 'Alireza', family = 'Khodadadi-Jamayran',role = c('aut','cre'), email = 'alireza.khodadadi.j@gmail.com', comment = c(ORCID = '0000-0003-2495-7504')),
   person(given = "Aristotelis", family = "Tsirigos",role = c('aut','ctb'), comment = c(ORCID = '0000-0002-7512-8477'))

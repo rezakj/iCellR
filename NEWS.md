@@ -1,3 +1,8 @@
+# iCellR 2.0.35
+
+* Package version is `2.0.35`. `library(iCellR)` and `iCellR --version`
+  report `iCellR 2.0.35`.
+
 # iCellR 2.0.33
 
 * Package name is now `iCellR` (was `iCellR2`). Load with `library(iCellR)`.
