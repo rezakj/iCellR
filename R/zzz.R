@@ -9,6 +9,10 @@ utils::globalVariables(c(
   "spatial_x", "spatial_y", "y"
 ))
 
+.onLoad <- function(libname, pkgname) {
+  .ic2_cache_legacy_class()
+}
+
 .onAttach <- function(libname, pkgname) {
   ver <- utils::packageVersion(pkgname)
   width <- getOption("width", 80L)

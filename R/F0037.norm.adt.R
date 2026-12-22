@@ -19,7 +19,7 @@ norm.adt <- function(
     chunk.cells = 20000L,
     overwrite = TRUE
 ) {
-  if (!inherits(x, "iCellR")) {
+  if (!.ic2_is_project_object(x)) {
     stop("x should be an object of class iCellR")
   }
   if (is.null(x@modalities$adt$assays[[assay.name]])) {

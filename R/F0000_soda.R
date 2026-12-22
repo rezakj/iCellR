@@ -1481,7 +1481,7 @@ NULL
       error = function(e) NULL
     )
   }
-  if (!is.null(obj) && inherits(obj, "iCellR")) {
+  if (!is.null(obj) && .ic2_is_project_object(obj)) {
     op <- options(iCellR2.show.utf8 = TRUE)
     on.exit(options(op), add = TRUE)
     txt <- tryCatch(

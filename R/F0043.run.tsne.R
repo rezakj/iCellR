@@ -43,7 +43,7 @@ run.tsne <- function(
     top.rank = NULL,
     gene.list = NULL
 ) {
-  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
+  if (!.ic2_is_project_object(x)) stop("x should be an object of class iCellR")
   if (!requireNamespace("Rtsne", quietly = TRUE)) {
     stop("Package 'Rtsne' is required for run.tsne().")
   }

@@ -27,7 +27,7 @@ atac.rna.merge <- function(
     atac.dims = 2:30,
     rna.modality = "rna"
 ) {
-  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
+  if (!.ic2_is_project_object(x)) stop("x should be an object of class iCellR")
   rna_path <- x@modalities[[rna.modality]]$reductions$pca$cell_embeddings
   if (is.null(rna_path) || !file.exists(rna_path)) {
     alt <- file.path(x@storage$root_dir, "reductions", "pca", "cell_embeddings.h5")

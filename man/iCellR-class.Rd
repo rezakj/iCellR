@@ -2,10 +2,14 @@
 \docType{class}
 \alias{iCellR-class}
 \alias{iCellR}
+\alias{iCellR2-class}
+\alias{iCellR2}
 \title{iCellR object}
 \description{
 S4 object returned by \code{\link{make.obj}} and reopened with
 \code{\link{open.soda}}. Assays stay on disk under the SODA archive.
+New objects have class \code{iCellR}. Objects saved under the former
+class name \code{iCellR2} are accepted for printing and analysis.
 }
 \section{Slots}{
 \describe{

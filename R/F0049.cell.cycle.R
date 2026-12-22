@@ -25,7 +25,7 @@ cell.cycle <- function(
     modality = "rna"
 ) {
   if (is.null(object)) object <- x
-  if (!inherits(object, "iCellR")) stop("object should be an object of class iCellR")
+  if (!.ic2_is_project_object(object)) stop("object should be an object of class iCellR")
   if (is.null(scoring.List)) {
     object <- cc(object, assay.name = assay.name, modality = modality)
   } else {

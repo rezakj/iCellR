@@ -19,6 +19,64 @@ setClass(
   )
 )
 
+## Former class name. Objects saved before the rename still have class
+## iCellR2 and package attribute "iCellR2". Defining the class here is not
+## enough by itself: methods looks the class up by that package attribute,
+## misses the cache entry stored under package iCellR, and calls
+## require(iCellR2). .onLoad registers this definition for that lookup.
+## See .ic2_cache_legacy_class().
+setClass(
+  "iCellR2",
+  slots = c(
+    project_info = "list",
+    samples = "list",
+    cell_data = "data.frame",
+    modalities = "list",
+    multimodal = "list",
+    reductions = "list",
+    graphs = "list",
+    storage = "list",
+    commands = "list",
+    params = "list",
+    version = "list",
+    misc = "list",
+    validity = "list",
+    my.freq = "data.frame"
+  )
+)
+
+## TRUE for current iCellR objects and saved objects of the former class.
+## Uses class() so a missing iCellR2 package is not loaded.
+.ic2_is_project_object <- function(x) {
+  if (!isS4(x)) return(FALSE)
+  cls <- class(x)
+  is.character(cls) && length(cls) >= 1L && cls[[1L]] %in% c("iCellR", "iCellR2")
+}
+
+## Saved objects look up class iCellR2 with package attribute "iCellR2".
+## methods caches this package's definition under package "iCellR", and
+## assignClassDef() will not add a second entry because the two definitions
+## are simple duplicates. Put both package names in the class cache so
+## getClassDef() returns this definition and does not call require(iCellR2).
+## If the former package namespace is already loaded, leave its class alone.
+.ic2_cache_legacy_class <- function() {
+  if ("iCellR2" %in% loadedNamespaces()) return(invisible(NULL))
+  class_table <- get(
+    ".classTable",
+    envir = asNamespace("methods"),
+    inherits = FALSE
+  )
+  meta <- methods::classMetaName("iCellR2")
+  ns <- asNamespace("iCellR")
+  if (!exists(meta, envir = ns, inherits = FALSE)) return(invisible(NULL))
+  def <- get(meta, envir = ns, inherits = FALSE)
+  if (!methods::isClassDef(def)) return(invisible(NULL))
+  legacy <- def
+  legacy@package <- "iCellR2"
+  assign("iCellR2", list(iCellR = def, iCellR2 = legacy), envir = class_table)
+  invisible(NULL)
+}
+
 ## Internal helpers for show()
 .ic2_show_utf8 <- function() {
   if (isTRUE(getOption("iCellR2.show.utf8"))) return(TRUE)
@@ -82,11 +140,8 @@ setClass(
   message(trimws(line, which = "right"))
 }
 
-## Custom show() method for iCellR
-setMethod(
-  "show",
-  "iCellR",
-  function(object) {
+## Custom show() for current and former project objects
+.ic2_show_project <- function(object) {
     hl <- .ic2_show_hline("heavy")
     sl <- .ic2_show_hline("light")
 
@@ -414,5 +469,7 @@ setMethod(
     }
 
     message(hl)
-  }
-)
+}
+
+setMethod("show", "iCellR", .ic2_show_project)
+setMethod("show", "iCellR2", .ic2_show_project)

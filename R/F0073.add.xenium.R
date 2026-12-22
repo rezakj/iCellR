@@ -15,7 +15,7 @@
 #' }
 #' @export
 add.xenium <- function(x = NULL, input = NULL, condition.names = NULL) {
-  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
+  if (!.ic2_is_project_object(x)) stop("x should be an object of class iCellR")
   if (is.null(input) || !dir.exists(input)) stop("Provide a Xenium output directory.")
   input <- normalizePath(input, winslash = "/", mustWork = TRUE)
   cells_path <- .ic2_xenium_find(input, c("cells.parquet", "cells.csv.gz", "cells.csv"))

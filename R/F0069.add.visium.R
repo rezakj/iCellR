@@ -30,7 +30,7 @@ add.visium <- function(
     condition.names = NULL,
     bin.size = 8
 ) {
-  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
+  if (!.ic2_is_project_object(x)) stop("x should be an object of class iCellR")
   src <- if (!is.null(input)) input else image.data.list
   if (is.null(src)) stop("Provide input: a spatial directory or a list of them.")
   items <- .ic2_spatial_as_items(src, condition.names, bin.size)

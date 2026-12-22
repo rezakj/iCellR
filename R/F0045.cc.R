@@ -26,7 +26,7 @@ cc <- function(
     modality = "rna"
 ) {
   if (is.null(object)) object <- x
-  if (!inherits(object, "iCellR")) stop("object should be an object of class iCellR")
+  if (!.ic2_is_project_object(object)) stop("object should be an object of class iCellR")
   if (is.null(s.genes)) s.genes <- .ic2_s_genes()
   if (is.null(g2m.genes)) g2m.genes <- .ic2_g2m_genes()
   object <- i.score(

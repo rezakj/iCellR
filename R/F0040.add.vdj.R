@@ -23,7 +23,7 @@ add.vdj <- function(
     cond.name = NULL,
     productive.only = TRUE
 ) {
-  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
+  if (!.ic2_is_project_object(x)) stop("x should be an object of class iCellR")
   src <- if (!is.null(input)) input else vdj.data
   contigs <- prep.vdj(src, cond.name = cond.name, productive.only = productive.only)
   cells <- attr(contigs, "cells")

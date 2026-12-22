@@ -18,7 +18,7 @@
 vdj.stats <- function(x = NULL, my.vdj = NULL, plot = FALSE, out.name = NULL) {
   src <- NULL
   root <- NULL
-  if (inherits(x, "iCellR")) {
+  if (.ic2_is_project_object(x)) {
     root <- x@storage$root_dir
     path <- x@modalities$vdj$cells %||% file.path(root, "modalities", "vdj", "cells.tsv")
     if (!is.character(path) || !file.exists(path)) {
@@ -40,7 +40,7 @@ vdj.stats <- function(x = NULL, my.vdj = NULL, plot = FALSE, out.name = NULL) {
   stats <- .ic2_vdj_chain_stats(cells, contigs)
   if (!is.null(root)) {
     stats_path <- .ic2_vdj_write_tsv(stats, file.path(root, "modalities", "vdj", "stats.tsv"))
-    if (inherits(x, "iCellR")) {
+    if (.ic2_is_project_object(x)) {
       x@modalities$vdj$repertoire <- stats_path
       try(.ic2_log_command(x, "vdj.stats", list(n_chains = nrow(stats)), list(stats = stats_path)), silent = TRUE)
       try(.ic2_soda_write_manifest(x), silent = TRUE)
@@ -58,7 +58,7 @@ vdj.stats <- function(x = NULL, my.vdj = NULL, plot = FALSE, out.name = NULL) {
       ggplot2::theme_bw()
     if (!is.null(out.name)) ggplot2::ggsave(out.name, p, width = 8, height = 4, dpi = 150)
   }
-  if (inherits(x, "iCellR")) return(x)
+  if (.ic2_is_project_object(x)) return(x)
   stats
 }
 

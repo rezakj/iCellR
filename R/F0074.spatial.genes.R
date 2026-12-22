@@ -13,7 +13,7 @@
 #' }
 #' @export
 spatial.genes <- function(x = NULL, genes = NULL, assay.name = "data") {
-  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
+  if (!.ic2_is_project_object(x)) stop("x should be an object of class iCellR")
   genes <- .ic2_spatial_gene_list(genes)
   root <- x@storage$root_dir
   epath <- x@graphs$spatial_knn %||% file.path(root, "graphs", "spatial_knn", "edges.tsv")

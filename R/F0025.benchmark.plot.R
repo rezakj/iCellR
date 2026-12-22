@@ -118,7 +118,7 @@ benchmark.plot <- function(
   soda_root <- NULL
   stats <- NULL
 
-  if (inherits(x, "iCellR")) {
+  if (.ic2_is_project_object(x)) {
     soda_root <- x@storage$root_dir
     if (is.null(soda_root) || !nzchar(as.character(soda_root)[1L])) {
       stop("iCellR object has no SODA root_dir.")

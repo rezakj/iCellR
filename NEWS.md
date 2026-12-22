@@ -3,6 +3,8 @@
 * Package name is now `iCellR` (was `iCellR2`). Load with `library(iCellR)`.
   The bash CLI is `iCellR`; `iCellR --version` reports `iCellR 2.0.33`.
   GitHub repo and Pages URLs stay `rezakj/iCellR2`.
+  New objects have class `iCellR`. Saved objects whose class is `iCellR2`
+  still print and run without loading the former package name.
 * `clust.ord`: drop `top.rank`; order by distance on `gene.model` HVGs
   (or a character gene vector). Averages only those features (fast on
   large SODAs). `clust.avg.exp` gains optional `features=`.

@@ -40,7 +40,7 @@ clono.plot <- function(
     conds.to.plot = NULL,
     box.cell.col = "black"
 ) {
-  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
+  if (!.ic2_is_project_object(x)) stop("x should be an object of class iCellR")
   if (!"clonotype_id" %in% colnames(x@cell_data)) {
     stop("No clonotype_id on cell_data. Run add.vdj() first.")
   }

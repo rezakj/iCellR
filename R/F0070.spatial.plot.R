@@ -54,7 +54,7 @@ spatial.plot <- function(
     anno.col = "black",
     data.type = NULL
 ) {
-  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
+  if (!.ic2_is_project_object(x)) stop("x should be an object of class iCellR")
   cd <- x@cell_data
   if (!all(c("spatial_x", "spatial_y") %in% colnames(cd))) {
     stop("No spatial coordinates. Run add.visium() or add.xenium() first.")

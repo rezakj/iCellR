@@ -87,7 +87,7 @@ add.multiome <- function(
   if (length(sample.ids) != length(rna.input)) {
     stop("'sample.ids' must have one id per RNA/ATAC pair.")
   }
-  if (!is.null(x) && !inherits(x, "iCellR")) {
+  if (!is.null(x) && !.ic2_is_project_object(x)) {
     stop("x should be an iCellR object or NULL.")
   }
 

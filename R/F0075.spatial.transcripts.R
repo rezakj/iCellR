@@ -86,7 +86,7 @@ spatial.transcripts <- function(
   if (is.character(x) && length(x) == 1L && file.exists(x)) {
     return(normalizePath(x, winslash = "/", mustWork = TRUE))
   }
-  if (!inherits(x, "iCellR")) stop("x should be an iCellR object or a transcripts.parquet path.")
+  if (!.ic2_is_project_object(x)) stop("x should be an iCellR object or a transcripts.parquet path.")
   tx <- x@misc$spatial$transcripts
   if (is.character(tx) && length(tx) == 1L && !is.na(tx) && file.exists(tx)) {
     return(normalizePath(tx, winslash = "/", mustWork = TRUE))

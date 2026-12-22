@@ -37,7 +37,7 @@ gene.activity <- function(
     overwrite = TRUE,
     verbose = TRUE
 ) {
-  if (!inherits(x, "iCellR")) stop("x should be an object of class iCellR")
+  if (!.ic2_is_project_object(x)) stop("x should be an object of class iCellR")
   if (is.null(genes)) stop("Provide genes (a GTF, BED, or data.frame).")
   if (is.null(x@modalities$atac$assays[[assay.name]])) {
     stop("No ATAC assay '", assay.name, "'. Run add.atac() first.")

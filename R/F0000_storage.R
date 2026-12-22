@@ -2305,7 +2305,8 @@ print.iCellR2_assay_handle <- function(x, ...) {
     stop("'x' must be an object of class 'iCellR'.")
   }
   ## Proper S4 required  -  a plain list/S3 with class "iCellR" will fail on @
-  if (!isS4(x) || !methods::is(x, "iCellR")) {
+  ## Saved objects from before the rename still have class "iCellR2".
+  if (!.ic2_is_project_object(x)) {
     stop(
       "'x' must be a valid S4 object of class 'iCellR'.\n",
       "  class(x) = ", paste(class(x), collapse = "/"), "\n",

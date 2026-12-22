@@ -57,7 +57,7 @@ add.atac <- function(
     overwrite = FALSE,
     verbose = TRUE
 ) {
-  if (!is.null(x) && !inherits(x, "iCellR")) {
+  if (!is.null(x) && !.ic2_is_project_object(x)) {
     stop("x should be an iCellR object, or NULL to start from ATAC alone.")
   }
   if (is.null(input) || !length(input)) stop("Provide input (an ATAC directory, H5, or MTX folder).")

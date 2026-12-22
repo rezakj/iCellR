@@ -11,7 +11,7 @@
 #' @return The iCellR object.
 #' @export
 add.adt <- function(x = NULL, adt.data = NULL, assay.name = "counts", overwrite = TRUE) {
-  if (!inherits(x, "iCellR")) {
+  if (!.ic2_is_project_object(x)) {
     stop("x should be an object of class iCellR")
   }
   if (is.null(adt.data)) stop("Provide adt.data (matrix or TSV path).")
