@@ -1,0 +1,182 @@
+# iCellR benchmark.txt — timing for every function run in this SODA archive
+# SODA:    /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+# Updated: 2026-09-22 15:12:02 EDT
+#
+# Wall = elapsed clock time. CPU = user+system process time.
+# RAM Δ = peak R memory growth during the call (MB).
+# This file is rewritten after each finished iCellR function.
+#
+------+------------------------+------------+----------+----------+---------------------------
+   #  | function               | wall       |  CPU (s) | RAM Δ MB | finished
+------+------------------------+------------+----------+----------+---------------------------
+   1  | make.obj               | 0.5s       |      0.4 |       +2 | 2026-09-22 15:10:57 EDT
+   2  | qc.stats               | 0.6s       |      0.6 |       +1 | 2026-09-22 15:10:58 EDT
+   3  | qc.dashboard           | 1.0s       |      0.9 |      +48 | 2026-09-22 15:10:59 EDT
+   4  | qc.dashboard           | 0.0s       |      0.0 |       +0 | 2026-09-22 15:11:00 EDT
+   5  | cell.filter            | 0.0s       |      0.0 |       +0 | 2026-09-22 15:11:00 EDT
+   6  | norm.data              | 2.9s       |      2.9 |       +1 | 2026-09-22 15:11:03 EDT
+   7  | gene.stats             | 0.5s       |      0.5 |      +28 | 2026-09-22 15:11:04 EDT
+   8  | make.gene.model        | 0.4s       |      0.4 |      +17 | 2026-09-22 15:11:05 EDT
+   9  | run.pca                | 5.8s       |      5.8 |      +58 | 2026-09-22 15:11:11 EDT
+  10  | run.umap               | 3.1s       |      3.1 |       +4 | 2026-09-22 15:11:14 EDT
+  11  | run.clustering         | 0.4s       |      0.4 |       +3 | 2026-09-22 15:11:15 EDT
+  12  | run.cgumap             | 2.1s       |      2.1 |       +2 | 2026-09-22 15:11:18 EDT
+  13  | run.pseudotime         | 1.9s       |      1.9 |       +4 | 2026-09-22 15:11:21 EDT
+  14  | pseudotime.arrows      | 0.3s       |      0.3 |       +3 | 2026-09-22 15:11:23 EDT
+  15  | pseudotime.arrows      | 0.2s       |      0.2 |       +2 | 2026-09-22 15:11:23 EDT
+  16  | findMarkers            | 1.0s       |      1.0 |      +44 | 2026-09-22 15:11:25 EDT
+  17  | run.impute             | 28.5s      |     27.7 |     +115 | 2026-09-22 15:12:02 EDT
+------+------------------------+------------+----------+----------+---------------------------
+#
+# INPUT / OUTPUT PATHS
+# --------------------
+#    1  make.obj
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/iCellR2.log
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#    2  qc.stats
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/counts/WT/WT.h5
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/metadata/cell_data.tsv
+#        inputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/counts/WT/WT.h5
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/counts/KO/KO.h5
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/counts/Ctrl/Ctrl.h5
+#          - path4: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/counts/KD/KD.h5
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/iCellR2.log
+#          - path3: nGenes, UMIs, mito.percent, S/G2M scores → cell_data
+#          - path4: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/metadata/cell_data.tsv
+#          - path5: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#    3  qc.dashboard
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#    4  qc.dashboard
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#    5  cell.filter
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/filters/kept_cell_ids.tsv
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/filters/kept_cell_ids.tsv
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/metadata/cell_data.tsv
+#          - path4: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#    6  norm.data
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/counts/WT/WT.h5
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/data/assay_source.h5
+#        inputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/counts/WT/WT.h5
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/counts/KO/KO.h5
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/counts/Ctrl/Ctrl.h5
+#          - path4: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/counts/KD/KD.h5
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/data/assay_source.h5
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/data/size_factors.tsv
+#          - path4: data
+#          - path5: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#    7  gene.stats
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/data/assay_source.h5
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/metadata/rna_gene_stats.tsv
+#        inputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/data/assay_source.h5
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/metadata/rna_gene_stats.tsv
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#    8  make.gene.model
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/metadata/rna_gene_model.tsv
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/metadata/rna_gene_model.tsv
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/plot2_GM.html
+#          - path4: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#    9  run.pca
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/data/assay_source.h5
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/pca/cell_embeddings.h5
+#        inputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/data/assay_source.h5
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/pca/cell_embeddings.h5
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/pca/feature_loadings.h5
+#          - path4: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/pca/stdev.tsv
+#          - path5: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#   10  run.umap
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/pca/cell_embeddings.h5
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/umap/cell_embeddings.h5
+#        inputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/pca/cell_embeddings.h5
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/iCellR2.log
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/umap/cell_embeddings.h5
+#          - path4: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#   11  run.clustering
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/pca/cell_embeddings.h5
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/metadata/clustering/rna_cluster_id.tsv
+#        inputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/pca/cell_embeddings.h5
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/metadata/clustering/rna_cluster_id.tsv
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#   12  run.cgumap
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/cgumap/cell_embeddings.h5
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/cgumap/cell_embeddings.h5
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#   13  run.pseudotime
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/pseudotime/cell_embeddings.h5
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/reductions/pseudotime/cell_embeddings.h5
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#   14  pseudotime.arrows
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#   15  pseudotime.arrows
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#   16  findMarkers
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/metadata/markers/rna_findMarkers.tsv
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/metadata/markers/rna_findMarkers.tsv
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#   17  run.impute
+#        input:   /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/data/assay_source.h5
+#        output:  /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/imputed/assay_source.h5
+#        inputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/data/assay_source.h5
+#        outputs:
+#          - path1: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda
+#          - path2: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/modalities/rna/assays/imputed/assay_source.h5
+#          - path3: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/graphs/impute_imputed
+#          - path4: /Users/khodaa01/Downloads/Git/iCellR2/demo_iCellR2/iCellR2.soda/benchmark.txt
+#
+# TOTALS
+#   Tools finished: 17
+#   Total wall:     49.0s
+#   Total CPU:      48.1s
+#   Peak RAM Δ:     +115 MB
+#   Last step:      run.impute
+#   Last finished:  2026-09-22 15:12:02 EDT
+#
