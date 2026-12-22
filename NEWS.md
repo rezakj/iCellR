@@ -8,6 +8,9 @@
 * `clust.ord`: drop `top.rank`; order by distance on `gene.model` HVGs
   (or a character gene vector). Averages only those features (fast on
   large SODAs). `clust.avg.exp` gains optional `features=`.
+* `clust.rm`: remove the selected cells from cell metadata, UMAP and
+  other reductions, and on-disk SODA assays, including counts and
+  normalized data. The call signature is unchanged.
 
 # iCellR 2.0.32
 

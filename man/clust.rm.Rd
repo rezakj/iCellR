@@ -16,14 +16,14 @@ clust.rm(x, clust.to.rm = NULL, modality = "rna", verbose = TRUE)
 \item{verbose}{Progress style.}
 }
 \value{
-Updated \code{iCellR} with fewer rows in \code{cell_data}.
+Updated \code{iCellR} with the selected clusters removed.
 }
 \description{
 Drops cells whose \code{cluster_id} is in \code{clust.to.rm} from
-\code{x@cell_data} only. Raw / normalized assays in SODA are left
-untouched (same idea as keeping full counts after \code{cell.filter}).
-Plotters already intersect embeddings with \code{cell_data}, so this
-stays memory-light even at tens of millions of cells.
+cell metadata, from UMAP and other dimension reductions, and from
+on-disk SODA assays, including counts and normalized data.
+Assay rewrites are chunked. The call signature matches classical
+\code{clust.rm()}.
 }
 \examples{
 \dontrun{
