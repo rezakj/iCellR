@@ -1,3 +1,12 @@
+# iCellR 2.0.37
+
+* `clust.rm()` writes the remaining cells into the SODA assay files.
+  Counts stored as an external 10x pointer are subset inside the archive,
+  and the original HDF5 file is left unchanged. The call signature is
+  unchanged.
+* Package version is `2.0.37`. `library(iCellR)` and `iCellR --version`
+  report `iCellR 2.0.37`.
+
 # iCellR 2.0.36
 
 * Package version is `2.0.36`. `library(iCellR)` and `iCellR --version`

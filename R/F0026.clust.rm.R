@@ -74,6 +74,7 @@ clust.rm <- function(
 
   x@cell_data <- x@cell_data[keep_ids, , drop = FALSE]
   x@misc$n_cells <- length(keep_ids)
+  x <- .ic2_persist_cell_data(x)
   x@misc$clust.avg <- NULL
   x@my.freq <- data.frame()
   for (mod in names(x@modalities)) {
@@ -97,6 +98,72 @@ clust.rm <- function(
     "   |   metadata, reductions, and assays"
   ))
   x
+}
+
+#' TRUE when path is the SODA root or a file inside it
+#' @keywords internal
+.ic2_clust_rm_inside_soda <- function(path, root) {
+  if (is.null(path) || is.null(root)) return(FALSE)
+  path <- as.character(path)[1L]
+  root <- as.character(root)[1L]
+  if (!nzchar(path) || !nzchar(root)) return(FALSE)
+  path_n <- normalizePath(path.expand(path), winslash = "/", mustWork = FALSE)
+  root_n <- normalizePath(path.expand(root), winslash = "/", mustWork = FALSE)
+  identical(path_n, root_n) || startsWith(path_n, paste0(root_n, "/"))
+}
+
+#' SODA file that should hold the subset assay
+#'
+#' Counts stored with \code{copy.raw = FALSE} point at the original 10x
+#' HDF5. The subset is written inside the SODA, and that external file
+#' is left unchanged.
+#' @keywords internal
+.ic2_clust_rm_assay_dest <- function(x, modality, assay.name, handle) {
+  src <- handle$path
+  root <- x@storage$root_dir
+  if (!is.null(src) && nzchar(as.character(src)[1L]) &&
+      .ic2_clust_rm_inside_soda(src, root)) {
+    return(normalizePath(src, winslash = "/", mustWork = FALSE))
+  }
+  if (is.null(root) || !nzchar(as.character(root)[1L])) {
+    stop("clust.rm() needs a SODA archive to store the subset assay.")
+  }
+  sid <- handle$sample_id
+  if (!is.null(sid)) sid <- as.character(sid)[1L]
+  if (is.null(sid) || !nzchar(sid)) sid <- NULL
+  .ic2_soda_assay_path(x, modality, assay.name, sample_id = sid, ext = ".h5")
+}
+
+#' Writable directory for a new subset file
+#' @keywords internal
+.ic2_clust_rm_writable_dir <- function(path) {
+  if (is.null(path) || !nzchar(as.character(path)[1L])) return(FALSE)
+  path <- as.character(path)[1L]
+  dir.create(path, recursive = TRUE, showWarnings = FALSE)
+  isTRUE(dir.exists(path)) && isTRUE(unname(file.access(path, 2L)) == 0L)
+}
+
+#' Drop 10x sidecars so reopen reads the rewritten CSC assay
+#' @keywords internal
+.ic2_clust_rm_drop_tenx_sidecars <- function(dest, handle) {
+  dirs <- dirname(dest)
+  meta <- handle$meta_path
+  if (!is.null(meta) && nzchar(as.character(meta)[1L])) {
+    dirs <- c(dirs, dirname(as.character(meta)[1L]))
+  }
+  dirs <- unique(dirs[dir.exists(dirs)])
+  for (d in dirs) {
+    unlink(
+      c(
+        file.path(d, "tenx_pointer.json"),
+        file.path(d, "tenx_pointer.rds"),
+        file.path(d, "tenx_meta.json"),
+        file.path(d, "tenx_meta.rds")
+      ),
+      force = TRUE
+    )
+  }
+  invisible(dest)
 }
 
 #' Replace dest with a completed temporary file
@@ -161,17 +228,26 @@ clust.rm <- function(
         "' has no cells left after clust.rm()."
       )
     }
-    dest <- h$path
-    if (is.null(dest) || !nzchar(dest) || !file.exists(dest)) {
+    src <- h$path
+    if (is.null(src) || !nzchar(src) || !file.exists(src)) {
       stop("Assay file is missing for '", modality, "/", assay.name, "'.")
     }
-    tmp <- paste0(dest, ".clust-rm-tmp")
-    if (file.exists(tmp)) unlink(tmp, force = TRUE)
-    grp <- if (!is.null(h$group) && nzchar(as.character(h$group)[1L])) {
-      as.character(h$group)[1L]
-    } else {
-      "counts"
+    dest <- .ic2_clust_rm_assay_dest(x, modality, assay.name, h)
+    dest_dir <- dirname(dest)
+    if (!.ic2_clust_rm_writable_dir(dest_dir)) {
+      stop(
+        "Cannot write the subset assay for '", modality, "/", assay.name,
+        "' inside the SODA: ", dest_dir
+      )
     }
+    ## Create the new HDF5 in the SODA assay directory. Writing beside an
+    ## external counts file fails when that directory cannot accept a new
+    ## file, and a successful write would replace the original matrix.
+    tmp <- tempfile(pattern = "clust-rm-", tmpdir = dest_dir, fileext = ".h5")
+    ## CSC assays are stored under group "counts". A 10x handle uses
+    ## group "matrix"; keeping that name makes open.soda() treat the
+    ## rewritten file as 10x HDF5.
+    grp <- "counts"
     new_h <- .ic2_subset_handle_cells(
       handle = h,
       keep_cell_ids = local_keep,
@@ -180,7 +256,11 @@ clust.rm <- function(
       chunk.size = chunk.size
     )
     .ic2_clust_rm_replace_file(tmp, dest)
+    .ic2_clust_rm_drop_tenx_sidecars(dest, h)
     new_h$path <- dest
+    new_h$backend <- "hdf5_sparse"
+    new_h$group <- grp
+    new_h$meta_path <- NULL
     new_h$sample_id <- h$sample_id
     new_h$modality <- modality
     new_h$feature_ids <- NULL
@@ -300,7 +380,12 @@ clust.rm <- function(
     stop("Reduction ", label, " has no cells left after clust.rm().")
   }
   emb <- emb[keep_rows, , drop = FALSE]
-  tmp <- paste0(path, ".clust-rm-tmp")
+  emb_dir <- dirname(path)
+  if (!.ic2_clust_rm_writable_dir(emb_dir)) {
+    stop("Cannot write the subset reduction for ", label, ": ", emb_dir)
+  }
+  tmp_ext <- if (grepl("\\.(h5|hdf5)$", path, ignore.case = TRUE)) ".h5" else ".rds"
+  tmp <- tempfile(pattern = "clust-rm-", tmpdir = emb_dir, fileext = tmp_ext)
   if (grepl("\\.(h5|hdf5)$", path, ignore.case = TRUE)) {
     .ic2_h5_write_dense(emb, tmp)
   } else {
